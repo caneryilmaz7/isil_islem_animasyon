@@ -132,13 +132,13 @@ ISLEMLER = [
 ]
 
 SOGUTMA_ORTAMLARI = [
-    {"ad": "Tuzlu Su", "renk": (58, 92, 112), "sure_katsayi": 0.65, "not": "Çok hızlı; yüksek ısıl şok riski"},
-    {"ad": "Soğuk Su", "renk": (48, 80, 102), "sure_katsayi": 1.00, "not": "Hızlı; standart su verme"},
-    {"ad": "Yağ Banyosu", "renk": (112, 82, 32), "sure_katsayi": 1.85, "not": "Dengeli; düşük çarpılma"},
-    {"ad": "Sıvı Tuz Banyosu", "renk": (108, 64, 78), "sure_katsayi": 2.30, "not": "Banyo soğutması; martemperleme"},
-    {"ad": "Kurşun Banyosu", "renk": (82, 86, 94), "sure_katsayi": 2.05, "not": "Yüksek ısıl iletkenlik; homojen banyo soğutması"},
-    {"ad": "Durgun Hava", "renk": (88, 92, 98), "sure_katsayi": 4.20, "not": "Sakin hava; normalizasyon/meneviş"},
-    {"ad": "Fırın İçinde Soğutma", "renk": (116, 62, 36), "sure_katsayi": 9.50, "not": "Çok yavaş; yumuşatma/küreselleştirme"},
+    {"ad": "Tuzlu Su", "renk": (48, 128, 178), "sure_katsayi": 0.65, "not": "Çok hızlı; yüksek ısıl şok riski"},
+    {"ad": "Soğuk Su", "renk": (36, 108, 168), "sure_katsayi": 1.00, "not": "Hızlı; standart su verme"},
+    {"ad": "Yağ Banyosu", "renk": (182, 126, 28), "sure_katsayi": 1.85, "not": "Dengeli; düşük çarpılma"},
+    {"ad": "Sıvı Tuz Banyosu", "renk": (176, 74, 82), "sure_katsayi": 2.30, "not": "Banyo soğutması; martemperleme"},
+    {"ad": "Kurşun Banyosu", "renk": (118, 124, 134), "sure_katsayi": 2.05, "not": "Yüksek ısıl iletkenlik; homojen banyo soğutması"},
+    {"ad": "Durgun Hava", "renk": (96, 104, 114), "sure_katsayi": 4.20, "not": "Sakin hava; normalizasyon/meneviş"},
+    {"ad": "Fırın İçinde Soğutma", "renk": (164, 78, 36), "sure_katsayi": 9.50, "not": "Çok yavaş; yumuşatma/küreselleştirme"},
 ]
 
 ISG_URUNLERI = [
@@ -187,43 +187,43 @@ ODA_X_MIN, ODA_X_MAX = -8.0, 8.0
 ODA_Y_MIN, ODA_Y_MAX = -7.0, 7.0
 DUVAR_Z = 2.75
 
-ANTRASIT = (36, 40, 46)
-ANTRASIT_KOYU = (24, 27, 32)
+ANTRASIT = (54, 60, 68)
+ANTRASIT_KOYU = (36, 40, 46)
+TEZGAH_UST = (86, 92, 100)
 GRI_DUVAR = (74, 79, 86)
 GRI_CATI = (54, 58, 64)
 
 KIR_LEKELERI = [
-    (-4.8, 2.2, 0.72, (28, 30, 34)),
-    (-1.4, 1.8, 0.58, (25, 27, 31)),
-    (2.6, 2.5, 0.80, (30, 32, 36)),
-    (-3.2, -0.6, 0.65, (26, 28, 32)),
-    (0.8, -1.2, 0.76, (28, 30, 33)),
-    (4.4, -0.8, 0.62, (27, 29, 32)),
-    (-5.5, -4.1, 0.55, (29, 31, 35)),
-    (3.1, -4.4, 0.68, (26, 28, 31)),
+    (-4.8, 2.2, 0.72, (32, 35, 40)),
+    (-1.4, 1.8, 0.58, (30, 33, 38)),
+    (2.6, 2.5, 0.80, (34, 37, 42)),
+    (-3.2, -0.6, 0.65, (31, 34, 39)),
+    (0.8, -1.2, 0.76, (32, 35, 40)),
+    (4.4, -0.8, 0.62, (31, 34, 39)),
+    (-5.5, -4.1, 0.55, (33, 36, 41)),
+    (3.1, -4.4, 0.68, (31, 34, 39)),
 ]
 
 EKIPMANLAR = [
     {"id": "tezgah", "ad": "1. Malzeme Tezgâhı", "aciklama": "[E] ile al/bırak; seçili ham malzeme buradan alınır.", "tip": "masa", "x": -5.6, "y": 4.4, "w": 1.65, "d": 0.95, "h": 0.84, "renk": ANTRASIT, "ortam_idx": None},
-    {"id": "firin", "ad": "2. Isıtma Fırını", "aciklama": "[E] ile koy/al; parça fırın içine yerleşir, süre dolunca durur.", "tip": "firin", "x": -2.8, "y": 4.5, "w": 1.75, "d": 1.15, "h": 1.42, "renk": (94, 52, 36), "ortam_idx": None},
+    {"id": "firin", "ad": "2. Isıtma Fırını", "aciklama": "[E] ile koy/al; parça fırın içine yerleşir, süre dolunca durur.", "tip": "firin", "x": -2.8, "y": 4.5, "w": 1.75, "d": 1.15, "h": 1.42, "renk": (118, 66, 44), "ortam_idx": None},
     {"id": "bekleme", "ad": "3. Bekletme Tezgâhı", "aciklama": "[E] ile koy/al; süre dolunca bekletme süresinin sayımı durur.", "tip": "bekleme", "x": 0.0, "y": 4.5, "w": 1.65, "d": 0.95, "h": 0.86, "renk": ANTRASIT, "ortam_idx": None},
     {"id": "sekil", "ad": "4. Şekil Verme Tezgâhı", "aciklama": "[E] ile koy/al | Tezgâhtaki parçada [G] ile şekil değiştir.", "tip": "sekil", "x": 2.9, "y": 4.4, "w": 1.65, "d": 1.05, "h": 1.05, "renk": ANTRASIT, "ortam_idx": None},
     {"id": "raf", "ad": "5. Bitmiş Ürün Rafı", "aciklama": "[E] ile işlenen parçayı rafa bırak (rafta kalır).", "tip": "raf", "x": 5.8, "y": 4.3, "w": 1.65, "d": 0.95, "h": 0.90, "renk": ANTRASIT, "ortam_idx": None},
-    {"id": "sog_0", "ad": "Tuzlu Su Havuzu", "aciklama": "[E] ile dolu soğutma havuzuna koy/al.", "tip": "tank", "x": -6.3, "y": -2.3, "w": 1.38, "d": 1.20, "h": 0.78, "renk": (58, 92, 112), "ortam_idx": 0},
-    {"id": "sog_1", "ad": "Soğuk Su Havuzu", "aciklama": "[E] ile dolu soğutma havuzuna koy/al.", "tip": "tank", "x": -4.2, "y": -2.3, "w": 1.38, "d": 1.20, "h": 0.78, "renk": (48, 80, 102), "ortam_idx": 1},
-    {"id": "sog_2", "ad": "Yağ Banyosu Havuzu", "aciklama": "[E] ile dolu soğutma havuzuna koy/al.", "tip": "tank", "x": -2.1, "y": -2.3, "w": 1.38, "d": 1.20, "h": 0.78, "renk": (112, 82, 32), "ortam_idx": 2},
-    {"id": "sog_3", "ad": "Sıvı Tuz Banyosu", "aciklama": "[E] ile dolu soğutma havuzuna koy/al.", "tip": "tank", "x": 2.1, "y": -2.3, "w": 1.38, "d": 1.20, "h": 0.78, "renk": (108, 64, 78), "ortam_idx": 3},
-    {"id": "sog_4", "ad": "Kurşun Banyosu", "aciklama": "[E] ile dolu kurşun havuzuna koy/al.", "tip": "tank", "x": 4.2, "y": -2.3, "w": 1.38, "d": 1.20, "h": 0.78, "renk": (82, 86, 94), "ortam_idx": 4},
+    {"id": "sog_0", "ad": "Tuzlu Su Havuzu", "aciklama": "[E] ile dolu soğutma havuzuna koy/al.", "tip": "tank", "x": -6.3, "y": -2.3, "w": 1.38, "d": 1.20, "h": 0.78, "renk": (48, 128, 178), "ortam_idx": 0},
+    {"id": "sog_1", "ad": "Soğuk Su Havuzu", "aciklama": "[E] ile dolu soğutma havuzuna koy/al.", "tip": "tank", "x": -4.2, "y": -2.3, "w": 1.38, "d": 1.20, "h": 0.78, "renk": (36, 108, 168), "ortam_idx": 1},
+    {"id": "sog_2", "ad": "Yağ Banyosu Havuzu", "aciklama": "[E] ile dolu soğutma havuzuna koy/al.", "tip": "tank", "x": -2.1, "y": -2.3, "w": 1.38, "d": 1.20, "h": 0.78, "renk": (182, 126, 28), "ortam_idx": 2},
+    {"id": "sog_3", "ad": "Sıvı Tuz Banyosu", "aciklama": "[E] ile dolu soğutma havuzuna koy/al.", "tip": "tank", "x": 2.1, "y": -2.3, "w": 1.38, "d": 1.20, "h": 0.78, "renk": (176, 74, 82), "ortam_idx": 3},
+    {"id": "sog_4", "ad": "Kurşun Banyosu", "aciklama": "[E] ile dolu kurşun havuzuna koy/al.", "tip": "tank", "x": 4.2, "y": -2.3, "w": 1.38, "d": 1.20, "h": 0.78, "renk": (118, 124, 134), "ortam_idx": 4},
     {"id": "sog_5", "ad": "Durgun Hava Masası", "aciklama": "[E] ile soğutmaya koy/al.", "tip": "masa", "x": 6.1, "y": -2.3, "w": 1.32, "d": 1.10, "h": 0.84, "renk": ANTRASIT, "ortam_idx": 5},
-    {"id": "sog_6", "ad": "Fırın İçinde Soğutma", "aciklama": "[E] ile soğutmaya koy/al.", "tip": "firin", "x": 6.1, "y": 0.6, "w": 1.32, "d": 1.10, "h": 1.24, "renk": (96, 56, 38), "ortam_idx": 6},
+    {"id": "sog_6", "ad": "Fırın İçinde Soğutma", "aciklama": "[E] ile soğutmaya koy/al.", "tip": "firin", "x": 6.1, "y": 0.6, "w": 1.32, "d": 1.10, "h": 1.24, "renk": (118, 68, 46), "ortam_idx": 6},
 ]
 
-# 2. görseldeki siyah blok (Hava Kompresörü) kaldırıldı
 DEKOR_NESNELER = [
-    {"ad": "Yedek Silindir Blok (Dekor)", "x": -6.5, "y": 5.9, "w": 0.9, "d": 0.9, "h": 1.35, "renk": (52, 57, 64), "tip": "silindir"},
-    {"ad": "Basınçlı Tüp Grubu (Dekor)", "x": -4.2, "y": 6.0, "w": 0.75, "d": 0.75, "h": 1.55, "renk": (60, 70, 64), "tip": "silindir"},
-    {"ad": "Kablo Makarası (Dekor)", "x": 1.5, "y": 6.0, "w": 1.0, "d": 1.0, "h": 0.95, "renk": (88, 70, 48), "tip": "silindir"},
-    {"ad": "Ağır Döküm Palet (Dekor)", "x": 4.5, "y": 6.0, "w": 1.2, "d": 0.85, "h": 0.65, "renk": (48, 52, 58), "tip": "kutu"},
+    {"ad": "Yedek Silindir Blok (Dekor)", "x": -6.5, "y": 5.9, "w": 0.9, "d": 0.9, "h": 1.35, "renk": (68, 74, 82), "tip": "silindir"},
+    {"ad": "Basınçlı Tüp Grubu (Dekor)", "x": -4.2, "y": 6.0, "w": 0.75, "d": 0.75, "h": 1.55, "renk": (74, 88, 80), "tip": "silindir"},
+    {"ad": "Kablo Makarası (Dekor)", "x": 1.5, "y": 6.0, "w": 1.0, "d": 1.0, "h": 0.95, "renk": (108, 86, 58), "tip": "silindir"},
+    {"ad": "Ağır Döküm Palet (Dekor)", "x": 4.5, "y": 6.0, "w": 1.2, "d": 0.85, "h": 0.65, "renk": (64, 70, 78), "tip": "kutu"},
 ]
 
 
@@ -275,14 +275,14 @@ def ses_sistemi_kur():
 
 def sicaklik_rengi(T):
     oran = float(np.clip((T - 25.0) / 900.0, 0.0, 1.0))
-    r = int(128 + 120 * min(1.0, oran * 1.35))
-    g = int(132 * (1.0 - oran) + 125 * (oran ** 1.8))
-    b = int(138 * (1.0 - oran) + 22 * (oran ** 2.3))
+    r = int(138 + 112 * min(1.0, oran * 1.35))
+    g = int(142 * (1.0 - oran) + 128 * (oran ** 1.8))
+    b = int(148 * (1.0 - oran) + 22 * (oran ** 2.3))
     return (int(np.clip(r, 0, 255)), int(np.clip(g, 0, 255)), int(np.clip(b, 0, 255)))
 
 
 def golgele(renk, mesafe):
-    f = float(np.clip(1.0 / (1.0 + mesafe * 0.05), 0.50, 1.0))
+    f = float(np.clip(1.0 / (1.0 + mesafe * 0.045), 0.56, 1.0))
     return (int(renk[0] * f), int(renk[1] * f), int(renk[2] * f))
 
 
@@ -736,6 +736,7 @@ def main():
         sy = fps_h * 0.5 - (cam_z / cam_y) * odak
         return (sx, sy)
 
+    # Her çokgeni yönüne bakmaksızın kapalı ve opak çizer
     def kirpilmis_cokgen_ciz(noktalar_3d, renk, frame, kenar_renk=None, kalinlik=1):
         cam_pts = [dunyadan_kameraya(p[0], p[1], p[2], frame) for p in noktalar_3d]
         if not cam_pts:
@@ -769,7 +770,7 @@ def main():
 
         if len(pts_2d) >= 3:
             pygame.draw.polygon(ekran, renk, pts_2d)
-            if kenar_renk:
+            if kenar_renk and kalinlik > 0:
                 pygame.draw.polygon(ekran, kenar_renk, pts_2d, kalinlik)
 
     def yuzey_metni_3d_ciz(metin, p_sol_alt, p_sag_alt, p_sag_ust, p_sol_ust, renk, frame):
@@ -810,30 +811,60 @@ def main():
         merkez_y = (s_sa[1] + s_da[1] + s_du[1] + s_su[1]) * 0.25
         ekran.blit(surf, (int(merkez_x) - surf.get_width() // 2, int(merkez_y) - surf.get_height() // 2))
 
+    # Kapalı, dolu 3B kutu (ön/arka/yan/üst/alt yüzlerin tamamı dolu çizilir)
     def kutu_3d_ciz(pts_alt_4, pts_ust_4, renk_ust, renk_yan, mesafe, frame, kenar_renk=(24, 28, 34), kalinlik=1):
         u_col = golgele(renk_ust, mesafe)
         y_col = golgele(renk_yan, mesafe)
-        d_col = golgele(renk_yan, mesafe + 2.0)
+        d_col = golgele(renk_yan, mesafe + 1.8)
+        yuz_listesi = []
         for i in range(4):
             j = (i + 1) % 4
-            kirpilmis_cokgen_ciz([pts_alt_4[i], pts_alt_4[j], pts_ust_4[j], pts_ust_4[i]], y_col, frame, kenar_renk, kalinlik)
-        kirpilmis_cokgen_ciz(pts_ust_4, u_col, frame, kenar_renk, kalinlik)
-        kirpilmis_cokgen_ciz(list(reversed(pts_alt_4)), d_col, frame, kenar_renk, kalinlik)
+            mer_x = (pts_alt_4[i][0] + pts_alt_4[j][0] + pts_ust_4[j][0] + pts_ust_4[i][0]) * 0.25
+            mer_y = (pts_alt_4[i][1] + pts_alt_4[j][1] + pts_ust_4[j][1] + pts_ust_4[i][1]) * 0.25
+            mer_z = (pts_alt_4[i][2] + pts_alt_4[j][2] + pts_ust_4[j][2] + pts_ust_4[i][2]) * 0.25
+            c_m = dunyadan_kameraya(mer_x, mer_y, mer_z, frame)
+            ton = golgele(y_col, abs(i - 1) * 0.7)
+            yuz_listesi.append((c_m[1], [pts_alt_4[i], pts_alt_4[j], pts_ust_4[j], pts_ust_4[i]], ton))
+
+        u_mer_x = sum(p[0] for p in pts_ust_4) * 0.25
+        u_mer_y = sum(p[1] for p in pts_ust_4) * 0.25
+        u_mer_z = sum(p[2] for p in pts_ust_4) * 0.25
+        c_u = dunyadan_kameraya(u_mer_x, u_mer_y, u_mer_z, frame)
+        yuz_listesi.append((c_u[1], pts_ust_4, u_col))
+
+        d_mer_x = sum(p[0] for p in pts_alt_4) * 0.25
+        d_mer_y = sum(p[1] for p in pts_alt_4) * 0.25
+        d_mer_z = sum(p[2] for p in pts_alt_4) * 0.25
+        c_d = dunyadan_kameraya(d_mer_x, d_mer_y, d_mer_z, frame)
+        yuz_listesi.append((c_d[1], list(reversed(pts_alt_4)), d_col))
+
+        for _, pts_y, col_y in sorted(yuz_listesi, key=lambda item: item[0], reverse=True):
+            kirpilmis_cokgen_ciz(pts_y, col_y, frame, kenar_renk, kalinlik)
 
     def parca_kutu_ciz(cx_w, cy_w, z0, z1, w, d, renk_ust, renk_yan, mesafe, frame):
         hx, hy = w * 0.5, d * 0.5
         a0, a1, a2, a3 = (cx_w - hx, cy_w - hy, z0), (cx_w + hx, cy_w - hy, z0), (cx_w + hx, cy_w + hy, z0), (cx_w - hx, cy_w + hy, z0)
         u0, u1, u2, u3 = (cx_w - hx, cy_w - hy, z1), (cx_w + hx, cy_w - hy, z1), (cx_w + hx, cy_w + hy, z1), (cx_w - hx, cy_w + hy, z1)
-        kutu_3d_ciz([a0, a1, a2, a3], [u0, u1, u2, u3], renk_ust, renk_yan, mesafe, frame, (30, 34, 40), 1)
+        kutu_3d_ciz([a0, a1, a2, a3], [u0, u1, u2, u3], renk_ust, renk_yan, mesafe, frame, (26, 30, 36), 1)
 
-    def silindir_ciz(cx_w, cy_w, z0, z1, r, renk_ust, renk_yan, mesafe, frame, seg=14):
+    def silindir_ciz(cx_w, cy_w, z0, z1, r, renk_ust, renk_yan, mesafe, frame, seg=16):
+        cwx, cwy, cwz = frame[0]
         alt = [(cx_w + math.cos(2 * math.pi * k / seg) * r, cy_w + math.sin(2 * math.pi * k / seg) * r, z0) for k in range(seg)]
         ust = [(cx_w + math.cos(2 * math.pi * k / seg) * r, cy_w + math.sin(2 * math.pi * k / seg) * r, z1) for k in range(seg)]
         y_col, u_col = golgele(renk_yan, mesafe), golgele(renk_ust, mesafe)
+
+        yan_yuzler = []
         for k in range(seg):
             nk = (k + 1) % seg
-            kirpilmis_cokgen_ciz([alt[k], alt[nk], ust[nk], ust[k]], y_col, frame, (26, 30, 36), 1)
-        kirpilmis_cokgen_ciz(ust, u_col, frame, (148, 154, 162), 1)
+            mx = (alt[k][0] + alt[nk][0] + ust[nk][0] + ust[k][0]) * 0.25
+            my = (alt[k][1] + alt[nk][1] + ust[nk][1] + ust[k][1]) * 0.25
+            mz = (alt[k][2] + alt[nk][2] + ust[nk][2] + ust[k][2]) * 0.25
+            c_y = dunyadan_kameraya(mx, my, mz, frame)
+            yan_yuzler.append((c_y[1], [alt[k], alt[nk], ust[nk], ust[k]]))
+
+        for _, pts_y in sorted(yan_yuzler, key=lambda item: item[0], reverse=True):
+            kirpilmis_cokgen_ciz(pts_y, y_col, frame, (26, 30, 36), 1)
+        kirpilmis_cokgen_ciz(ust, u_col, frame, (150, 158, 168), 1)
 
     def cokgen_prizma_ciz(cx_w, cy_w, z_alt, h, ofsetler, T, frame, olcek=1.0):
         cwx, cwy, _ = frame[0]
@@ -841,12 +872,12 @@ def main():
         alt_pts = [(cx_w + ox * olcek, cy_w + oy * olcek, z_alt) for ox, oy in ofsetler]
         ust_pts = [(cx_w + ox * olcek, cy_w + oy * olcek, z_alt + h * olcek) for ox, oy in ofsetler]
         u_col = golgele(sicaklik_rengi(T), mesafe)
-        y_col = golgele((76, 82, 90), mesafe)
+        y_col = golgele((88, 94, 104), mesafe)
         n = len(ofsetler)
         for i in range(n):
             j = (i + 1) % n
             kirpilmis_cokgen_ciz([alt_pts[i], alt_pts[j], ust_pts[j], ust_pts[i]], y_col, frame, (28, 32, 38), 1)
-        kirpilmis_cokgen_ciz(ust_pts, u_col, frame, (218, 224, 230), 2)
+        kirpilmis_cokgen_ciz(ust_pts, u_col, frame, (220, 226, 232), 2)
 
     def celik_parca_ciz(cx_w, cy_w, z_alt, T, sekil_adi, frame, olcek=1.0):
         if sekil_adi == "Mil Taslağı":
@@ -882,41 +913,68 @@ def main():
             pts = [(-0.20, -0.14), (0.20, -0.14), (0.20, 0.14), (-0.20, 0.14)]
             cokgen_prizma_ciz(cx_w, cy_w, z_alt, 0.16, pts, T, frame, olcek)
 
-    # FPS modunda elde tutulan çelik malzeme ve eli ekranda net göster
+    # FPS görünümünde gerçekçi insan kolu, bileği, avuç içi ve parmakları
     def fps_eldeki_parca_ciz():
         if tps_modu or alt_basili_mi() or parca_konum != "elde":
             return
-        salinim_x = math.sin(yurume_faz * 0.5) * 10.0
-        salinim_y = abs(math.cos(yurume_faz * 0.5)) * 7.0
+        salinim_x = math.sin(yurume_faz * 0.5) * 9.0
+        salinim_y = abs(math.cos(yurume_faz * 0.5)) * 6.0
         darbe_y = darbe_etkisi * 16.0
 
-        base_x = int(fps_w * 0.68 + salinim_x)
-        base_y = int(fps_h * 0.76 + salinim_y + darbe_y)
+        avuc_x = int(fps_w * 0.72 + salinim_x)
+        avuc_y = int(fps_h * 0.78 + salinim_y + darbe_y)
 
-        # Kol ve el
-        pygame.draw.line(ekran, (172, 176, 184), (int(fps_w * 0.86), fps_h), (base_x + 36, base_y + 18), 22)
-        pygame.draw.circle(ekran, (218, 162, 48) if "eldiven" in giyili_isg else (168, 122, 92), (base_x + 34, base_y + 16), 18)
+        eldivenli = "eldiven" in giyili_isg
+        ten_ana = (214, 156, 46) if eldivenli else (176, 128, 96)
+        ten_gölge = (164, 116, 28) if eldivenli else (134, 94, 68)
+        ten_isik = (232, 178, 64) if eldivenli else (198, 148, 114)
 
-        # Çelik parça kartı/figürü
+        # Önkol ve içlik/gömlek manşeti
+        pygame.draw.polygon(
+            ekran,
+            (182, 186, 194),
+            [(fps_w - 80, fps_h + 12), (fps_w + 20, fps_h + 12), (avuc_x + 56, avuc_y + 42), (avuc_x + 12, avuc_y + 52)],
+        )
+        pygame.draw.polygon(
+            ekran,
+            ten_gölge,
+            [(avuc_x + 12, avuc_y + 52), (avuc_x + 56, avuc_y + 42), (avuc_x + 42, avuc_y + 12), (avuc_x - 4, avuc_y + 18)],
+        )
+
+        # Avuç içi
+        avuc_rect = pygame.Rect(avuc_x - 36, avuc_y - 24, 68, 46)
+        pygame.draw.ellipse(ekran, ten_ana, avuc_rect)
+        pygame.draw.ellipse(ekran, (36, 32, 30), avuc_rect, 2)
+
+        # Dört parmak (işaret, orta, yüzük, serçe)
+        parmak_ofsetleri = [(-22, -36, 11), (-6, -40, 12), (10, -37, 11), (24, -31, 9)]
+        for px_o, py_o, kalınlik in parmak_ofsetleri:
+            pygame.draw.line(ekran, ten_ana, (avuc_x + px_o, avuc_y - 12), (avuc_x + px_o + 4, avuc_y + py_o), kalınlik)
+            pygame.draw.circle(ekran, ten_isik, (avuc_x + px_o + 4, avuc_y + py_o), max(4, kalınlik // 2))
+
+        # Başparmak
+        pygame.draw.line(ekran, ten_isik, (avuc_x - 28, avuc_y - 4), (avuc_x - 52, avuc_y - 22), 12)
+        pygame.draw.circle(ekran, ten_ana, (avuc_x - 52, avuc_y - 22), 6)
+
+        # Elde tutulan çelik parça
         p_renk = sicaklik_rengi(parca_T)
-        kart = pygame.Rect(base_x - 88, base_y - 44, 152, 66)
-        pygame.draw.rect(ekran, (24, 28, 34), kart, border_radius=8)
+        kart = pygame.Rect(avuc_x - 132, avuc_y - 98, 168, 56)
+        pygame.draw.rect(ekran, (26, 30, 36), kart, border_radius=8)
         pygame.draw.rect(ekran, p_renk, kart, 3, border_radius=8)
 
-        # Seçili şekle göre görsel sembol
-        if sekil_idx == 1:  # Mil Taslağı
-            pygame.draw.rect(ekran, p_renk, (kart.x + 14, kart.y + 24, 68, 16), border_radius=4)
-        elif sekil_idx == 2:  # Dişli Taslağı
-            pygame.draw.circle(ekran, p_renk, (kart.x + 42, kart.y + 32), 16, 4)
-        elif sekil_idx == 5:  # Burç
-            pygame.draw.circle(ekran, p_renk, (kart.x + 42, kart.y + 32), 15, 6)
+        if sekil_idx == 1:
+            pygame.draw.rect(ekran, p_renk, (kart.x + 12, kart.y + 20, 62, 14), border_radius=4)
+        elif sekil_idx == 2:
+            pygame.draw.circle(ekran, p_renk, (kart.x + 40, kart.y + 27), 14, 4)
+        elif sekil_idx == 5:
+            pygame.draw.circle(ekran, p_renk, (kart.x + 40, kart.y + 27), 13, 5)
         else:
-            pygame.draw.rect(ekran, p_renk, (kart.x + 18, kart.y + 18, 52, 28), border_radius=3)
+            pygame.draw.rect(ekran, p_renk, (kart.x + 16, kart.y + 15, 48, 24), border_radius=3)
 
         t_ad = font_kucuk.render(f"{CELIKLER[celik_idx][0]} — {SEKILLER[sekil_idx]}", True, (245, 248, 250))
         t_is = font_kucuk.render(f"{parca_T:.0f} °C  ([E] Bırak)", True, (240, 212, 118))
-        ekran.blit(t_ad, (kart.x + 10, kart.y + 4))
-        ekran.blit(t_is, (kart.x + 86, kart.y + 24))
+        ekran.blit(t_ad, (kart.x + 8, kart.y + 3))
+        ekran.blit(t_is, (kart.x + 76, kart.y + 20))
 
     def karakter_ciz(frame):
         if not tps_modu and not alt_basili_mi():
@@ -953,10 +1011,19 @@ def main():
             ]
             y_col = golgele(renk_yan, mes)
             u_col = golgele(renk_ust, mes)
+
+            yan_yuzler = []
             for k in range(seg):
                 nk = (k + 1) % seg
-                kirpilmis_cokgen_ciz([alt[k], alt[nk], ust[nk], ust[k]], y_col, frame, (28, 32, 38), 1)
-            kirpilmis_cokgen_ciz(ust, u_col, frame, (130, 138, 148), 1)
+                mx = (alt[k][0] + alt[nk][0] + ust[nk][0] + ust[k][0]) * 0.25
+                my = (alt[k][1] + alt[nk][1] + ust[nk][1] + ust[k][1]) * 0.25
+                mz = (alt[k][2] + alt[nk][2] + ust[nk][2] + ust[k][2]) * 0.25
+                c_y = dunyadan_kameraya(mx, my, mz, frame)
+                yan_yuzler.append((c_y[1], [alt[k], alt[nk], ust[nk], ust[k]]))
+
+            for _, pts_y in sorted(yan_yuzler, key=lambda item: item[0], reverse=True):
+                kirpilmis_cokgen_ciz(pts_y, y_col, frame, (24, 28, 34), 1)
+            kirpilmis_cokgen_ciz(ust, u_col, frame, (140, 148, 158), 1)
 
         egil_z = egilme_oran * 0.34
         darbe_z = darbe_etkisi * 0.05
@@ -968,43 +1035,43 @@ def main():
         ayakkabi_giyili = "ayakkabi" in giyili_isg
         eldiven_giyili = "eldiven" in giyili_isg
 
-        pantolon_ust = (36, 40, 46) if not is_kiyafeti_giyili else (46, 68, 98)
-        pantolon_yan = (26, 29, 34) if not is_kiyafeti_giyili else (34, 52, 76)
-        ust_gomlek_ust = (42, 64, 92) if not is_kiyafeti_giyili else (56, 88, 128)
-        ust_gomlek_yan = (30, 48, 70) if not is_kiyafeti_giyili else (40, 66, 98)
-        iclik_ust = (182, 186, 194)
-        iclik_yan = (146, 150, 158)
-        ten_ust = (168, 122, 92)
-        ten_yan = (132, 94, 70)
-        sac_ust = (26, 22, 20)
-        sac_yan = (18, 15, 14)
-        ayakkabi_ust = (142, 108, 52) if not ayakkabi_giyili else (42, 46, 52)
-        ayakkabi_yan = (104, 78, 36) if not ayakkabi_giyili else (28, 31, 36)
-        el_ust = (218, 162, 48) if eldiven_giyili else ten_ust
-        el_yan = (172, 124, 34) if eldiven_giyili else ten_yan
+        pantolon_ust = (42, 47, 55) if not is_kiyafeti_giyili else (52, 76, 108)
+        pantolon_yan = (30, 34, 40) if not is_kiyafeti_giyili else (38, 58, 84)
+        ust_gomlek_ust = (48, 72, 104) if not is_kiyafeti_giyili else (62, 96, 138)
+        ust_gomlek_yan = (34, 54, 78) if not is_kiyafeti_giyili else (46, 74, 108)
+        iclik_ust = (186, 190, 198)
+        iclik_yan = (150, 154, 162)
+        ten_ust = (176, 128, 96)
+        ten_yan = (138, 98, 72)
+        sac_ust = (28, 24, 22)
+        sac_yan = (20, 17, 16)
+        ayakkabi_ust = (148, 114, 56) if not ayakkabi_giyili else (46, 50, 56)
+        ayakkabi_yan = (108, 82, 38) if not ayakkabi_giyili else (32, 35, 40)
+        el_ust = (222, 166, 50) if eldiven_giyili else ten_ust
+        el_yan = (176, 128, 36) if eldiven_giyili else ten_yan
 
         diz_z = 0.45 - egil_z * 0.25
         kalca_z = 0.88 - egil_z * 0.45 - darbe_z * 0.5
         for idx_b, sag_m in enumerate((-0.11, 0.11)):
             adim_o = salinim if idx_b == 0 else -salinim
             bot_z1 = 0.11
-            organik_govde(0.03 + adim_o, sag_m, 0.0, bot_z1, 0.105, 0.072, ayakkabi_ust, ayakkabi_yan, 12)
-            organik_govde(adim_o * 0.5, sag_m, bot_z1, diz_z, 0.072, 0.072, pantolon_ust, pantolon_yan, 12)
-            organik_govde(adim_o * 0.35, sag_m, diz_z, kalca_z, 0.088, 0.088, pantolon_ust, pantolon_yan, 12)
+            organik_govde(0.03 + adim_o, sag_m, 0.0, bot_z1, 0.105, 0.072, ayakkabi_ust, ayakkabi_yan, 14)
+            organik_govde(adim_o * 0.5, sag_m, bot_z1, diz_z, 0.072, 0.072, pantolon_ust, pantolon_yan, 14)
+            organik_govde(adim_o * 0.35, sag_m, diz_z, kalca_z, 0.088, 0.088, pantolon_ust, pantolon_yan, 14)
 
         bel_z = kalca_z
         g_ust = 1.44 - egil_z - darbe_z
-        organik_govde(-0.005, 0.0, bel_z - 0.04, bel_z + 0.06, 0.125, 0.185, iclik_ust, iclik_yan, 16)
-        organik_govde(0.0, 0.0, bel_z + 0.04, bel_z + 0.28, 0.125, 0.185, ust_gomlek_ust, ust_gomlek_yan, 16)
-        organik_govde(0.01, 0.0, bel_z + 0.26, g_ust, 0.135, 0.235, ust_gomlek_ust, ust_gomlek_yan, 16)
+        organik_govde(-0.005, 0.0, bel_z - 0.04, bel_z + 0.06, 0.125, 0.185, iclik_ust, iclik_yan, 18)
+        organik_govde(0.0, 0.0, bel_z + 0.04, bel_z + 0.28, 0.125, 0.185, ust_gomlek_ust, ust_gomlek_yan, 18)
+        organik_govde(0.01, 0.0, bel_z + 0.26, g_ust, 0.135, 0.235, ust_gomlek_ust, ust_gomlek_yan, 18)
 
         bilek_z = g_ust - 0.42
         uzan_ileri = 0.24 if parca_konum == "elde" else (0.08 if darbe_etkisi > 0.05 else 0.0)
         for idx_k, sag_m in enumerate((-0.275, 0.275)):
             kol_adim = (-salinim * 0.75) if idx_k == 0 else (salinim * 0.75)
-            organik_govde(kol_adim * 0.4, sag_m, g_ust - 0.16, g_ust - 0.02, 0.068, 0.068, ust_gomlek_ust, ust_gomlek_yan, 12)
-            organik_govde(kol_adim * 0.75 + uzan_ileri * 0.65, sag_m * 0.96, bilek_z, g_ust - 0.15, 0.056, 0.056, iclik_ust, iclik_yan, 12)
-            organik_govde(kol_adim * 0.8 + uzan_ileri, sag_m * 0.95, bilek_z - 0.10, bilek_z, 0.050, 0.050, el_ust, el_yan, 10)
+            organik_govde(kol_adim * 0.4, sag_m, g_ust - 0.16, g_ust - 0.02, 0.068, 0.068, ust_gomlek_ust, ust_gomlek_yan, 14)
+            organik_govde(kol_adim * 0.75 + uzan_ileri * 0.65, sag_m * 0.96, bilek_z, g_ust - 0.15, 0.056, 0.056, iclik_ust, iclik_yan, 14)
+            organik_govde(kol_adim * 0.8 + uzan_ileri, sag_m * 0.95, bilek_z - 0.10, bilek_z, 0.050, 0.050, el_ust, el_yan, 12)
 
         if parca_konum == "elde":
             celik_parca_ciz(
@@ -1151,7 +1218,7 @@ def main():
             ekran.blit(t_item, (int(p_etiket[0]) - t_item.get_width() // 2, int(p_etiket[1]) - t_item.get_height() // 2))
 
     def firin_efekt_ciz(x, y, w, d, h, baca_z, mesafe, frame, aktif):
-        ates_renk = (224, 96, 26) if aktif else (118, 48, 20)
+        ates_renk = (232, 102, 28) if aktif else (136, 56, 24)
         kirpilmis_cokgen_ciz(
             [(x - w * 0.26, y - d * 0.515, 0.52), (x + w * 0.26, y - d * 0.515, 0.52),
              (x + w * 0.26, y - d * 0.515, 0.98), (x - w * 0.26, y - d * 0.515, 0.98)],
@@ -1163,7 +1230,7 @@ def main():
             dx = x + w * 0.25 + math.sin(zaman_sayaci * 2.0 + i) * 0.08 * faz
             dy = y + faz * 0.12
             r_duman = 0.11 + faz * 0.18
-            duman_renk = golgele((150, 156, 164), mesafe)
+            duman_renk = golgele((158, 164, 172), mesafe)
             silindir_ciz(dx, dy, dz, dz + 0.09, r_duman, duman_renk, duman_renk, mesafe, frame)
 
     def ekipman_ciz_3d(eq, frame):
@@ -1176,18 +1243,20 @@ def main():
         if tip == "masa":
             for ox in (-w * 0.43, w * 0.43):
                 for oy in (-d * 0.42, d * 0.42):
-                    parca_kutu_ciz(x + ox, y + oy, 0.0, h - 0.08, 0.07, 0.07, ANTRASIT_KOYU, ANTRASIT_KOYU, mesafe, frame)
-            parca_kutu_ciz(x, y, h - 0.08, h, w, d, (44, 46, 50), ANTRASIT_KOYU, mesafe, frame)
+                    parca_kutu_ciz(x + ox, y + oy, 0.0, h - 0.08, 0.08, 0.08, ANTRASIT, ANTRASIT_KOYU, mesafe, frame)
+            # Alt etek ve dolu tezgâh tablası
+            parca_kutu_ciz(x, y, h - 0.16, h - 0.08, w * 0.94, d * 0.90, ANTRASIT, ANTRASIT_KOYU, mesafe, frame)
+            parca_kutu_ciz(x, y, h - 0.08, h, w, d, TEZGAH_UST, ANTRASIT, mesafe, frame)
             kirpilmis_cokgen_ciz(
                 [(x - w * 0.28, y - d * 0.18, h + 0.002), (x + w * 0.12, y - d * 0.22, h + 0.002),
                  (x + w * 0.22, y + d * 0.16, h + 0.002), (x - w * 0.18, y + d * 0.20, h + 0.002)],
-                (22, 24, 28), frame, None, 0
+                (34, 38, 44), frame, None, 0
             )
             tabla_z = h
         elif tip == "firin":
-            parca_kutu_ciz(x, y, 0.0, 0.35, w * 0.92, d * 0.92, ANTRASIT, ANTRASIT_KOYU, mesafe, frame)
-            parca_kutu_ciz(x, y, 0.35, h, w, d, (96, 52, 36), (68, 36, 24), mesafe, frame)
-            parca_kutu_ciz(x, y, h, h + 0.08, w * 1.04, d * 1.04, ANTRASIT, ANTRASIT_KOYU, mesafe, frame)
+            parca_kutu_ciz(x, y, 0.0, 0.35, w * 0.94, d * 0.94, ANTRASIT, ANTRASIT_KOYU, mesafe, frame)
+            parca_kutu_ciz(x, y, 0.35, h, w, d, (124, 72, 48), (88, 48, 32), mesafe, frame)
+            parca_kutu_ciz(x, y, h, h + 0.08, w * 1.04, d * 1.04, TEZGAH_UST, ANTRASIT_KOYU, mesafe, frame)
             baca_z = h + 0.42
             parca_kutu_ciz(x + w * 0.25, y, h + 0.08, baca_z, 0.22, 0.22, ANTRASIT, ANTRASIT_KOYU, mesafe, frame)
             firin_efekt_ciz(x, y, w, d, h, baca_z, mesafe, frame, parca_konum == "firin")
@@ -1195,33 +1264,41 @@ def main():
         elif tip == "bekleme":
             for ox in (-w * 0.43, w * 0.43):
                 for oy in (-d * 0.42, d * 0.42):
-                    parca_kutu_ciz(x + ox, y + oy, 0.0, h - 0.08, 0.07, 0.07, ANTRASIT_KOYU, ANTRASIT_KOYU, mesafe, frame)
-            parca_kutu_ciz(x, y, h - 0.08, h, w, d, (44, 46, 50), ANTRASIT_KOYU, mesafe, frame)
+                    parca_kutu_ciz(x + ox, y + oy, 0.0, h - 0.08, 0.08, 0.08, ANTRASIT, ANTRASIT_KOYU, mesafe, frame)
+            parca_kutu_ciz(x, y, h - 0.16, h - 0.08, w * 0.94, d * 0.90, ANTRASIT, ANTRASIT_KOYU, mesafe, frame)
+            parca_kutu_ciz(x, y, h - 0.08, h, w, d, TEZGAH_UST, ANTRASIT, mesafe, frame)
             kirpilmis_cokgen_ciz(
                 [(x - w * 0.22, y - d * 0.14, h + 0.002), (x + w * 0.18, y - d * 0.16, h + 0.002),
                  (x + w * 0.14, y + d * 0.18, h + 0.002), (x - w * 0.24, y + d * 0.12, h + 0.002)],
-                (22, 24, 28), frame, None, 0
+                (34, 38, 44), frame, None, 0
             )
             tabla_z = h
         elif tip == "sekil":
-            parca_kutu_ciz(x, y, 0.0, 0.72, w * 0.85, d * 0.85, (44, 46, 50), ANTRASIT_KOYU, mesafe, frame)
-            parca_kutu_ciz(x, y, 0.72, h, w * 0.55, d * 0.55, (52, 56, 62), ANTRASIT_KOYU, mesafe, frame)
+            # Dolu şekil verme tezgâhı ve örs bloğu
+            parca_kutu_ciz(x, y, 0.0, 0.68, w * 0.92, d * 0.90, ANTRASIT, ANTRASIT_KOYU, mesafe, frame)
+            parca_kutu_ciz(x, y, 0.68, 0.80, w, d, TEZGAH_UST, ANTRASIT, mesafe, frame)
+            parca_kutu_ciz(x, y, 0.80, h, w * 0.62, d * 0.62, (112, 118, 128), (72, 78, 86), mesafe, frame)
             tabla_z = h
         elif tip == "raf":
             for ox in (-w * 0.43, w * 0.43):
                 for oy in (-d * 0.42, d * 0.42):
-                    parca_kutu_ciz(x + ox, y + oy, 0.0, h + 0.65, 0.07, 0.07, ANTRASIT_KOYU, ANTRASIT_KOYU, mesafe, frame)
-            parca_kutu_ciz(x, y, 0.35, 0.41, w, d, ANTRASIT, ANTRASIT_KOYU, mesafe, frame)
-            parca_kutu_ciz(x, y, h - 0.06, h, w, d, ANTRASIT, ANTRASIT_KOYU, mesafe, frame)
+                    parca_kutu_ciz(x + ox, y + oy, 0.0, h + 0.65, 0.08, 0.08, ANTRASIT, ANTRASIT_KOYU, mesafe, frame)
+            parca_kutu_ciz(x, y, 0.35, 0.42, w, d, TEZGAH_UST, ANTRASIT_KOYU, mesafe, frame)
+            parca_kutu_ciz(x, y, h - 0.07, h, w, d, TEZGAH_UST, ANTRASIT_KOYU, mesafe, frame)
             tabla_z = h + 0.65
         else:
+            # Soğutma havuzu: dış duvarlar + içini dolduran sıvı/banyo kütlesi
             dk = 0.08
-            parca_kutu_ciz(x, y, 0.0, 0.08, w, d, ANTRASIT, ANTRASIT_KOYU, mesafe, frame)
-            parca_kutu_ciz(x, y, 0.08, h - 0.03, w - dk * 2, d - dk * 2, eq["renk"], golgele(eq["renk"], 1.3), mesafe, frame)
-            parca_kutu_ciz(x, y - d * 0.5 + dk * 0.5, 0.08, h, w, dk, ANTRASIT, ANTRASIT_KOYU, mesafe, frame)
-            parca_kutu_ciz(x, y + d * 0.5 - dk * 0.5, 0.08, h, w, dk, ANTRASIT, ANTRASIT_KOYU, mesafe, frame)
-            parca_kutu_ciz(x - w * 0.5 + dk * 0.5, y, 0.08, h, dk, d - dk * 2, ANTRASIT, ANTRASIT_KOYU, mesafe, frame)
-            parca_kutu_ciz(x + w * 0.5 - dk * 0.5, y, 0.08, h, dk, d - dk * 2, ANTRASIT, ANTRASIT_KOYU, mesafe, frame)
+            parca_kutu_ciz(x, y, 0.0, 0.10, w, d, ANTRASIT, ANTRASIT_KOYU, mesafe, frame)
+            # İçini dolduran sıvı hacmi
+            sivi_ust = golgele((min(255, eq["renk"][0] + 24), min(255, eq["renk"][1] + 24), min(255, eq["renk"][2] + 24)), mesafe)
+            sivi_yan = golgele(eq["renk"], mesafe)
+            parca_kutu_ciz(x, y, 0.10, h - 0.05, w - dk * 2, d - dk * 2, sivi_ust, sivi_yan, mesafe, frame)
+            # Havuz kenar duvarları
+            parca_kutu_ciz(x, y - d * 0.5 + dk * 0.5, 0.10, h, w, dk, TEZGAH_UST, ANTRASIT_KOYU, mesafe, frame)
+            parca_kutu_ciz(x, y + d * 0.5 - dk * 0.5, 0.10, h, w, dk, TEZGAH_UST, ANTRASIT_KOYU, mesafe, frame)
+            parca_kutu_ciz(x - w * 0.5 + dk * 0.5, y, 0.10, h, dk, d - dk * 2, TEZGAH_UST, ANTRASIT_KOYU, mesafe, frame)
+            parca_kutu_ciz(x + w * 0.5 - dk * 0.5, y, 0.10, h, dk, d - dk * 2, TEZGAH_UST, ANTRASIT_KOYU, mesafe, frame)
             tabla_z = h
 
         if eq["id"] == "tezgah" and parca_konum == "tezgah":
@@ -1234,7 +1311,7 @@ def main():
             or (eq["ortam_idx"] == ortam_idx and parca_konum == "tank")
         )
         if parca_burada:
-            z_k = 0.62 if eq["id"] == "firin" else (h - 0.02 if tip == "tank" else h)
+            z_k = 0.62 if eq["id"] == "firin" else (h - 0.03 if tip == "tank" else h)
             celik_parca_ciz(x, y, z_k, parca_T, SEKILLER[sekil_idx], frame)
 
         if eq["id"] == "raf" and raftaki_parcalar:
