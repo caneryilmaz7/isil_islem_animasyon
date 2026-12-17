@@ -1,108 +1,135 @@
+import random
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
-from matplotlib.patches import Rectangle
-from matplotlib.widgets import Button
+from matplotlib.widgets import Button, RadioButtons, Slider
 
-ISLEMLER = [
+# Ders notlarından (Isıl İşlem Hataları & Boş 11) derlenen ısıl işlemler
+ISLEMLER = {
+    "Su Verme": {
+        "tam_ad": "Su Verme Sertleştirmesi",
+        "hedef_temp": 900,
+        "bekleme_katsayi": 1.0,
+        "ortam_onerisi": ["Tuzlu Su", "Musluk Suyu", "Yağ", "Sıvı Tuz"],
+        "faz": "Östenit -> Martenzit (sert, yüksek iç gerilme)",
+        "uyari": "Aşırı soğuma çatlama/çarpılma yapar; tufal ısı akışını geciktirir. Hemen menevişle!",
+    },
+    "Normalizasyon": {
+        "tam_ad": "Normalizasyon (Normalize Tavı)",
+        "hedef_temp": 870,
+        "bekleme_katsayi": 1.0,
+        "ortam_onerisi": ["Hava"],
+        "faz": "İnce taneli homojen yapı / karbür ağı dağılır",
+        "uyari": "Yumuşatma tavına göre daha yüksek dayanım ve sertlik verir.",
+    },
+    "Menevişleme": {
+        "tam_ad": "Menevişleme (Tempering)",
+        "hedef_temp": 420,
+        "bekleme_katsayi": 1.1,
+        "ortam_onerisi": ["Hava", "Yağ"],
+        "faz": "Martenzit gevrekliği ve iç gerilme azalır; tokluk artar",
+        "uyari": "Su vermeden hemen sonra yapılmalıdır; meneviş kırılganlığına dikkat!",
+    },
+    "Yumuşatma Tavı": {
+        "tam_ad": "Tavlama / Yumuşatma Tavı",
+        "hedef_temp": 850,
+        "bekleme_katsayi": 1.5,
+        "ortam_onerisi": ["Fırın (Çok Yavaş)"],
+        "faz": "Sertlik düşer, talaşlı işleme / soğuk şekillendirme kolaylaşır",
+        "uyari": "Ötektoid üstü çeliklerde tane sınırındaki sementit ağı talaşlı işlemeyi zorlaştırabilir.",
+    },
+    "Küreselleştirme": {
+        "tam_ad": "Küreselleştirme Tavı",
+        "hedef_temp": 700,
+        "bekleme_katsayi": 1.6,
+        "ortam_onerisi": ["Fırın (Çok Yavaş)"],
+        "faz": "Ferritik matris + küresel karbürler; süneklik artar",
+        "uyari": "Gereğinden uzun bekletilirse sementit birleşip uzayabilir.",
+    },
+    "Gerilim Giderme": {
+        "tam_ad": "Gerilim Giderme / Ara Tavı",
+        "hedef_temp": 600,
+        "bekleme_katsayi": 1.0,
+        "ortam_onerisi": ["Fırın (Çok Yavaş)", "Hava"],
+        "faz": "Kalıntı gerilmeler azalır (540-650 °C / ara tavı 550-680 °C)",
+        "uyari": "Soğuk şekil verilmiş veya kesit farkı olan parçalar yavaş ısıtılmalıdır.",
+    },
+    "Martemperleme": {
+        "tam_ad": "Martemperleme",
+        "hedef_temp": 860,
+        "bekleme_katsayi": 1.2,
+        "ortam_onerisi": ["Sıvı Tuz", "Yağ-Su Karışımı"],
+        "faz": "Ms üstü banyoda sıcaklık eşitlenir -> su verme ile martenzit",
+        "uyari": "Büzülme ve martenzit genleşmesini ayırarak çatlama riskini azaltır.",
+    },
+    "Ostemperleme": {
+        "tam_ad": "Ostemperleme",
+        "hedef_temp": 860,
+        "bekleme_katsayi": 1.3,
+        "ortam_onerisi": ["Sıvı Tuz"],
+        "faz": "Ms üstü banyoda izotermal dönüşüm -> havada soğutma",
+        "uyari": "Tuz banyoları korozif olabilir; işlem sonrası temizliğe dikkat edilmelidir.",
+    },
+    "Sementasyon": {
+        "tam_ad": "Sementasyon (Yüzey Sertleştirme)",
+        "hedef_temp": 910,
+        "bekleme_katsayi": 1.4,
+        "ortam_onerisi": ["Yağ", "Tuzlu Su"],
+        "faz": "CO ortamında (850-950 °C) yüzeye karbon difüzyonu",
+        "uyari": "Atmosfer kontrolsüzse dekarbürizasyon veya aşırı karbürizasyon oluşur.",
+    },
+}
+
+ORTAMLAR = {
+    "Tuzlu Su": {"soguma_hizi": 0.095, "renk": "#38bdf8", "risk": "Yüksek şok: çatlama/çarpılma riski"},
+    "Musluk Suyu": {"soguma_hizi": 0.075, "renk": "#0ea5e9", "risk": "Hızlı soğuma: iç gerilme oluşabilir"},
+    "Yağ-Su Karışımı": {"soguma_hizi": 0.055, "renk": "#2dd4bf", "risk": "Orta-hızlı soğuma"},
+    "Yağ": {"soguma_hizi": 0.042, "renk": "#f59e0b", "risk": "Dengeli soğuma, daha az çarpılma"},
+    "Sıvı Tuz": {"soguma_hizi": 0.035, "renk": "#e879f9", "risk": "Banyo soğutması; korozif tuz kalıntısına dikkat"},
+    "Hava": {"soguma_hizi": 0.020, "renk": "#94a3b8", "risk": "Sakin havada daha yavaş soğuma"},
+    "Fırın (Çok Yavaş)": {"soguma_hizi": 0.009, "renk": "#fb923c", "risk": "Çok yavaş soğuma: yumuşama/küreselleşme"},
+}
+
+CELIKLER = {
+    "Ötektoid Altı (%C < 0.8)": "Ac3 + 40-60 °C üstünde östenitlenir; Ac3 altı yumuşak bölge bırakır.",
+    "Ötektoid Üstü (%C > 0.8)": "Ac1 - Acm arasında değerlendirilir; karbür/sementit ağına dikkat.",
+}
+
+GOREVLER = [
     {
-        "kisa_ad": "Su Verme",
-        "ad": "Su Verme Sertleştirmesi (Quenching)",
-        "sicaklik": "Genellikle 850 - 1100 °C (Östenitlenme bölgesi)",
-        "ortam": "Tuzlu su / Musluk suyu / Sıvı tuz / Yağ-su karışımı / Yağ / Hava",
-        "ortam_renk": "#38bdf8",
-        "faz": "Kritik soğuma hızı üstünde soğutma -> Martenzit (çok sert, hacimsel büyüme ve iç gerilme artar)",
-        "hata_notu": "Aşırı soğuma hızı çatlama/çarpılma yapar; tufal ısı akışını geciktirir. Hemen menevişlenmelidir.",
-        "t": [0, 20, 45, 50, 58, 90],
-        "T": [25, 900, 900, 320, 80, 25],
+        "baslik": "Görev 1: Yüksek Sertlik İçin Su Verme",
+        "aciklama": "Çeliği östenitleyip çok hızlı soğutarak martenzit elde et (Tuzlu Su veya Musluk Suyu).",
+        "islem": "Su Verme",
+        "ortamlar": ["Tuzlu Su", "Musluk Suyu"],
+        "puan": 100,
     },
     {
-        "kisa_ad": "Normalizasyon",
-        "ad": "Normalizasyon (Normalize Tavı)",
-        "sicaklik": "Kritik sıcaklığın (Ac3 / Acm) ~40-50 °C üzeri",
-        "ortam": "Fırın dışında sakin hava",
-        "ortam_renk": "#94a3b8",
-        "faz": "İnce taneli homojen yapı / ince perlit; sementit/karbür ağı parçalanır",
-        "hata_notu": "Yumuşatma tavına göre mukavemet ve sertliği artırır; kesit farkı olan parçalarda çarpılmaya dikkat.",
-        "t": [0, 22, 47, 72, 105, 130],
-        "T": [25, 870, 870, 520, 180, 25],
+        "baslik": "Görev 2: Talaşlı İşleme İçin Yumuşatma",
+        "aciklama": "Sertliği düşürüp işlenebilirliği artırmak için fırında çok yavaş soğutulan tavı seç.",
+        "islem": "Yumuşatma Tavı",
+        "ortamlar": ["Fırın (Çok Yavaş)"],
+        "puan": 100,
     },
     {
-        "kisa_ad": "Menevişleme",
-        "ad": "Menevişleme (Tempering)",
-        "sicaklik": "Ac1 altında (150 - 450 °C; <205 °C yüksek sertlik, >425 °C yüksek tokluk)",
-        "ortam": "Hava veya uygun soğuma hızı",
-        "ortam_renk": "#a3e635",
-        "faz": "Martenzit gevrekliği ve iç gerilme azalır; tokluk/süneklik artar (205 °C'de büyük ölçüde, 480 °C'de tamamen)",
-        "hata_notu": "Su vermeden hemen sonra yapılmalıdır; belirli sıcaklıklarda veya yavaş soğumada meneviş kırılganlığı görülebilir.",
-        "t": [0, 18, 48, 72, 100],
-        "T": [25, 420, 420, 190, 25],
+        "baslik": "Görev 3: Karbürleri Küresel Hale Getir",
+        "aciklama": "Ac1 civarında tavlayıp yavaş soğutarak sünekliği ve işlenebilirliği artır.",
+        "islem": "Küreselleştirme",
+        "ortamlar": ["Fırın (Çok Yavaş)"],
+        "puan": 120,
     },
     {
-        "kisa_ad": "Yumuşatma Tavı",
-        "ad": "Tavlama / Yumuşatma Tavı",
-        "sicaklik": "Ötektoid altı: Ac3 üstü | Ötektoid üstü: Ac1 üstü",
-        "ortam": "Fırın içinde çok yavaş soğutma",
-        "ortam_renk": "#fb923c",
-        "faz": "İç gerilme azalır, sertlik düşer; talaşlı işleme/soğuk şekillendirme kolaylaşır",
-        "hata_notu": "Ötektoid üstü çeliklerde tane sınırındaki sementit ağı talaşlı işlemeyi zorlaştırabilir.",
-        "t": [0, 25, 60, 115, 175, 220],
-        "T": [25, 850, 850, 620, 320, 25],
+        "baslik": "Görev 4: Gevrekliği Azalt ve Tokluk Kazandır",
+        "aciklama": "Su verilmiş yapının kalıntı gerilmesini ve gevrekliğini azaltmak için menevişleme seç.",
+        "islem": "Menevişleme",
+        "ortamlar": ["Hava", "Yağ"],
+        "puan": 100,
     },
     {
-        "kisa_ad": "Küreselleştirme",
-        "ad": "Küreselleştirme Tavı",
-        "sicaklik": "Ac1 civarı (~700 °C, uzun süreli veya salınımlı tavlama)",
-        "ortam": "Fırın içinde yavaş soğutma",
-        "ortam_renk": "#f59e0b",
-        "faz": "Ferritik matris içinde küresel karbürler; süneklik ve işlenebilirlik artar",
-        "hata_notu": "Gereğinden uzun tutulursa sementit parçacıkları birleşip uzayabilir ve işlenebilirliği düşürebilir.",
-        "t": [0, 20, 75, 120, 170],
-        "T": [25, 700, 700, 480, 25],
-    },
-    {
-        "kisa_ad": "Gerilim Giderme",
-        "ad": "Gerilim Giderme Tavı ve Ara Tavı",
-        "sicaklik": "Gerilim giderme: ~540-650 °C | Ara tavı: ~550-680 °C (Ac1 altı)",
-        "ortam": "Yavaş soğutma",
-        "ortam_renk": "#cbd5e1",
-        "faz": "Döküm, kaynak ve soğuk şekil verme kalıntı gerilmeleri azalır; soğuk şekillendirmeye hazırlık sağlar",
-        "hata_notu": "Soğuk şekil verilmiş veya ince-kalın kesitli parçalar çarpılmayı önlemek için kontrollü/yavaş ısıtılmalıdır.",
-        "t": [0, 18, 45, 75, 105],
-        "T": [25, 600, 600, 320, 25],
-    },
-    {
-        "kisa_ad": "Martemperleme",
-        "ad": "Martemperleme",
-        "sicaklik": "Östenitleme -> Ms hemen üstü banyo -> ardından su verme",
-        "ortam": "Kurşun / Tuz banyosu + Su",
-        "ortam_renk": "#f472b6",
-        "faz": "Kesitte sıcaklık eşitlendikten sonra su verme ile martenzit elde edilir",
-        "hata_notu": "Soğuma büzülmesi ile martenzit genleşmesini ayırarak büyük/farklı kesitli parçalarda su verme çatlağını önler.",
-        "t": [0, 20, 40, 46, 70, 82, 100],
-        "T": [25, 860, 860, 310, 310, 90, 25],
-    },
-    {
-        "kisa_ad": "Ostemperleme",
-        "ad": "Ostemperleme",
-        "sicaklik": "Östenitleme -> Ms üstü banyoda dönüşüm tamamlanana kadar bekletme",
-        "ortam": "Kurşun / Tuz banyosu -> Hava soğutma",
-        "ortam_renk": "#c084fc",
-        "faz": "Banyoda izotermal dönüşüm tamamlanır ve havada soğutulur",
-        "hata_notu": "Tuz banyoları korozif olabileceğinden banyo temizliği ve işlem sonrası parça temizliği önemlidir.",
-        "t": [0, 20, 40, 46, 82, 110],
-        "T": [25, 860, 860, 350, 350, 25],
-    },
-    {
-        "kisa_ad": "Sementasyon",
-        "ad": "Sementasyon (Yüzey Sertleştirme)",
-        "sicaklik": "850 - 950 °C (CO içeren ortamda difüzyon)",
-        "ortam": "Karbon monoksit (CO) içeren fırın atmosferi",
-        "ortam_renk": "#f97316",
-        "faz": "Düşük karbonlu çeliğin yüzeyine karbon emdirilerek sert yüzey tabakası oluşturulur",
-        "hata_notu": "Atmosfer düşük karbonluysa dekarbürizasyon (düşük sertlik), fazla yüksekse aşırı karbürizasyon (artık ostenit) oluşur.",
-        "t": [0, 22, 75, 95, 115],
-        "T": [25, 910, 910, 400, 25],
+        "baslik": "Görev 5: Düşük Karbonlu Yüzeyi Sertleştir",
+        "aciklama": "Yüzeye karbon emdirerek sert dış yüzey elde etmek için sementasyon seç.",
+        "islem": "Sementasyon",
+        "ortamlar": ["Yağ", "Tuzlu Su"],
+        "puan": 120,
     },
 ]
 
@@ -122,112 +149,199 @@ plt.rcParams["axes.labelcolor"] = "#cbd5e1"
 plt.rcParams["xtick.color"] = "#94a3b8"
 plt.rcParams["ytick.color"] = "#94a3b8"
 
-fig = plt.figure(figsize=(14, 7.4))
-fig.canvas.manager.set_window_title("Isıl İşlem ve Soğutma Öğretici Animasyonu")
+fig = plt.figure(figsize=(15.5, 8.2))
+fig.canvas.manager.set_window_title("3B Isıl İşlem Simülatörü ve Görev Oyunu (Python)")
 
-ax_sim = fig.add_axes([0.04, 0.28, 0.39, 0.62])
-ax_graf = fig.add_axes([0.49, 0.28, 0.47, 0.62])
+# 3B Görünüm (Sol Üst) ve Zaman-Sıcaklık Grafiği (Sağ Üst)
+ax_3d = fig.add_axes([0.24, 0.36, 0.34, 0.56], projection="3d")
+ax_graf = fig.add_axes([0.62, 0.36, 0.35, 0.56])
+ax_3d.set_facecolor("#1e293b")
 
-ax_sim.set_xlim(0, 10)
-ax_sim.set_ylim(0, 10)
-ax_sim.set_xticks([])
-ax_sim.set_yticks([])
-ax_sim.set_title("Isıtma - Bekleme - Soğutma Hücresi", color="#f8fafc", fontsize=11.5, fontweight="bold")
+# Seçim Panelleri (Sol)
+ax_rad_celik = fig.add_axes([0.02, 0.72, 0.19, 0.18])
+ax_rad_islem = fig.add_axes([0.02, 0.34, 0.19, 0.35])
+ax_rad_ortam = fig.add_axes([0.02, 0.05, 0.19, 0.26])
 
-tank = Rectangle((1.8, 0.8), 6.4, 3.6, facecolor="#38bdf8", edgecolor="#94a3b8", linewidth=2, alpha=0.35)
-ax_sim.add_patch(tank)
-parca = Rectangle((4.1, 3.8), 1.8, 3.6, facecolor="#64748b", edgecolor="#f8fafc", linewidth=1.5)
-ax_sim.add_patch(parca)
-aski = ax_sim.plot([5.0, 5.0], [7.4, 9.6], color="#cbd5e1", linewidth=2)[0]
+rad_celik = RadioButtons(ax_rad_celik, list(CELIKLER.keys()))
+rad_islem = RadioButtons(ax_rad_islem, list(ISLEMLER.keys()))
+rad_ortam = RadioButtons(ax_rad_ortam, list(ORTAMLAR.keys()))
 
-txt_sic = ax_sim.text(0.4, 9.1, "", fontsize=11, fontweight="bold", color="#fb923c")
-txt_ort = ax_sim.text(0.4, 8.3, "", fontsize=9, color="#e2e8f0")
-txt_ad_ic = ax_sim.text(5.0, 0.25, "", fontsize=9.5, ha="center", color="#cbd5e1")
+for rb in (rad_celik, rad_islem, rad_ortam):
+    for lbl in rb.labels:
+        lbl.set_fontsize(8)
+        lbl.set_color("#f8fafc")
 
-cizgi_arka, = ax_graf.plot([], [], color="#475569", linewidth=2, linestyle="--", alpha=0.7)
-cizgi_canli, = ax_graf.plot([], [], color="#f97316", linewidth=3)
-nokta, = ax_graf.plot([], [], "o", color="#fef08a", markersize=9, markeredgecolor="#ea580c")
-ax_graf.set_title("Zaman - Sıcaklık Çevrim Eğrisi", fontsize=11.5, fontweight="bold")
-ax_graf.set_xlabel("Zaman (t - temsili)")
-ax_graf.set_ylabel("Sıcaklık (T - °C)")
-ax_graf.grid(True, linestyle=":", alpha=0.35)
+# Kontrol Butonları ve Hız Kaydırıcısı
+ax_btn_durdur = fig.add_axes([0.24, 0.25, 0.10, 0.05])
+ax_btn_sifirla = fig.add_axes([0.35, 0.25, 0.10, 0.05])
+ax_btn_oyun = fig.add_axes([0.46, 0.25, 0.12, 0.05])
+ax_slider_hiz = fig.add_axes([0.65, 0.265, 0.29, 0.03])
 
-txt_ozet = fig.text(
-    0.04, 0.135, "", fontsize=9, color="#e2e8f0",
-    bbox=dict(boxstyle="round,pad=0.5", facecolor="#1e293b", edgecolor="#334155")
+btn_durdur = Button(ax_btn_durdur, "Durdur", color="#334155", hovercolor="#475569")
+btn_sifirla = Button(ax_btn_sifirla, "Sıfırla", color="#334155", hovercolor="#475569")
+btn_oyun = Button(ax_btn_oyun, "Görev Modu: Aç", color="#0284c7", hovercolor="#0369a1")
+slider_hiz = Slider(ax_slider_hiz, "Hız", 0.2, 2.5, valinit=0.7, valstep=0.1)
+
+for b in (btn_durdur, btn_sifirla, btn_oyun):
+    b.label.set_color("#f8fafc")
+    b.label.set_fontsize(8.5)
+
+txt_durum = fig.text(
+    0.24, 0.04, "", fontsize=8.8, color="#e2e8f0",
+    bbox=dict(boxstyle="round,pad=0.55", facecolor="#1e293b", edgecolor="#334155")
 )
 
+# 3B Silindir Örgüsü
+theta = np.linspace(0, 2 * np.pi, 28)
+z_sil = np.linspace(0, 2.2, 10)
+TH, Z_S = np.meshgrid(theta, z_sil)
+R_sil = 0.65
+X_S = R_sil * np.cos(TH)
+Y_S = R_sil * np.sin(TH)
+
+# 3B Soğutma Tankı Yüzeyi
+xt = np.linspace(-1.6, 1.6, 2)
+yt = np.linspace(-1.6, 1.6, 2)
+XT, YT = np.meshgrid(xt, yt)
+ZT = np.ones_like(XT) * 1.1
+
 durum = {
-    "idx": 0,
-    "frame": 0,
-    "t_dizi": None,
-    "T_dizi": None,
+    "durduruldu": False,
+    "oyun_aktif": False,
+    "gorev_idx": 0,
+    "puan": 0,
+    "gorev_tamamlandi": False,
+    "t": 0.0,
+    "t_liste": [0.0],
+    "T_liste": [25.0],
+    "safha": "Isıtma",
 }
 
 
-def islem_yukle(idx):
-    durum["idx"] = idx
-    durum["frame"] = 0
-    veri = ISLEMLER[idx]
+def aktif_secimler():
+    return rad_celik.value_selected, rad_islem.value_selected, rad_ortam.value_selected
 
-    t_ham = np.array(veri["t"], dtype=float)
-    T_ham = np.array(veri["T"], dtype=float)
-    durum["t_dizi"] = np.linspace(t_ham[0], t_ham[-1], 180)
-    durum["T_dizi"] = np.interp(durum["t_dizi"], t_ham, T_ham)
 
-    ax_graf.set_xlim(0, t_ham[-1] * 1.03)
-    ax_graf.set_ylim(0, max(1050, T_ham.max() + 120))
-    cizgi_arka.set_data(t_ham, T_ham)
-    cizgi_canli.set_data([], [])
-    nokta.set_data([], [])
+def sifirla(_=None):
+    durum["t"] = 0.0
+    durum["t_liste"] = [0.0]
+    durum["T_liste"] = [25.0]
+    durum["safha"] = "Isıtma"
+    durum["gorev_tamamlandi"] = False
+    ax_graf.cla()
+    ax_graf.set_title("Zaman - Sıcaklık Eğrisi (T-t)", fontsize=10.5, fontweight="bold")
+    ax_graf.set_xlabel("Zaman (t)")
+    ax_graf.set_ylabel("Sıcaklık (°C)")
+    ax_graf.set_xlim(0, 120)
+    ax_graf.set_ylim(0, 1050)
+    ax_graf.grid(True, linestyle=":", alpha=0.35)
 
-    tank.set_facecolor(veri["ortam_renk"])
-    txt_ort.set_text(f"Ortam: {veri['ortam']}")
-    txt_ad_ic.set_text(veri["ad"])
-    txt_ozet.set_text(
-        f"Sıcaklık: {veri['sicaklik']}   |   Yapı / Etki: {veri['faz']}\n"
-        f"Dikkat / Hata Kaynakları: {veri['hata_notu']}"
-    )
+
+def gorev_kontrol():
+    if not durum["oyun_aktif"] or durum["gorev_tamamlandi"]:
+        return
+    celik_sec, islem_sec, ortam_sec = aktif_secimler()
+    gorev = GOREVLER[durum["gorev_idx"]]
+    if islem_sec == gorev["islem"] and ortam_sec in gorev["ortamlar"] and durum["safha"] == "Soğutma":
+        durum["puan"] += gorev["puan"]
+        durum["gorev_tamamlandi"] = True
+
+
+def durdur_degistir(_):
+    durum["durduruldu"] = not durum["durduruldu"]
+    btn_durdur.label.set_text("Devam Et" if durum["durduruldu"] else "Durdur")
+
+
+def oyun_degistir(_):
+    durum["oyun_aktif"] = not durum["oyun_aktif"]
+    durum["gorev_tamamlandi"] = False
+    btn_oyun.label.set_text("Görev Modu: Kapat" if durum["oyun_aktif"] else "Görev Modu: Aç")
+    if durum["oyun_aktif"]:
+        durum["gorev_idx"] = random.randrange(len(GOREVLER))
+    sifirla()
 
 
 def guncelle(_):
-    durum["frame"] = (durum["frame"] + 1) % len(durum["t_dizi"])
-    k = durum["frame"]
-    t_an = durum["t_dizi"][: k + 1]
-    T_an = durum["T_dizi"][: k + 1]
-    T_simdi = T_an[-1]
+    celik_sec, islem_sec, ortam_sec = aktif_secimler()
+    islem_bilgi = ISLEMLER[islem_sec]
+    ortam_bilgi = ORTAMLAR[ortam_sec]
+    hedef_T = islem_bilgi["hedef_temp"]
+    T_onceki = durum["T_liste"][-1]
 
-    cizgi_canli.set_data(t_an, T_an)
-    nokta.set_data([t_an[-1]], [T_simdi])
+    if not durum["durduruldu"]:
+        hiz = slider_hiz.val * 0.65
+        durum["t"] += hiz
 
-    parca.set_facecolor(sicaklik_rengi(T_simdi))
-    dalis = 3.8 - 1.9 * (np.clip((T_simdi - 25) / 850.0, 0, 1)) if k > 70 else 4.0
-    parca.set_y(dalis)
-    aski.set_ydata([dalis + 3.6, 9.6])
+        if durum["safha"] == "Isıtma":
+            T_yeni = min(hedef_T, T_onceki + 18.0 * hiz)
+            if T_yeni >= hedef_T - 0.5:
+                durum["safha"] = "Bekleme"
+        elif durum["safha"] == "Bekleme":
+            T_yeni = hedef_T
+            if durum["t"] >= (35.0 * islem_bilgi["bekleme_katsayi"]):
+                durum["safha"] = "Soğutma"
+        else:
+            T_yeni = max(25.0, T_onceki - (T_onceki - 25.0) * ortam_bilgi["soguma_hizi"] * hiz * 1.4 - 3.0 * hiz)
+            if T_yeni <= 26.0:
+                T_yeni = 25.0
+                gorev_kontrol()
+                if durum["oyun_aktif"] and durum["gorev_tamamlandi"]:
+                    durum["gorev_idx"] = (durum["gorev_idx"] + 1) % len(GOREVLER)
+                durum["t"] = 0.0
+                durum["t_liste"] = [0.0]
+                durum["T_liste"] = [25.0]
+                durum["safha"] = "Isıtma"
+                durum["gorev_tamamlandi"] = False
+                return
 
-    safha = "Isıtma" if k < 45 else ("Bekleme" if k < 95 else "Soğutma")
-    txt_sic.set_text(f"Parça: {T_simdi:.0f} °C  ({safha})")
-    return cizgi_canli, nokta, parca, aski, txt_sic, txt_ort, txt_ad_ic
+        durum["t_liste"].append(durum["t"])
+        durum["T_liste"].append(T_yeni)
+
+    T_simdi = durum["T_liste"][-1]
+    z_ofset = 1.6 if durum["safha"] == "Soğutma" else 2.2
+
+    ax_3d.cla()
+    ax_3d.set_facecolor("#1e293b")
+    ax_3d.set_xlim(-1.8, 1.8)
+    ax_3d.set_ylim(-1.8, 1.8)
+    ax_3d.set_zlim(0.5, 4.8)
+    ax_3d.set_title(f"3B Numune: {T_simdi:.0f} °C ({durum['safha']})", fontsize=10, fontweight="bold")
+
+    # Soğutma tankı
+    ax_3d.plot_surface(XT, YT, ZT, color=ortam_bilgi["renk"], alpha=0.28)
+    # Çelik silindir
+    ax_3d.plot_surface(X_S, Y_S, Z_S + z_ofset, color=sicaklik_rengi(T_simdi), alpha=0.95)
+
+    ax_graf.cla()
+    ax_graf.set_title("Zaman - Sıcaklık Eğrisi (T-t)", fontsize=10.5, fontweight="bold")
+    ax_graf.set_xlabel("Zaman (t)")
+    ax_graf.set_ylabel("Sıcaklık (°C)")
+    ax_graf.set_xlim(0, max(120, durum["t"] + 10))
+    ax_graf.set_ylim(0, 1050)
+    ax_graf.grid(True, linestyle=":", alpha=0.35)
+    ax_graf.plot(durum["t_liste"], durum["T_liste"], color="#f97316", linewidth=2.5)
+    ax_graf.scatter([durum["t_liste"][-1]], [T_simdi], color="#fef08a", s=45, zorder=5)
+
+    gorev_metni = ""
+    if durum["oyun_aktif"]:
+        g = GOREVLER[durum["gorev_idx"]]
+        durum_notu = "GÖREV TAMAMLANDI! Puan eklendi." if durum["gorev_tamamlandi"] else "Görev bekleniyor..."
+        gorev_metni = f"\n[OYUN - Puan: {durum['puan']}] {g['baslik']}: {g['aciklama']} ({durum_notu})"
+
+    txt_durum.set_text(
+        f"Çelik: {celik_sec} -> {CELIKLER[celik_sec]}\n"
+        f"İşlem: {islem_bilgi['tam_ad']} | Ortam: {ortam_sec} ({ortam_bilgi['risk']}) | Faz: {islem_bilgi['faz']}\n"
+        f"Ders Notu Uyarısı: {islem_bilgi['uyari']}{gorev_metni}"
+    )
 
 
-butonlar = []
-genislik = 0.095
-for i, item in enumerate(ISLEMLER):
-    ax_b = fig.add_axes([0.04 + i * (genislik + 0.006), 0.045, genislik, 0.055])
-    btn = Button(ax_b, item["kisa_ad"], color="#1e293b", hovercolor="#334155")
-    btn.label.set_color("#f8fafc")
-    btn.label.set_fontsize(7.8)
-    btn.on_clicked(lambda event, ix=i: islem_yukle(ix))
-    butonlar.append(btn)
+rad_celik.on_clicked(sifirla)
+rad_islem.on_clicked(sifirla)
+rad_ortam.on_clicked(sifirla)
+btn_durdur.on_clicked(durdur_degistir)
+btn_sifirla.on_clicked(sifirla)
+btn_oyun.on_clicked(oyun_degistir)
 
-islem_yukle(0)
-ani = FuncAnimation(fig, guncelle, interval=45, blit=False, cache_frame_data=False)
+sifirla()
+ani = FuncAnimation(fig, guncelle, interval=80, blit=False, cache_frame_data=False)
 plt.show()
-```[cite: 2, 20]
-
-Bu kodu `app.py` içine yapıştırıp kaydettikten sonra, depoyu GitHub'a göndermek için şu komutları çalıştırabilirsin:
-```bash
-git add .
-git commit -m "Isil islem ogretici animasyonu eklendi"
-git branch -M main
-git push -u origin main
