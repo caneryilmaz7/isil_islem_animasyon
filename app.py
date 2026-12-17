@@ -1095,6 +1095,18 @@ def main():
             parca_kutu_ciz(x + w * 0.25, y, h + 0.08, h + 0.42, 0.22, 0.22, ANTRASIT, ANTRASIT_KOYU, mes, frame)
             ates = (232, 102, 28) if parca_konum == "firin" else (136, 56, 24)
             kirpilmis_cokgen_ciz([(x - w * 0.26, y - d * 0.515, 0.52), (x + w * 0.26, y - d * 0.515, 0.52), (x + w * 0.26, y - d * 0.515, 0.98), (x - w * 0.26, y - d * 0.515, 0.98)], golgele(ates, mes), frame, (240, 165, 65), 1)
+            for d_i in range(4):
+                faz = (zaman_sayaci * 0.85 + d_i * 0.25) % 1.0
+                dx = math.sin(zaman_sayaci * 1.4 + d_i * 1.7) * 0.14
+                dz = h + 0.48 + faz * 0.95
+                p_duman = kamera_noktasi(*dunyadan_kameraya(x + w * 0.25 + dx, y, dz, frame))
+                if p_duman and mes < 20.0:
+                    yaricap = max(4, int((10 + faz * 16) * (6.0 / max(2.2, mes))))
+                    alfa = int((1.0 - faz) * (155 if parca_konum == "firin" else 90))
+                    duman_surf = pygame.Surface((yaricap * 2, yaricap * 2), pygame.SRCALPHA)
+                    renk_d = (110, 114, 120, alfa) if parca_konum == "firin" else (130, 134, 140, alfa)
+                    pygame.draw.circle(duman_surf, renk_d, (yaricap, yaricap), yaricap)
+                    ekran.blit(duman_surf, (int(p_duman[0]) - yaricap, int(p_duman[1]) - yaricap))
             tabla_z = h + 0.75
         elif tip == "sekil":
             parca_kutu_ciz(x, y, 0.0, 0.68, w * 0.92, d * 0.90, ANTRASIT, ANTRASIT_KOYU, mes, frame)
@@ -1164,7 +1176,6 @@ def main():
         x_sag = x_orta + orta_w + 10
         y_top = kart.y + 12
 
-        # Sol 1: 1. ÇELİK SINIFI
         celik_kutu = pygame.Rect(x_sol, y_top, sol_w, 96)
         panel_ciz(ekran, celik_kutu, 235, (68, 92, 114))
         ekran.blit(font_baslik.render("1. ÇELİK SINIFI", True, (92, 198, 244)), (celik_kutu.x, celik_kutu.y - 20))
@@ -1183,7 +1194,6 @@ def main():
             ekran.blit(font_kucuk.render(s_alt, True, (176, 192, 208)), (celik_kutu.x + 42, sy + 15))
             sy += 42
 
-        # Sol 2: 2. ISIL İŞLEM TÜRÜ
         islem_kutu = pygame.Rect(x_sol, celik_kutu.bottom + 24, sol_w, 268)
         panel_ciz(ekran, islem_kutu, 235, (68, 92, 114))
         ekran.blit(font_baslik.render("2. ISIL İŞLEM TÜRÜ", True, (236, 134, 86)), (islem_kutu.x, islem_kutu.y - 20))
@@ -1200,7 +1210,6 @@ def main():
             metin_satirla_ciz(ekran, item_i["mikroyapi"], font_kucuk, (164, 180, 196), islem_kutu.x + 36, iy + 14, sol_w - 46, 14, islem_kutu.bottom - 2)
             iy += 36
 
-        # Sol 3: 3. SOĞUTMA ORTAMI
         ort_kutu = pygame.Rect(x_sol, islem_kutu.bottom + 24, sol_w, max(120, kart.bottom - (islem_kutu.bottom + 34)))
         panel_ciz(ekran, ort_kutu, 235, (68, 92, 114))
         ekran.blit(font_baslik.render("3. SOĞUTMA ORTAMI", True, (118, 204, 138)), (ort_kutu.x, ort_kutu.y - 20))
@@ -1216,7 +1225,6 @@ def main():
             ekran.blit(font_kucuk.render(f"{item_o['ad']} — {item_o['not']}", True, (232, 238, 244)), (ort_kutu.x + 30, oy))
             oy += 27
 
-        # Orta: Isıtma (Fırın) -> Bekletme -> Soğutma Hücresi
         ekran.blit(font_baslik.render("Isıtma (Fırın) -> Bekletme -> Soğutma Hücresi", True, (242, 246, 250)), (x_orta + orta_w // 2 - 175, y_top - 4))
         hucre_rect = pygame.Rect(x_orta, y_top + 18, orta_w, 336)
         panel_ciz(ekran, hucre_rect, 235, (68, 92, 114))
@@ -1250,7 +1258,6 @@ def main():
         t_dur = font_sure_buyuk.render(durum_sat, True, (250, 224, 96))
         ekran.blit(t_dur, (hucre_rect.centerx - t_dur.get_width() // 2, hucre_rect.bottom - 26))
 
-        # Orta Alt: Testi Başlat + Kontrol Butonları
         by = hucre_rect.bottom + 10
         bw = (orta_w - 18) // 4
         b0 = pygame.Rect(x_orta, by, bw, 36)
@@ -1267,7 +1274,6 @@ def main():
         ekran.blit(font_kucuk.render("Devam Et", True, (226, 234, 242)), (b2.centerx - 24, b2.y + 10))
         ekran.blit(font_kucuk.render("Sıfırla", True, (226, 234, 242)), (b3.centerx - 16, b3.y + 10))
 
-        # Sağ: Zaman - Sıcaklık Çevrim Eğrisi (T-t)
         ekran.blit(font_baslik.render("Zaman - Sıcaklık Çevrim Eğrisi (T-t)", True, (242, 246, 250)), (x_sag + sag_w // 2 - 125, y_top - 4))
         graf_rect = pygame.Rect(x_sag, y_top + 18, sag_w, 384)
         panel_ciz(ekran, graf_rect, 235, (68, 92, 114))
@@ -1301,7 +1307,6 @@ def main():
             pygame.draw.lines(ekran, (246, 152, 46), False, cizgi_pts, 3)
             pygame.draw.circle(ekran, (255, 220, 120), cizgi_pts[-1], 5)
 
-        # Alt Rapor Alanları (1. Fotodaki gibi büyük süre raporları + uyarı + özet)
         rapor_x = x_orta
         rapor_w = kart.right - x_orta - 14
         ry = max(by + 44, graf_rect.bottom + 10)
