@@ -233,7 +233,6 @@ def ses_sistemi_kur():
         sr = 22050
         rng = np.random.default_rng(2026)
 
-        # 1. Uzun ve tok fırın sesi (3.2 saniye)
         t_f = np.linspace(0, 3.2, int(sr * 3.2), endpoint=False)
         zarf_f = np.minimum(1.0, t_f / 0.25) * np.minimum(1.0, (3.2 - t_f) / 0.25)
         ugultu = (
@@ -245,7 +244,6 @@ def ses_sistemi_kur():
         mono_f = np.clip((ugultu + alev) * zarf_f * 32767, -32767, 32767).astype(np.int16)
         sesler["firin"] = pygame.sndarray.make_sound(np.column_stack((mono_f, mono_f)))
 
-        # 2. Tok şekil verme / çekiç sesi ("tok-tok")
         t_k = np.linspace(0, 0.44, int(sr * 0.44), endpoint=False)
         env1 = np.exp(-np.maximum(0.0, t_k - 0.04) * 26.0) * (1.0 - np.exp(-np.maximum(0.0, t_k - 0.04) * 260.0))
         env2 = np.exp(-np.maximum(0.0, t_k - 0.22) * 26.0) * (1.0 - np.exp(-np.maximum(0.0, t_k - 0.22) * 260.0))
@@ -255,7 +253,6 @@ def ses_sistemi_kur():
         mono_k = np.clip((tok1 + tok2 + tok_gurultu) * 32767, -32767, 32767).astype(np.int16)
         sesler["cekic"] = pygame.sndarray.make_sound(np.column_stack((mono_k, mono_k)))
 
-        # 3. Soğutma "cosss" sesi
         t_c = np.linspace(0, 1.0, int(sr * 1.0), endpoint=False)
         zarf_c = np.exp(-t_c * 1.5) * (1.0 - np.exp(-t_c * 40.0))
         gurultu_c = rng.standard_normal(len(t_c))
@@ -264,7 +261,6 @@ def ses_sistemi_kur():
         mono_c = np.clip(cos_dalga * zarf_c * 0.72 * 32767, -32767, 32767).astype(np.int16)
         sesler["cos"] = pygame.sndarray.make_sound(np.column_stack((mono_c, mono_c)))
 
-        # 4. Her adımda çalan tok ayak/adım sesi (0.11 sn)
         t_a = np.linspace(0, 0.11, int(sr * 0.11), endpoint=False)
         zarf_a = np.exp(-t_a * 48.0) * (1.0 - np.exp(-t_a * 320.0))
         adim_s = zarf_a * (0.55 * np.sin(2 * np.pi * 125 * t_a) + 0.22 * rng.standard_normal(len(t_a)))
@@ -333,7 +329,7 @@ def main():
 
     ekran = pygame.display.set_mode((pencere_w, pencere_h), pygame.RESIZABLE)
     fps_w, fps_h = ekran.get_size()
-    pygame.display.set_caption("YILMAZ ÇELİK — TPS/FPS Isıl İşlem ve Şekil Verme Simülasyonu ([F] Kamera, [F1] Panel)")
+    pygame.display.set_caption("YILMAZ ÇELİK — TPS/FPS Isıl İşlem ve Şekil Verme Simülasyonu ([Alt+Enter] Tam Ekran)")
     saat = pygame.time.Clock()
 
     fare_kilitli = True
@@ -348,10 +344,10 @@ def main():
     font_baslik = pygame.font.SysFont("segoeui", 16, bold=True)
     font_normal = pygame.font.SysFont("segoeui", 14)
     font_kucuk = pygame.font.SysFont("segoeui", 12)
+    font_kiyafet_yazi = pygame.font.SysFont("segoeui", 16, bold=True)
     font_duvar_buyuk = pygame.font.SysFont("segoeui", 34, bold=True)
     font_duvar = pygame.font.SysFont("segoeui", 24, bold=True)
 
-    # F1 paneli için daha büyük yazı tipleri
     font_f1_baslik = pygame.font.SysFont("segoeui", 18, bold=True)
     font_f1_normal = pygame.font.SysFont("segoeui", 15, bold=True)
     font_f1_kucuk = pygame.font.SysFont("segoeui", 14)
@@ -367,7 +363,10 @@ def main():
     yurume_faz = 0.0
     son_adim_sayaci = 0.0
 
-    # True = TPS (üçüncü şahıs), False = FPS (birinci şahıs) — [F] ile geçiş yapar
+    # Alt tuşuna basılı tutarken 360° karakter inceleme açıları (karakterin arkasından başlar)
+    inceleme_yaw = math.pi
+    inceleme_pitch = 0.14
+
     tps_modu = True
 
     near_z = 0.15
@@ -410,7 +409,7 @@ def main():
     bekleme_tamam = False
     soguma_tamam = False
 
-    mesaj = "Sivil başlangıç! [F] TPS/FPS geçiş, [B] İSG giy, [E] istasyon kullan."
+    mesaj = "Sivil başlangıç! [Alt+Enter] Tam Ekran, [Alt+Mouse] 360° İncele, [F] TPS/FPS, [B] İSG giy."
 
     def ses_cal(anahtar):
         snd = sesler.get(anahtar)
@@ -463,9 +462,15 @@ def main():
                 return True
         return False
 
-    def ekran_boyutunu_guncelle(yeni_w, yeni_h):
-        nonlocal ekran, fps_w, fps_h, odak
-        ekran = pygame.display.set_mode((yeni_w, yeni_h), pygame.RESIZABLE)
+    def ekran_modunu_guncelle(yeni_tam_ekran, w_hedef=None, h_hedef=None):
+        nonlocal tam_ekran, ekran, fps_w, fps_h, odak
+        tam_ekran = yeni_tam_ekran
+        if tam_ekran:
+            ekran = pygame.display.set_mode((tam_w, tam_h), pygame.FULLSCREEN)
+        else:
+            w_use = w_hedef if w_hedef else pencere_w
+            h_use = h_hedef if h_hedef else pencere_h
+            ekran = pygame.display.set_mode((w_use, h_use), pygame.RESIZABLE)
         fps_w, fps_h = ekran.get_size()
         odak = (fps_w * 0.5) / math.tan(fov * 0.5)
         if fare_kilitli:
@@ -664,32 +669,67 @@ def main():
         else:
             mesaj = "Şekil değiştirmek için parçayı 4. Şekil Verme Tezgâhına [E] ile koy ve [G] bas."
 
-    # [F] ile TPS (üçüncü şahıs) ve FPS (birinci şahıs) kamera konumu
-    def kamera_pozisyonu():
+    def alt_basili_mi():
+        k = pygame.key.get_pressed()
+        return bool(k[pygame.K_LALT] or k[pygame.K_RALT])
+
+    # Kamera konumu ve bakış vektörü (Alt basılıyken 360° karakter inceleme modu)
+    def kamera_frame():
+        hedef_z = 1.05 - egilme_oran * 0.30 + pz
+        if alt_basili_mi():
+            r_mesafe = 2.25
+            cwx = px + math.cos(inceleme_yaw) * math.cos(inceleme_pitch) * r_mesafe
+            cwy = py + math.sin(inceleme_yaw) * math.cos(inceleme_pitch) * r_mesafe
+            cwz = hedef_z + math.sin(inceleme_pitch) * r_mesafe
+
+            fx = px - cwx
+            fy = py - cwy
+            fz = hedef_z - cwz
+            boy = math.sqrt(fx * fx + fy * fy + fz * fz) + 1e-6
+            fx, fy, fz = fx / boy, fy / boy, fz / boy
+
+            # Sağ vektör: fwd x world_up (0, 0, 1)
+            rx = fy * 1.0 - fz * 0.0
+            ry = fz * 0.0 - fx * 1.0
+            rz = fx * 0.0 - fy * 0.0
+            r_boy = math.sqrt(rx * rx + ry * ry + rz * rz) + 1e-6
+            rx, ry, rz = rx / r_boy, ry / r_boy, rz / r_boy
+
+            # Kamera yukarı vektörü: right x fwd
+            ux = ry * fz - rz * fy
+            uy = rz * fx - rx * fz
+            uz = rx * fy - ry * fx
+            return (cwx, cwy, cwz), (fx, fy, fz), (rx, ry, rz), (ux, uy, uz)
+
+        cos_p, sin_p = math.cos(pitch), math.sin(pitch)
+        fx, fy = math.cos(yaw) * cos_p, math.sin(yaw) * cos_p
+        fz = sin_p
+        rx, ry, rz = math.sin(yaw), -math.cos(yaw), 0.0
+        ux = ry * fz - rz * fy
+        uy = rz * fx - rx * fz
+        uz = rx * fy - ry * fx
+
         if tps_modu:
             tps_mesafe = 2.35
             tps_yukseklik = 1.92 - egilme_oran * 0.45 + pz
-            cam_wx = px - math.cos(yaw) * tps_mesafe
-            cam_wy = py - math.sin(yaw) * tps_mesafe
-            cam_wz = tps_yukseklik
-            return cam_wx, cam_wy, cam_wz
-        fps_yukseklik = 1.62 - egilme_oran * 0.48 + pz
-        return px, py, fps_yukseklik
+            cwx = px - math.cos(yaw) * tps_mesafe
+            cwy = py - math.sin(yaw) * tps_mesafe
+            cwz = tps_yukseklik
+            return (cwx, cwy, cwz), (fx, fy, fz), (rx, ry, rz), (ux, uy, uz)
 
-    def dunyadan_kameraya(wx, wy, wz, cos_p, sin_p):
-        cwx, cwy, cwz = kamera_pozisyonu()
+        fps_yukseklik = 1.62 - egilme_oran * 0.48 + pz
+        return (px, py, fps_yukseklik), (fx, fy, fz), (rx, ry, rz), (ux, uy, uz)
+
+    def dunyadan_kameraya(wx, wy, wz, frame=None):
+        if frame is None:
+            frame = kamera_frame()
+        (cwx, cwy, cwz), (fx, fy, fz), (rx, ry, rz), (ux, uy, uz) = frame
         dx = wx - cwx
         dy = wy - cwy
         dz = wz - cwz
-
-        fx, fy = math.cos(yaw), math.sin(yaw)
-        rx, ry = math.sin(yaw), -math.cos(yaw)
-
-        cam_x = dx * rx + dy * ry
-        fwd = dx * fx + dy * fy
-
-        cam_y = fwd * cos_p + dz * sin_p
-        cam_z = -fwd * sin_p + dz * cos_p
+        cam_x = dx * rx + dy * ry + dz * rz
+        cam_y = dx * fx + dy * fy + dz * fz
+        cam_z = dx * ux + dy * uy + dz * uz
         return (cam_x, cam_y, cam_z)
 
     def kamera_noktasi(cam_x, cam_y, cam_z):
@@ -699,8 +739,8 @@ def main():
         sy = fps_h * 0.5 - (cam_z / cam_y) * odak
         return (sx, sy)
 
-    def kirpilmis_cokgen_ciz(noktalar_3d, renk, cos_p, sin_p, kenar_renk=None, kalinlik=1):
-        cam_pts = [dunyadan_kameraya(p[0], p[1], p[2], cos_p, sin_p) for p in noktalar_3d]
+    def kirpilmis_cokgen_ciz(noktalar_3d, renk, frame, kenar_renk=None, kalinlik=1):
+        cam_pts = [dunyadan_kameraya(p[0], p[1], p[2], frame) for p in noktalar_3d]
         if not cam_pts:
             return
         clipped = []
@@ -735,34 +775,34 @@ def main():
             if kenar_renk:
                 pygame.draw.polygon(ekran, kenar_renk, pts_2d, kalinlik)
 
-    def kutu_3d_ciz(pts_alt_4, pts_ust_4, renk_ust, renk_yan, mesafe, cos_p, sin_p, kenar_renk=(24, 28, 34), kalinlik=1):
+    def kutu_3d_ciz(pts_alt_4, pts_ust_4, renk_ust, renk_yan, mesafe, frame, kenar_renk=(24, 28, 34), kalinlik=1):
         u_col = golgele(renk_ust, mesafe)
         y_col = golgele(renk_yan, mesafe)
         d_col = golgele(renk_yan, mesafe + 2.0)
         for i in range(4):
             j = (i + 1) % 4
-            kirpilmis_cokgen_ciz([pts_alt_4[i], pts_alt_4[j], pts_ust_4[j], pts_ust_4[i]], y_col, cos_p, sin_p, kenar_renk, kalinlik)
-        kirpilmis_cokgen_ciz(pts_ust_4, u_col, cos_p, sin_p, kenar_renk, kalinlik)
-        kirpilmis_cokgen_ciz(list(reversed(pts_alt_4)), d_col, cos_p, sin_p, kenar_renk, kalinlik)
+            kirpilmis_cokgen_ciz([pts_alt_4[i], pts_alt_4[j], pts_ust_4[j], pts_ust_4[i]], y_col, frame, kenar_renk, kalinlik)
+        kirpilmis_cokgen_ciz(pts_ust_4, u_col, frame, kenar_renk, kalinlik)
+        kirpilmis_cokgen_ciz(list(reversed(pts_alt_4)), d_col, frame, kenar_renk, kalinlik)
 
-    def parca_kutu_ciz(cx_w, cy_w, z0, z1, w, d, renk_ust, renk_yan, mesafe, cos_p, sin_p):
+    def parca_kutu_ciz(cx_w, cy_w, z0, z1, w, d, renk_ust, renk_yan, mesafe, frame):
         hx, hy = w * 0.5, d * 0.5
         a0, a1, a2, a3 = (cx_w - hx, cy_w - hy, z0), (cx_w + hx, cy_w - hy, z0), (cx_w + hx, cy_w + hy, z0), (cx_w - hx, cy_w + hy, z0)
         u0, u1, u2, u3 = (cx_w - hx, cy_w - hy, z1), (cx_w + hx, cy_w - hy, z1), (cx_w + hx, cy_w + hy, z1), (cx_w - hx, cy_w + hy, z1)
-        kutu_3d_ciz([a0, a1, a2, a3], [u0, u1, u2, u3], renk_ust, renk_yan, mesafe, cos_p, sin_p, (30, 34, 40), 1)
+        kutu_3d_ciz([a0, a1, a2, a3], [u0, u1, u2, u3], renk_ust, renk_yan, mesafe, frame, (30, 34, 40), 1)
 
-    def silindir_ciz(cx_w, cy_w, z0, z1, r, renk_ust, renk_yan, mesafe, cos_p, sin_p):
+    def silindir_ciz(cx_w, cy_w, z0, z1, r, renk_ust, renk_yan, mesafe, frame):
         seg = 12
         alt = [(cx_w + math.cos(2 * math.pi * k / seg) * r, cy_w + math.sin(2 * math.pi * k / seg) * r, z0) for k in range(seg)]
         ust = [(cx_w + math.cos(2 * math.pi * k / seg) * r, cy_w + math.sin(2 * math.pi * k / seg) * r, z1) for k in range(seg)]
         y_col, u_col = golgele(renk_yan, mesafe), golgele(renk_ust, mesafe)
         for k in range(seg):
             nk = (k + 1) % seg
-            kirpilmis_cokgen_ciz([alt[k], alt[nk], ust[nk], ust[k]], y_col, cos_p, sin_p, (30, 34, 40), 1)
-        kirpilmis_cokgen_ciz(ust, u_col, cos_p, sin_p, (148, 154, 162), 1)
+            kirpilmis_cokgen_ciz([alt[k], alt[nk], ust[nk], ust[k]], y_col, frame, (30, 34, 40), 1)
+        kirpilmis_cokgen_ciz(ust, u_col, frame, (148, 154, 162), 1)
 
-    def cokgen_prizma_ciz(cx_w, cy_w, z_alt, h, ofsetler, T, cos_p, sin_p, olcek=1.0):
-        cwx, cwy, _ = kamera_pozisyonu()
+    def cokgen_prizma_ciz(cx_w, cy_w, z_alt, h, ofsetler, T, frame, olcek=1.0):
+        cwx, cwy, _ = frame[0]
         mesafe = math.hypot(cx_w - cwx, cy_w - cwy)
         alt_pts = [(cx_w + ox * olcek, cy_w + oy * olcek, z_alt) for ox, oy in ofsetler]
         ust_pts = [(cx_w + ox * olcek, cy_w + oy * olcek, z_alt + h * olcek) for ox, oy in ofsetler]
@@ -771,14 +811,14 @@ def main():
         n = len(ofsetler)
         for i in range(n):
             j = (i + 1) % n
-            kirpilmis_cokgen_ciz([alt_pts[i], alt_pts[j], ust_pts[j], ust_pts[i]], y_col, cos_p, sin_p, (28, 32, 38), 1)
-        kirpilmis_cokgen_ciz(ust_pts, u_col, cos_p, sin_p, (218, 224, 230), 2)
+            kirpilmis_cokgen_ciz([alt_pts[i], alt_pts[j], ust_pts[j], ust_pts[i]], y_col, frame, (28, 32, 38), 1)
+        kirpilmis_cokgen_ciz(ust_pts, u_col, frame, (218, 224, 230), 2)
 
-    def celik_parca_ciz(cx_w, cy_w, z_alt, T, sekil_adi, cos_p, sin_p, olcek=1.0):
+    def celik_parca_ciz(cx_w, cy_w, z_alt, T, sekil_adi, frame, olcek=1.0):
         if sekil_adi == "Mil Taslağı":
             pts = [(-0.34, -0.07), (-0.15, -0.10), (0.15, -0.10), (0.34, -0.07),
                    (0.34, 0.07), (0.15, 0.10), (-0.15, 0.10), (-0.34, 0.07)]
-            cokgen_prizma_ciz(cx_w, cy_w, z_alt, 0.12, pts, T, cos_p, sin_p, olcek)
+            cokgen_prizma_ciz(cx_w, cy_w, z_alt, 0.12, pts, T, frame, olcek)
         elif sekil_adi == "Dişli Taslağı":
             pts = []
             for k in range(12):
@@ -787,31 +827,32 @@ def main():
                 r_dis = 0.21 if k % 2 == 0 else 0.16
                 pts.append((math.cos(aci) * r_ic, math.sin(aci) * r_ic))
                 pts.append((math.cos(aci) * r_dis, math.sin(aci) * r_dis))
-            cokgen_prizma_ciz(cx_w, cy_w, z_alt, 0.13, pts, T, cos_p, sin_p, olcek)
+            cokgen_prizma_ciz(cx_w, cy_w, z_alt, 0.13, pts, T, frame, olcek)
         elif sekil_adi == "Lama":
             pts = [(-0.36, -0.11), (0.36, -0.11), (0.36, 0.11), (-0.36, 0.11)]
-            cokgen_prizma_ciz(cx_w, cy_w, z_alt, 0.07, pts, T, cos_p, sin_p, olcek)
+            cokgen_prizma_ciz(cx_w, cy_w, z_alt, 0.07, pts, T, frame, olcek)
         elif sekil_adi == "Kama":
             pts = [(-0.24, -0.09), (0.04, -0.09), (0.24, -0.05), (0.24, 0.05), (0.04, 0.09), (-0.24, 0.09)]
-            cokgen_prizma_ciz(cx_w, cy_w, z_alt, 0.11, pts, T, cos_p, sin_p, olcek)
+            cokgen_prizma_ciz(cx_w, cy_w, z_alt, 0.11, pts, T, frame, olcek)
         elif sekil_adi == "Burç":
             pts = [(math.cos(2 * math.pi * k / 12) * 0.18, math.sin(2 * math.pi * k / 12) * 0.18) for k in range(12)]
-            cokgen_prizma_ciz(cx_w, cy_w, z_alt, 0.18, pts, T, cos_p, sin_p, olcek)
+            cokgen_prizma_ciz(cx_w, cy_w, z_alt, 0.18, pts, T, frame, olcek)
         elif sekil_adi == "Flanş":
             pts = [(-0.24, -0.16), (0.24, -0.16), (0.24, 0.16), (-0.24, 0.16)]
-            cokgen_prizma_ciz(cx_w, cy_w, z_alt, 0.08, pts, T, cos_p, sin_p, olcek)
+            cokgen_prizma_ciz(cx_w, cy_w, z_alt, 0.08, pts, T, frame, olcek)
         elif sekil_adi == "Eksantrik Mili":
             pts = [(-0.32, -0.08), (-0.08, -0.15), (0.14, -0.14), (0.32, -0.07),
                    (0.32, 0.07), (0.14, 0.09), (-0.08, 0.08), (-0.32, 0.08)]
-            cokgen_prizma_ciz(cx_w, cy_w, z_alt, 0.12, pts, T, cos_p, sin_p, olcek)
+            cokgen_prizma_ciz(cx_w, cy_w, z_alt, 0.12, pts, T, frame, olcek)
         else:
             pts = [(-0.20, -0.14), (0.20, -0.14), (0.20, 0.14), (-0.20, 0.14)]
-            cokgen_prizma_ciz(cx_w, cy_w, z_alt, 0.16, pts, T, cos_p, sin_p, olcek)
+            cokgen_prizma_ciz(cx_w, cy_w, z_alt, 0.16, pts, T, frame, olcek)
 
-    def tps_karakter_ciz(cos_p, sin_p):
-        if not tps_modu:
+    # Karakter çizimi: TPS modunda veya Alt ile 360° incelemede tam görünür
+    def karakter_ciz(frame):
+        if not tps_modu and not alt_basili_mi():
             return
-        cwx, cwy, _ = kamera_pozisyonu()
+        cwx, cwy, _ = frame[0]
         mes = math.hypot(px - cwx, py - cwy)
 
         fx, fy = math.cos(yaw), math.sin(yaw)
@@ -833,7 +874,7 @@ def main():
                 w_nokta(i1, s1, z1),
                 w_nokta(i0, s1, z1),
             ]
-            kutu_3d_ciz(alt, ust, renk_ust, renk_yan, mes, cos_p, sin_p, kenar, 1)
+            kutu_3d_ciz(alt, ust, renk_ust, renk_yan, mes, frame, kenar, 1)
 
         egil_z = egilme_oran * 0.36
         salinim = math.sin(yurume_faz) * 0.14
@@ -866,15 +907,17 @@ def main():
         g_ust = 1.40 - egil_z
         yerel_kutu(-0.13, 0.13, -0.23, 0.23, g_alt, g_ust, govde_ust, govde_yan)
 
-        # Sivilken sırt çantası; iş kıyafeti giyildiğinde sırt çantası kalkar ve arkada YILMAZ ÇELİK yazar
+        # Sivilken sırt çantası; iş kıyafeti giyildiğinde çanta kalkar ve arkada büyük YILMAZ TİCARET yazar
         if not is_kiyafeti_giyili:
             yerel_kutu(-0.22, -0.13, -0.16, 0.16, g_alt + 0.12, g_ust - 0.08, (92, 76, 58), (70, 58, 44))
         else:
-            yerel_kutu(-0.14, 0.14, -0.24, -0.17, g_ust - 0.12, g_ust - 0.06, (242, 194, 62), (210, 164, 42))
-            yerel_kutu(-0.14, 0.14, 0.17, 0.24, g_ust - 0.12, g_ust - 0.06, (242, 194, 62), (210, 164, 42))
-            p_sirt = kamera_noktasi(*dunyadan_kameraya(px - fx * 0.14, py - fy * 0.14, (g_alt + g_ust) * 0.5, cos_p, sin_p))
-            if p_sirt and mes < 10.0:
-                t_sirt = font_kucuk.render("YILMAZ ÇELİK", True, (250, 218, 92))
+            yerel_kutu(-0.14, 0.14, -0.24, -0.17, g_ust - 0.11, g_ust - 0.06, (242, 194, 62), (210, 164, 42))
+            yerel_kutu(-0.14, 0.14, 0.17, 0.24, g_ust - 0.11, g_ust - 0.06, (242, 194, 62), (210, 164, 42))
+            p_sirt = kamera_noktasi(*dunyadan_kameraya(px - fx * 0.14, py - fy * 0.14, (g_alt + g_ust) * 0.52, frame))
+            if p_sirt and mes < 11.0:
+                t_sirt = font_kiyafet_yazi.render("YILMAZ TİCARET", True, (255, 224, 96))
+                bg_r = pygame.Rect(int(p_sirt[0]) - t_sirt.get_width() // 2 - 4, int(p_sirt[1]) - t_sirt.get_height() // 2 - 2, t_sirt.get_width() + 8, t_sirt.get_height() + 4)
+                pygame.draw.rect(ekran, (26, 38, 56), bg_r, border_radius=4)
                 ekran.blit(t_sirt, (int(p_sirt[0]) - t_sirt.get_width() // 2, int(p_sirt[1]) - t_sirt.get_height() // 2))
 
         uzan_ileri = 0.28 if parca_konum == "elde" else 0.0
@@ -890,26 +933,42 @@ def main():
         if parca_konum == "elde":
             celik_parca_ciz(
                 px + fx * 0.36, py + fy * 0.36, g_ust - 0.34,
-                parca_T, SEKILLER[sekil_idx], cos_p, sin_p, olcek=0.72
+                parca_T, SEKILLER[sekil_idx], frame, olcek=0.72
             )
 
+        # Baş ve belirgin yüz detayları (kulak, göz, burun, ağız)
         k_alt = g_ust + 0.02
-        k_ust = k_alt + 0.24
+        k_ust = k_alt + 0.26
         yerel_kutu(-0.11, 0.11, -0.11, 0.11, k_alt, k_ust, (226, 182, 152), (186, 144, 118))
 
+        # Sol ve sağ kulak
+        yerel_kutu(-0.04, 0.04, -0.135, -0.105, k_alt + 0.09, k_alt + 0.18, (214, 168, 138), (174, 132, 106))
+        yerel_kutu(-0.04, 0.04, 0.105, 0.135, k_alt + 0.09, k_alt + 0.18, (214, 168, 138), (174, 132, 106))
+
+        # Gözler (ak + koyu bebek)
+        for goz_s in (-0.052, 0.052):
+            yerel_kutu(0.105, 0.122, goz_s - 0.024, goz_s + 0.024, k_alt + 0.145, k_alt + 0.185, (245, 248, 252), (235, 238, 242), None)
+            yerel_kutu(0.118, 0.130, goz_s - 0.011, goz_s + 0.011, k_alt + 0.152, k_alt + 0.178, (32, 36, 44), (24, 28, 34), None)
+
+        # Burun (öne çıkıntılı)
+        yerel_kutu(0.105, 0.155, -0.022, 0.022, k_alt + 0.095, k_alt + 0.148, (216, 170, 140), (176, 134, 108))
+
+        # Ağız
+        yerel_kutu(0.106, 0.125, -0.042, 0.042, k_alt + 0.045, k_alt + 0.068, (158, 76, 76), (132, 62, 62), None)
+
         if gozluk_giyili:
-            yerel_kutu(0.09, 0.14, -0.09, -0.015, k_alt + 0.12, k_alt + 0.19, (134, 212, 242), (92, 168, 198))
-            yerel_kutu(0.09, 0.14, 0.015, 0.09, k_alt + 0.12, k_alt + 0.19, (134, 212, 242), (92, 168, 198))
+            yerel_kutu(0.125, 0.150, -0.095, -0.015, k_alt + 0.135, k_alt + 0.198, (134, 212, 242), (92, 168, 198))
+            yerel_kutu(0.125, 0.150, 0.015, 0.095, k_alt + 0.135, k_alt + 0.198, (134, 212, 242), (92, 168, 198))
 
         if baret_giyili:
             yerel_kutu(-0.13, 0.13, -0.13, 0.13, k_ust - 0.01, k_ust + 0.07, (236, 188, 52), (192, 148, 32))
             yerel_kutu(0.11, 0.20, -0.09, 0.09, k_ust - 0.01, k_ust + 0.03, (246, 202, 68), (204, 160, 40))
 
-    def isg_nesnesi_ciz(isg, cos_p, sin_p):
+    def isg_nesnesi_ciz(isg, frame):
         wx = ODA_X_MIN + 0.08
         cy_w = isg["y"]
         cz_w = isg["z"]
-        cwx, cwy, _ = kamera_pozisyonu()
+        cwx, cwy, _ = frame[0]
         mes = math.hypot(wx - cwx, cy_w - cwy)
         giyildi = isg["id"] in giyili_isg
         col = golgele((88, 102, 92) if giyildi else isg["renk"], mes)
@@ -917,7 +976,7 @@ def main():
         kirpilmis_cokgen_ciz(
             [(ODA_X_MIN + 0.04, cy_w, cz_w + 0.20), (ODA_X_MIN + 0.12, cy_w, cz_w + 0.20),
              (ODA_X_MIN + 0.12, cy_w, cz_w + 0.14), (ODA_X_MIN + 0.04, cy_w, cz_w + 0.14)],
-            (195, 200, 208), cos_p, sin_p, None, 0
+            (195, 200, 208), frame, None, 0
         )
 
         iid = isg["id"]
@@ -926,45 +985,45 @@ def main():
                 kirpilmis_cokgen_ciz(
                     [(wx, cy_w + oy - 0.07, cz_w - 0.04), (wx, cy_w + oy + 0.07, cz_w - 0.04),
                      (wx, cy_w + oy + 0.07, cz_w + 0.05), (wx, cy_w + oy - 0.07, cz_w + 0.05)],
-                    col, cos_p, sin_p, (225, 232, 238), 2
+                    col, frame, (225, 232, 238), 2
                 )
         elif iid == "baret":
             kirpilmis_cokgen_ciz(
                 [(wx, cy_w - 0.15, cz_w - 0.04), (wx, cy_w + 0.15, cz_w - 0.04),
                  (wx, cy_w + 0.12, cz_w + 0.09), (wx, cy_w - 0.12, cz_w + 0.09)],
-                col, cos_p, sin_p, (225, 230, 236), 2
+                col, frame, (225, 230, 236), 2
             )
         elif iid == "eldiven":
             kirpilmis_cokgen_ciz(
                 [(wx, cy_w - 0.09, cz_w - 0.12), (wx, cy_w + 0.09, cz_w - 0.12),
                  (wx, cy_w + 0.10, cz_w + 0.04), (wx, cy_w - 0.10, cz_w + 0.04)],
-                col, cos_p, sin_p, (225, 230, 236), 2
+                col, frame, (225, 230, 236), 2
             )
         elif iid == "kiyafet":
             kirpilmis_cokgen_ciz(
                 [(wx, cy_w - 0.14, cz_w - 0.22), (wx, cy_w + 0.14, cz_w - 0.22),
                  (wx, cy_w + 0.12, cz_w + 0.04), (wx, cy_w - 0.12, cz_w + 0.04)],
-                col, cos_p, sin_p, (225, 230, 236), 2
+                col, frame, (225, 230, 236), 2
             )
         else:
             kirpilmis_cokgen_ciz(
                 [(wx, cy_w - 0.16, cz_w - 0.06), (wx, cy_w + 0.16, cz_w - 0.06),
                  (wx, cy_w + 0.10, cz_w + 0.07), (wx, cy_w - 0.04, cz_w + 0.07)],
-                col, cos_p, sin_p, (225, 230, 236), 2
+                col, frame, (225, 230, 236), 2
             )
 
-        p_etiket = kamera_noktasi(*dunyadan_kameraya(ODA_X_MIN + 0.12, cy_w, cz_w + 0.28, cos_p, sin_p))
+        p_etiket = kamera_noktasi(*dunyadan_kameraya(ODA_X_MIN + 0.12, cy_w, cz_w + 0.28, frame))
         if p_etiket and mes < 15.0:
             durum_yazi = f"{isg['ad']} [GİYİLİ]" if giyildi else f"{isg['ad']} ([B] Giy)"
             t_item = font_kucuk.render(durum_yazi, True, (138, 224, 156) if giyildi else (242, 214, 128))
             ekran.blit(t_item, (int(p_etiket[0]) - t_item.get_width() // 2, int(p_etiket[1]) - t_item.get_height() // 2))
 
-    def firin_efekt_ciz(x, y, w, d, h, baca_z, mesafe, cos_p, sin_p, aktif):
+    def firin_efekt_ciz(x, y, w, d, h, baca_z, mesafe, frame, aktif):
         ates_renk = (224, 96, 26) if aktif else (118, 48, 20)
         kirpilmis_cokgen_ciz(
             [(x - w * 0.26, y - d * 0.515, 0.52), (x + w * 0.26, y - d * 0.515, 0.52),
              (x + w * 0.26, y - d * 0.515, 0.98), (x - w * 0.26, y - d * 0.515, 0.98)],
-            golgele(ates_renk, mesafe), cos_p, sin_p, (240, 165, 65), 1
+            golgele(ates_renk, mesafe), frame, (240, 165, 65), 1
         )
         for i in range(4):
             faz = (zaman_sayaci * 0.65 + i * 0.25) % 1.0
@@ -973,69 +1032,68 @@ def main():
             dy = y + faz * 0.12
             r_duman = 0.11 + faz * 0.18
             duman_renk = golgele((150, 156, 164), mesafe)
-            silindir_ciz(dx, dy, dz, dz + 0.09, r_duman, duman_renk, duman_renk, mesafe, cos_p, sin_p)
+            silindir_ciz(dx, dy, dz, dz + 0.09, r_duman, duman_renk, duman_renk, mesafe, frame)
 
-    def ekipman_ciz_3d(eq, cos_p, sin_p):
+    def ekipman_ciz_3d(eq, frame):
         w, d, h = eq["w"], eq["d"], eq["h"]
         x, y = eq["x"], eq["y"]
         tip = eq["tip"]
-        cwx, cwy, _ = kamera_pozisyonu()
+        cwx, cwy, _ = frame[0]
         mesafe = math.hypot(x - cwx, y - cwy)
 
         if tip == "masa":
             for ox in (-w * 0.43, w * 0.43):
                 for oy in (-d * 0.42, d * 0.42):
-                    parca_kutu_ciz(x + ox, y + oy, 0.0, h - 0.08, 0.07, 0.07, ANTRASIT_KOYU, ANTRASIT_KOYU, mesafe, cos_p, sin_p)
-            parca_kutu_ciz(x, y, h - 0.08, h, w, d, (44, 46, 50), ANTRASIT_KOYU, mesafe, cos_p, sin_p)
-            # Masada kir / yağ lekesi
+                    parca_kutu_ciz(x + ox, y + oy, 0.0, h - 0.08, 0.07, 0.07, ANTRASIT_KOYU, ANTRASIT_KOYU, mesafe, frame)
+            parca_kutu_ciz(x, y, h - 0.08, h, w, d, (44, 46, 50), ANTRASIT_KOYU, mesafe, frame)
             kirpilmis_cokgen_ciz(
                 [(x - w * 0.28, y - d * 0.18, h + 0.002), (x + w * 0.12, y - d * 0.22, h + 0.002),
                  (x + w * 0.22, y + d * 0.16, h + 0.002), (x - w * 0.18, y + d * 0.20, h + 0.002)],
-                (22, 24, 28), cos_p, sin_p, None, 0
+                (22, 24, 28), frame, None, 0
             )
             tabla_z = h
         elif tip == "firin":
-            parca_kutu_ciz(x, y, 0.0, 0.35, w * 0.92, d * 0.92, ANTRASIT, ANTRASIT_KOYU, mesafe, cos_p, sin_p)
-            parca_kutu_ciz(x, y, 0.35, h, w, d, (96, 52, 36), (68, 36, 24), mesafe, cos_p, sin_p)
-            parca_kutu_ciz(x, y, h, h + 0.08, w * 1.04, d * 1.04, ANTRASIT, ANTRASIT_KOYU, mesafe, cos_p, sin_p)
+            parca_kutu_ciz(x, y, 0.0, 0.35, w * 0.92, d * 0.92, ANTRASIT, ANTRASIT_KOYU, mesafe, frame)
+            parca_kutu_ciz(x, y, 0.35, h, w, d, (96, 52, 36), (68, 36, 24), mesafe, frame)
+            parca_kutu_ciz(x, y, h, h + 0.08, w * 1.04, d * 1.04, ANTRASIT, ANTRASIT_KOYU, mesafe, frame)
             baca_z = h + 0.42
-            parca_kutu_ciz(x + w * 0.25, y, h + 0.08, baca_z, 0.22, 0.22, ANTRASIT, ANTRASIT_KOYU, mesafe, cos_p, sin_p)
-            firin_efekt_ciz(x, y, w, d, h, baca_z, mesafe, cos_p, sin_p, parca_konum == "firin")
+            parca_kutu_ciz(x + w * 0.25, y, h + 0.08, baca_z, 0.22, 0.22, ANTRASIT, ANTRASIT_KOYU, mesafe, frame)
+            firin_efekt_ciz(x, y, w, d, h, baca_z, mesafe, frame, parca_konum == "firin")
             tabla_z = baca_z + 0.35
         elif tip == "bekleme":
             for ox in (-w * 0.43, w * 0.43):
                 for oy in (-d * 0.42, d * 0.42):
-                    parca_kutu_ciz(x + ox, y + oy, 0.0, h - 0.08, 0.07, 0.07, ANTRASIT_KOYU, ANTRASIT_KOYU, mesafe, cos_p, sin_p)
-            parca_kutu_ciz(x, y, h - 0.08, h, w, d, (44, 46, 50), ANTRASIT_KOYU, mesafe, cos_p, sin_p)
+                    parca_kutu_ciz(x + ox, y + oy, 0.0, h - 0.08, 0.07, 0.07, ANTRASIT_KOYU, ANTRASIT_KOYU, mesafe, frame)
+            parca_kutu_ciz(x, y, h - 0.08, h, w, d, (44, 46, 50), ANTRASIT_KOYU, mesafe, frame)
             kirpilmis_cokgen_ciz(
                 [(x - w * 0.22, y - d * 0.14, h + 0.002), (x + w * 0.18, y - d * 0.16, h + 0.002),
                  (x + w * 0.14, y + d * 0.18, h + 0.002), (x - w * 0.24, y + d * 0.12, h + 0.002)],
-                (22, 24, 28), cos_p, sin_p, None, 0
+                (22, 24, 28), frame, None, 0
             )
             tabla_z = h
         elif tip == "sekil":
-            parca_kutu_ciz(x, y, 0.0, 0.72, w * 0.85, d * 0.85, (44, 46, 50), ANTRASIT_KOYU, mesafe, cos_p, sin_p)
-            parca_kutu_ciz(x, y, 0.72, h, w * 0.55, d * 0.55, (52, 56, 62), ANTRASIT_KOYU, mesafe, cos_p, sin_p)
+            parca_kutu_ciz(x, y, 0.0, 0.72, w * 0.85, d * 0.85, (44, 46, 50), ANTRASIT_KOYU, mesafe, frame)
+            parca_kutu_ciz(x, y, 0.72, h, w * 0.55, d * 0.55, (52, 56, 62), ANTRASIT_KOYU, mesafe, frame)
             tabla_z = h
         elif tip == "raf":
             for ox in (-w * 0.43, w * 0.43):
                 for oy in (-d * 0.42, d * 0.42):
-                    parca_kutu_ciz(x + ox, y + oy, 0.0, h + 0.65, 0.07, 0.07, ANTRASIT_KOYU, ANTRASIT_KOYU, mesafe, cos_p, sin_p)
-            parca_kutu_ciz(x, y, 0.35, 0.41, w, d, ANTRASIT, ANTRASIT_KOYU, mesafe, cos_p, sin_p)
-            parca_kutu_ciz(x, y, h - 0.06, h, w, d, ANTRASIT, ANTRASIT_KOYU, mesafe, cos_p, sin_p)
+                    parca_kutu_ciz(x + ox, y + oy, 0.0, h + 0.65, 0.07, 0.07, ANTRASIT_KOYU, ANTRASIT_KOYU, mesafe, frame)
+            parca_kutu_ciz(x, y, 0.35, 0.41, w, d, ANTRASIT, ANTRASIT_KOYU, mesafe, frame)
+            parca_kutu_ciz(x, y, h - 0.06, h, w, d, ANTRASIT, ANTRASIT_KOYU, mesafe, frame)
             tabla_z = h + 0.65
         else:
             dk = 0.08
-            parca_kutu_ciz(x, y, 0.0, 0.08, w, d, ANTRASIT, ANTRASIT_KOYU, mesafe, cos_p, sin_p)
-            parca_kutu_ciz(x, y, 0.08, h - 0.03, w - dk * 2, d - dk * 2, eq["renk"], golgele(eq["renk"], 1.3), mesafe, cos_p, sin_p)
-            parca_kutu_ciz(x, y - d * 0.5 + dk * 0.5, 0.08, h, w, dk, ANTRASIT, ANTRASIT_KOYU, mesafe, cos_p, sin_p)
-            parca_kutu_ciz(x, y + d * 0.5 - dk * 0.5, 0.08, h, w, dk, ANTRASIT, ANTRASIT_KOYU, mesafe, cos_p, sin_p)
-            parca_kutu_ciz(x - w * 0.5 + dk * 0.5, y, 0.08, h, dk, d - dk * 2, ANTRASIT, ANTRASIT_KOYU, mesafe, cos_p, sin_p)
-            parca_kutu_ciz(x + w * 0.5 - dk * 0.5, y, 0.08, h, dk, d - dk * 2, ANTRASIT, ANTRASIT_KOYU, mesafe, cos_p, sin_p)
+            parca_kutu_ciz(x, y, 0.0, 0.08, w, d, ANTRASIT, ANTRASIT_KOYU, mesafe, frame)
+            parca_kutu_ciz(x, y, 0.08, h - 0.03, w - dk * 2, d - dk * 2, eq["renk"], golgele(eq["renk"], 1.3), mesafe, frame)
+            parca_kutu_ciz(x, y - d * 0.5 + dk * 0.5, 0.08, h, w, dk, ANTRASIT, ANTRASIT_KOYU, mesafe, frame)
+            parca_kutu_ciz(x, y + d * 0.5 - dk * 0.5, 0.08, h, w, dk, ANTRASIT, ANTRASIT_KOYU, mesafe, frame)
+            parca_kutu_ciz(x - w * 0.5 + dk * 0.5, y, 0.08, h, dk, d - dk * 2, ANTRASIT, ANTRASIT_KOYU, mesafe, frame)
+            parca_kutu_ciz(x + w * 0.5 - dk * 0.5, y, 0.08, h, dk, d - dk * 2, ANTRASIT, ANTRASIT_KOYU, mesafe, frame)
             tabla_z = h
 
         if eq["id"] == "tezgah" and parca_konum == "tezgah":
-            celik_parca_ciz(x, y, h, parca_T, SEKILLER[sekil_idx], cos_p, sin_p)
+            celik_parca_ciz(x, y, h, parca_T, SEKILLER[sekil_idx], frame)
 
         parca_burada = (
             (eq["id"] == "firin" and parca_konum == "firin")
@@ -1045,15 +1103,15 @@ def main():
         )
         if parca_burada:
             z_k = 0.62 if eq["id"] == "firin" else (h - 0.02 if tip == "tank" else h)
-            celik_parca_ciz(x, y, z_k, parca_T, SEKILLER[sekil_idx], cos_p, sin_p)
+            celik_parca_ciz(x, y, z_k, parca_T, SEKILLER[sekil_idx], frame)
 
         if eq["id"] == "raf" and raftaki_parcalar:
             for idx_r, rp in enumerate(raftaki_parcalar[-6:]):
                 of_x = -0.45 + (idx_r % 3) * 0.45
                 of_y = -0.15 + (idx_r // 3) * 0.30
-                celik_parca_ciz(x + of_x, y + of_y, h, rp["T"], rp["sekil"], cos_p, sin_p, olcek=0.65)
+                celik_parca_ciz(x + of_x, y + of_y, h, rp["T"], rp["sekil"], frame, olcek=0.65)
 
-        c_pt = dunyadan_kameraya(x, y, tabla_z + 0.25, cos_p, sin_p)
+        c_pt = dunyadan_kameraya(x, y, tabla_z + 0.25, frame)
         pr = kamera_noktasi(*c_pt) if c_pt else None
         if pr and mesafe < 16.0:
             sx, sy = pr
@@ -1061,14 +1119,14 @@ def main():
                 yazi = font_kucuk.render(eq["ad"], True, (238, 224, 168))
                 ekran.blit(yazi, (int(sx) - yazi.get_width() // 2, int(sy)))
 
-    def dekor_nesneleri_ciz(cos_p, sin_p):
-        cwx, cwy, _ = kamera_pozisyonu()
+    def dekor_nesneleri_ciz(frame):
+        cwx, cwy, _ = frame[0]
         for dk in DEKOR_NESNELER:
             mesafe = math.hypot(dk["x"] - cwx, dk["y"] - cwy)
             if dk["tip"] == "silindir":
-                silindir_ciz(dk["x"], dk["y"], 0.0, dk["h"], dk["w"] * 0.45, dk["renk"], ANTRASIT_KOYU, mesafe, cos_p, sin_p)
+                silindir_ciz(dk["x"], dk["y"], 0.0, dk["h"], dk["w"] * 0.45, dk["renk"], ANTRASIT_KOYU, mesafe, frame)
             else:
-                parca_kutu_ciz(dk["x"], dk["y"], 0.0, dk["h"], dk["w"], dk["d"], dk["renk"], ANTRASIT_KOYU, mesafe, cos_p, sin_p)
+                parca_kutu_ciz(dk["x"], dk["y"], 0.0, dk["h"], dk["w"], dk["d"], dk["renk"], ANTRASIT_KOYU, mesafe, frame)
 
     def gosterisli_odul_ekrani_ciz():
         karartma = pygame.Surface((fps_w, fps_h), pygame.SRCALPHA)
@@ -1090,10 +1148,8 @@ def main():
         ekran.blit(t2, (kart.centerx - t2.get_width() // 2, kart.y + 115))
         ekran.blit(t3, (kart.centerx - t3.get_width() // 2, kart.y + 225))
 
-    def crosshair_hedefi(cos_p, sin_p):
-        fx, fy = math.cos(yaw) * cos_p, math.sin(yaw) * cos_p
-        fz = math.sin(pitch)
-        cwx, cwy, cwz = kamera_pozisyonu()
+    def crosshair_hedefi(frame):
+        (cwx, cwy, cwz), (fx, fy, fz), _, _ = frame
         en_iyi = None
         en_iyi_aci = 0.16
         for eq in EKIPMANLAR:
@@ -1111,8 +1167,8 @@ def main():
                 en_iyi = (eq, mes)
         return en_iyi
 
-    def duvar_ve_cati_ciz(cos_p, sin_p):
-        cwx, cwy, _ = kamera_pozisyonu()
+    def duvar_ve_cati_ciz(frame):
+        cwx, cwy, _ = frame[0]
         paneller = [
             (math.hypot(0.0 - cwx, 0.0 - cwy) + 5.0,
              [(ODA_X_MIN, ODA_Y_MIN, DUVAR_Z), (ODA_X_MAX, ODA_Y_MIN, DUVAR_Z),
@@ -1163,7 +1219,6 @@ def main():
                 (54, 62, 70), (112, 184, 130), 2
             ))
 
-        # Duvar panelleri: sağ duvar, sol İSG panosu, kuzey duvarında büyük YILMAZ ÇELİK logosu
         paneller.extend([
             (math.hypot(ODA_X_MAX - 0.04 - cwx, 0.0 - cwy),
              [(ODA_X_MAX - 0.04, 1.9, 1.35), (ODA_X_MAX - 0.04, -1.9, 1.35),
@@ -1180,34 +1235,33 @@ def main():
         ])
 
         for _, pts, col, k_col, kal in sorted(paneller, key=lambda item: item[0], reverse=True):
-            kirpilmis_cokgen_ciz(pts, col, cos_p, sin_p, k_col, kal)
+            kirpilmis_cokgen_ciz(pts, col, frame, k_col, kal)
 
         for isg in ISG_URUNLERI:
-            isg_nesnesi_ciz(isg, cos_p, sin_p)
+            isg_nesnesi_ciz(isg, frame)
 
-        # Kuzey duvardaki büyük YILMAZ ÇELİK logosu (amblem + büyük yazı)
-        p_logo_amblem = kamera_noktasi(*dunyadan_kameraya(-1.45, ODA_Y_MAX - 0.08, 1.82, cos_p, sin_p))
+        p_logo_amblem = kamera_noktasi(*dunyadan_kameraya(-1.45, ODA_Y_MAX - 0.08, 1.82, frame))
         if p_logo_amblem and math.hypot(0.0 - cwx, ODA_Y_MAX - cwy) < 16.0:
             lx, ly = int(p_logo_amblem[0]), int(p_logo_amblem[1])
             pygame.draw.circle(ekran, (242, 198, 72), (lx, ly), 22, 3)
             pygame.draw.polygon(ekran, (232, 118, 56), [(lx, ly - 13), (lx + 13, ly), (lx, ly + 13), (lx - 13, ly)])
 
-        p_logo_yazi = kamera_noktasi(*dunyadan_kameraya(0.35, ODA_Y_MAX - 0.08, 1.88, cos_p, sin_p))
+        p_logo_yazi = kamera_noktasi(*dunyadan_kameraya(0.35, ODA_Y_MAX - 0.08, 1.88, frame))
         if p_logo_yazi and math.hypot(0.0 - cwx, ODA_Y_MAX - cwy) < 16.0:
             t_logo = font_duvar_buyuk.render("YILMAZ ÇELİK", True, (248, 212, 92))
             ekran.blit(t_logo, (int(p_logo_yazi[0]) - t_logo.get_width() // 2, int(p_logo_yazi[1]) - t_logo.get_height() // 2))
 
-        p_san = kamera_noktasi(*dunyadan_kameraya(0.35, ODA_Y_MAX - 0.08, 1.46, cos_p, sin_p))
+        p_san = kamera_noktasi(*dunyadan_kameraya(0.35, ODA_Y_MAX - 0.08, 1.46, frame))
         if p_san and math.hypot(0.0 - cwx, ODA_Y_MAX - cwy) < 16.0:
             t_san = font_normal.render("ISIL İŞLEM VE METALURJİ ATÖLYESİ", True, (212, 220, 228))
             ekran.blit(t_san, (int(p_san[0]) - t_san.get_width() // 2, int(p_san[1]) - t_san.get_height() // 2))
 
-        p_yc = kamera_noktasi(*dunyadan_kameraya(ODA_X_MAX - 0.08, 0.0, 1.75, cos_p, sin_p))
+        p_yc = kamera_noktasi(*dunyadan_kameraya(ODA_X_MAX - 0.08, 0.0, 1.75, frame))
         if p_yc and math.hypot(ODA_X_MAX - cwx, 0.0 - cwy) < 16.0:
             t_yc = font_duvar.render("YILMAZ ÇELİK", True, (238, 198, 88))
             ekran.blit(t_yc, (int(p_yc[0]) - t_yc.get_width() // 2, int(p_yc[1]) - t_yc.get_height() // 2))
 
-        p_isg_baslik = kamera_noktasi(*dunyadan_kameraya(ODA_X_MIN + 0.10, 0.0, 2.12, cos_p, sin_p))
+        p_isg_baslik = kamera_noktasi(*dunyadan_kameraya(ODA_X_MIN + 0.10, 0.0, 2.12, frame))
         if p_isg_baslik and math.hypot(ODA_X_MIN - cwx, 0.0 - cwy) < 16.0:
             t_bas = font_normal.render("İŞ SAĞLIĞI VE GÜVENLİĞİ ([B] İLE GİY/ÇIKAR)", True, (238, 198, 88))
             ekran.blit(t_bas, (int(p_isg_baslik[0]) - t_bas.get_width() // 2, int(p_isg_baslik[1]) - t_bas.get_height() // 2))
@@ -1222,13 +1276,23 @@ def main():
                 calisiyor = False
             elif event.type == pygame.VIDEORESIZE and not tam_ekran:
                 pencere_w, pencere_h = max(900, event.w), max(600, event.h)
-                ekran_boyutunu_guncelle(pencere_w, pencere_h)
+                ekran_modunu_guncelle(False, pencere_w, pencere_h)
             elif event.type == pygame.MOUSEMOTION and fare_kilitli:
                 dx, dy = event.rel
                 if abs(dx) > 0 or abs(dy) > 0:
-                    yaw -= dx * 0.0036
-                    pitch = float(np.clip(pitch - dy * 0.0036, -1.25, 1.25))
+                    if alt_basili_mi():
+                        inceleme_yaw -= dx * 0.0055
+                        inceleme_pitch = float(np.clip(inceleme_pitch + dy * 0.0045, -0.55, 1.15))
+                    else:
+                        yaw -= dx * 0.0036
+                        pitch = float(np.clip(pitch - dy * 0.0036, -1.25, 1.25))
             elif event.type == pygame.KEYDOWN:
+                # Alt + Enter ile tam ekran aç/kapat
+                if event.key in (pygame.K_RETURN, pygame.K_KP_ENTER) and (event.mod & pygame.KMOD_ALT):
+                    ekran_modunu_guncelle(not tam_ekran)
+                    mesaj = "Tam ekran açıldı [Alt+Enter]." if tam_ekran else "Pencereli moda geçildi [Alt+Enter]."
+                    continue
+
                 if odul_ekrani_acik and event.key in (pygame.K_ESCAPE, pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_SPACE):
                     odul_ekrani_acik = False
                     mesaj = "Ödül ekranı kapatıldı; atölyeye devam edebilirsin."
@@ -1296,6 +1360,25 @@ def main():
 
         tuslar = pygame.key.get_pressed()
 
+        if alt_basili_mi():
+            if tuslar[pygame.K_LEFT] or tuslar[pygame.K_j]:
+                inceleme_yaw += 2.6 * dt
+            if tuslar[pygame.K_RIGHT] or tuslar[pygame.K_l]:
+                inceleme_yaw -= 2.6 * dt
+            if tuslar[pygame.K_UP]:
+                inceleme_pitch = float(np.clip(inceleme_pitch + 1.8 * dt, -0.55, 1.15))
+            if tuslar[pygame.K_DOWN]:
+                inceleme_pitch = float(np.clip(inceleme_pitch - 1.8 * dt, -0.55, 1.15))
+        else:
+            if tuslar[pygame.K_LEFT] or tuslar[pygame.K_j]:
+                yaw += 3.0 * dt
+            if tuslar[pygame.K_RIGHT] or tuslar[pygame.K_l]:
+                yaw -= 3.0 * dt
+            if tuslar[pygame.K_UP]:
+                pitch = float(np.clip(pitch + 2.2 * dt, -1.25, 1.25))
+            if tuslar[pygame.K_DOWN]:
+                pitch = float(np.clip(pitch - 2.2 * dt, -1.25, 1.25))
+
         egil_hedef = 1.0 if (tuslar[pygame.K_LCTRL] or tuslar[pygame.K_RCTRL]) else 0.0
         egilme_oran += (egil_hedef - egilme_oran) * min(1.0, dt * 12.0)
 
@@ -1305,15 +1388,6 @@ def main():
             if pz <= 0.0:
                 pz = 0.0
                 vz = 0.0
-
-        if tuslar[pygame.K_LEFT] or tuslar[pygame.K_j]:
-            yaw += 3.0 * dt
-        if tuslar[pygame.K_RIGHT] or tuslar[pygame.K_l]:
-            yaw -= 3.0 * dt
-        if tuslar[pygame.K_UP]:
-            pitch = float(np.clip(pitch + 2.2 * dt, -1.25, 1.25))
-        if tuslar[pygame.K_DOWN]:
-            pitch = float(np.clip(pitch - 2.2 * dt, -1.25, 1.25))
 
         ileri = 0.0
         yan = 0.0
@@ -1329,10 +1403,10 @@ def main():
         hareket_etti = False
         if ileri != 0.0 or yan != 0.0:
             hiz = (2.1 if egilme_oran > 0.5 else 3.5) * dt
-            fx, fy = math.cos(yaw), math.sin(yaw)
-            rx, ry = math.sin(yaw), -math.cos(yaw)
-            vx = (fx * ileri + rx * yan) * hiz
-            vy = (fy * ileri + ry * yan) * hiz
+            fx_y, fy_y = math.cos(yaw), math.sin(yaw)
+            rx_y, ry_y = math.sin(yaw), -math.cos(yaw)
+            vx = (fx_y * ileri + rx_y * yan) * hiz
+            vy = (fy_y * ileri + ry_y * yan) * hiz
             if not carpisma_var_mi(px + vx, py):
                 px += vx
                 hareket_etti = True
@@ -1401,47 +1475,47 @@ def main():
                 else:
                     mesaj = f"COSSS {ort['ad']} soğuyor: {parca_T:.0f} °C ({soguma_gecen:.1f} sn)"
 
-        cos_p, sin_p = math.cos(pitch), math.sin(pitch)
+        frame = kamera_frame()
+        (cwx, cwy, cwz), (fx, fy, fz), _, _ = frame
 
         ekran.fill((22, 25, 29))
-        ufuk_y = int(np.clip(fps_h * 0.5 + math.tan(pitch) * odak, 0, fps_h))
+        ufuk_y = int(np.clip(fps_h * 0.5 + (fz / max(0.15, math.hypot(fx, fy))) * odak, 0, fps_h))
         pygame.draw.rect(ekran, (38, 41, 46), (0, ufuk_y, fps_w, fps_h - ufuk_y))
 
-        # Kirli zemin lekeleri (yağ, kurum ve atölye tozu)
         for lx_w, ly_w, l_yaricap, l_renk in KIR_LEKELERI:
             leke_pts = []
             for k in range(8):
                 aci = (2.0 * math.pi * k) / 8.0
                 r_k = l_yaricap * (0.78 + 0.25 * math.sin(k * 2.1 + lx_w))
                 leke_pts.append((lx_w + math.cos(aci) * r_k, ly_w + math.sin(aci) * r_k, 0.002))
-            kirpilmis_cokgen_ciz(leke_pts, l_renk, cos_p, sin_p, None, 0)
+            kirpilmis_cokgen_ciz(leke_pts, l_renk, frame, None, 0)
 
         for gx in range(-8, 9):
-            c1 = dunyadan_kameraya(float(gx), float(ODA_Y_MIN), 0.0, cos_p, sin_p)
-            c2 = dunyadan_kameraya(float(gx), float(ODA_Y_MAX), 0.0, cos_p, sin_p)
+            c1 = dunyadan_kameraya(float(gx), float(ODA_Y_MIN), 0.0, frame)
+            c2 = dunyadan_kameraya(float(gx), float(ODA_Y_MAX), 0.0, frame)
             if c1[1] > near_z and c2[1] > near_z:
                 p1, p2 = kamera_noktasi(*c1), kamera_noktasi(*c2)
                 if p1 and p2:
                     pygame.draw.line(ekran, (52, 56, 62), p1, p2, 1)
         for gy in range(-7, 8):
-            c1 = dunyadan_kameraya(float(ODA_X_MIN), float(gy), 0.0, cos_p, sin_p)
-            c2 = dunyadan_kameraya(float(ODA_X_MAX), float(gy), 0.0, cos_p, sin_p)
+            c1 = dunyadan_kameraya(float(ODA_X_MIN), float(gy), 0.0, frame)
+            c2 = dunyadan_kameraya(float(ODA_X_MAX), float(gy), 0.0, frame)
             if c1[1] > near_z and c2[1] > near_z:
                 p1, p2 = kamera_noktasi(*c1), kamera_noktasi(*c2)
                 if p1 and p2:
                     pygame.draw.line(ekran, (52, 56, 62), p1, p2, 1)
 
-        duvar_ve_cati_ciz(cos_p, sin_p)
-        dekor_nesneleri_ciz(cos_p, sin_p)
+        duvar_ve_cati_ciz(frame)
+        dekor_nesneleri_ciz(frame)
 
-        for eq in sorted(EKIPMANLAR, key=lambda e: math.hypot(e["x"] - kamera_pozisyonu()[0], e["y"] - kamera_pozisyonu()[1]), reverse=True):
-            ekipman_ciz_3d(eq, cos_p, sin_p)
+        for eq in sorted(EKIPMANLAR, key=lambda e: math.hypot(e["x"] - cwx, e["y"] - cwy), reverse=True):
+            ekipman_ciz_3d(eq, frame)
 
-        tps_karakter_ciz(cos_p, sin_p)
+        karakter_ciz(frame)
 
         cx, cy = fps_w // 2, fps_h // 2
 
-        hedef = crosshair_hedefi(cos_p, sin_p)
+        hedef = crosshair_hedefi(frame)
         ch_renk = (128, 204, 148) if hedef else (226, 186, 76)
         pygame.draw.line(ekran, ch_renk, (cx - 12, cy), (cx + 12, cy), 2)
         pygame.draw.line(ekran, ch_renk, (cx, cy - 12), (cx, cy + 12), 2)
@@ -1456,7 +1530,7 @@ def main():
         c_kod, c_cr, c_tur = CELIKLER[celik_idx]
         yon_metni, yon_aci = yon_adi(yaw)
         kapi_durum = "AÇIK" if kapi_acik else "KAPALI"
-        kam_mod = "TPS" if tps_modu else "FPS"
+        kam_mod = "360° İNCELEME [ALT]" if alt_basili_mi() else ("TPS" if tps_modu else "FPS")
 
         ust_rect = pygame.Rect(14, 12, fps_w - 28, 92)
         panel_ciz(ekran, ust_rect, 232, (115, 124, 134))
@@ -1494,13 +1568,12 @@ def main():
 
         ekran.blit(
             font_normal.render(
-                f"Durum: {mesaj}  |  Kamera [F]: {kam_mod}  |  Kapı [O]: {kapi_durum}  |  {yon_metni} {yon_aci}°",
+                f"Durum: {mesaj}  |  Kamera: {kam_mod}  |  Kapı [O]: {kapi_durum}  |  {yon_metni} {yon_aci}°",
                 True, (226, 232, 238),
             ),
             (26, 77),
         )
 
-        # F1 sağ paneli: daha büyük ve rahat okunur yazı tipleri
         sag_w = 485
         sag_h = fps_h - 170
         sag_rect = pygame.Rect(fps_w - sag_w - 14, 112, sag_w, sag_h)
@@ -1579,7 +1652,7 @@ def main():
         panel_ciz(ekran, alt_rect, 228, (72, 78, 86))
         ekran.blit(
             font_kucuk.render(
-                "[WASD] Yürü | [Ctrl] Eğil | [Space] Zıpla | [F] TPS/FPS | [B] İSG | [E] İstasyon | [G] Tok Şekil | [F1] Panel | [1-4] Ayar | [T] Hız | [Q] Çıkış",
+                "[WASD] Yürü | [Alt+Mouse] 360° İncele | [Alt+Enter] Tam Ekran | [F] TPS/FPS | [B] İSG | [E] İstasyon | [G] Tok Şekil | [F1] Panel | [Q] Çıkış",
                 True, (176, 190, 204),
             ),
             (26, fps_h - 38),
