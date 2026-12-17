@@ -104,50 +104,50 @@ ORTAMLAR = {
         "kisa_aciklama": "En hızlı | Çatlama riski yüksek",
         "hiz": 0.11,
         "temel_sure": 14,
+        "sinif": "Çok Hızlı",
         "renk": "#38bdf8",
-        "not": "En şiddetli ve en kısa süreli soğuma. Çatlama/çarpılma riski en yüksektir.",
     },
     "Musluk Suyu": {
         "kisa_aciklama": "Çok hızlı | Karbonlu çelik",
         "hiz": 0.085,
         "temel_sure": 20,
+        "sinif": "Hızlı",
         "renk": "#0ea5e9",
-        "not": "Hızlı soğuma. Karbonlu çeliklerde sertleştirme için etkilidir.",
     },
     "Yağ-Su Karışımı": {
         "kisa_aciklama": "Orta-hızlı | Kademeli geçiş",
         "hiz": 0.062,
         "temel_sure": 28,
+        "sinif": "Orta-Hızlı",
         "renk": "#2dd4bf",
-        "not": "Orta-hızlı soğuma şiddeti.",
     },
     "Yağ": {
         "kisa_aciklama": "Dengeli | Az çarpılma",
         "hiz": 0.045,
         "temel_sure": 38,
+        "sinif": "Orta (Dengeli)",
         "renk": "#f59e0b",
-        "not": "Dengeli soğutma. Suya göre çatlama ve çarpılmayı azaltır.",
     },
     "Sıvı Tuz": {
         "kisa_aciklama": "İzotermal banyo | Korozyon uyarısı",
         "hiz": 0.038,
         "temel_sure": 45,
+        "sinif": "Banyo / Kademeli",
         "renk": "#e879f9",
-        "not": "Kademeli/izotermal banyo soğutması. Tuz kalıntısı korozyon yapabilir.",
     },
     "Hava": {
         "kisa_aciklama": "Orta-yavaş | Normalizasyon / Meneviş",
         "hiz": 0.022,
         "temel_sure": 72,
+        "sinif": "Yavaş",
         "renk": "#94a3b8",
-        "not": "Sakin havada orta-yavaş soğuma (Normalizasyon / Menevişleme).",
     },
     "Fırın (Çok Yavaş)": {
         "kisa_aciklama": "En yavaş | Yumuşatma / Küreselleştirme",
         "hiz": 0.010,
         "temel_sure": 135,
+        "sinif": "Çok Yavaş",
         "renk": "#fb923c",
-        "not": "En yavaş ve en uzun süreli soğuma. Difüzyona tam zaman tanır.",
     },
 }
 
@@ -205,30 +205,30 @@ plt.rcParams["ytick.color"] = "#94a3b8"
 plt.rcParams["path.simplify"] = True
 plt.rcParams["path.simplify_threshold"] = 0.5
 
-fig = plt.figure(figsize=(16.5, 9.2))
-fig.canvas.manager.set_window_title("Isıl İşlem Karar, Süre Raporu ve Kıyaslama Simülatörü")
+fig = plt.figure(figsize=(17.0, 9.4))
+fig.canvas.manager.set_window_title("Isıl İşlem Karar, Detaylı Süre Raporu ve Kıyaslama Simülatörü")
 
 # Sol: Başlıklı ve Açıklamalı Seçim Panelleri
-fig.text(0.015, 0.945, "1. ÇELİK SINIFI", fontsize=8.8, fontweight="bold", color="#38bdf8")
-ax_rad_celik = fig.add_axes([0.012, 0.80, 0.215, 0.14])
+fig.text(0.014, 0.95, "1. ÇELİK SINIFI", fontsize=8.8, fontweight="bold", color="#38bdf8")
+ax_rad_celik = fig.add_axes([0.012, 0.805, 0.21, 0.14])
 
-fig.text(0.015, 0.77, "2. ISIL İŞLEM TÜRÜ", fontsize=8.8, fontweight="bold", color="#fb923c")
-ax_rad_islem = fig.add_axes([0.012, 0.36, 0.215, 0.405])
+fig.text(0.014, 0.775, "2. ISIL İŞLEM TÜRÜ", fontsize=8.8, fontweight="bold", color="#fb923c")
+ax_rad_islem = fig.add_axes([0.012, 0.365, 0.21, 0.405])
 
-fig.text(0.015, 0.33, "3. SOĞUTMA ORTAMI", fontsize=8.8, fontweight="bold", color="#4ade80")
-ax_rad_ortam = fig.add_axes([0.012, 0.03, 0.215, 0.295])
+fig.text(0.014, 0.335, "3. SOĞUTMA ORTAMI", fontsize=8.8, fontweight="bold", color="#4ade80")
+ax_rad_ortam = fig.add_axes([0.012, 0.03, 0.21, 0.30])
 
 rad_celik = RadioButtons(ax_rad_celik, celik_labels)
 rad_islem = RadioButtons(ax_rad_islem, islem_labels)
 rad_ortam = RadioButtons(ax_rad_ortam, ortam_labels)
 
-for rb, fsize in ((rad_celik, 7.6), (rad_islem, 6.7), (rad_ortam, 6.9)):
+for rb, fsize in ((rad_celik, 7.5), (rad_islem, 6.6), (rad_ortam, 6.8)):
     for lbl in rb.labels:
         lbl.set_fontsize(fsize)
         lbl.set_color("#f8fafc")
 
-# Orta Üst: Fırın ve Soğutma Haznesi (animated=True -> blit hızlandırma)
-ax_sim = fig.add_axes([0.245, 0.46, 0.35, 0.46])
+# Orta Üst: Fırın ve Soğutma Haznesi
+ax_sim = fig.add_axes([0.24, 0.50, 0.35, 0.43])
 ax_sim.set_xlim(0, 10)
 ax_sim.set_ylim(0, 10)
 ax_sim.set_xticks([])
@@ -240,7 +240,7 @@ firin_dis = FancyBboxPatch(
     facecolor="#291d18", edgecolor="#f97316", linewidth=2.2
 )
 ax_sim.add_patch(firin_dis)
-ax_sim.text(1.5, 8.85, "ISITMA FIRINI (Bekletme: Sıcaklık her yere dağılsın)", fontsize=8.1, fontweight="bold", color="#fdba74")
+ax_sim.text(1.5, 8.85, "ISITMA FIRINI (Bekletme: Sıcaklık her yere dağılsın)", fontsize=8.0, fontweight="bold", color="#fdba74")
 rezistans_sol = ax_sim.plot([1.6, 1.6], [5.8, 8.5], color="#ef4444", linewidth=3, alpha=0.8, animated=True)[0]
 rezistans_sag = ax_sim.plot([8.4, 8.4], [5.8, 8.5], color="#ef4444", linewidth=3, alpha=0.8, animated=True)[0]
 
@@ -253,56 +253,71 @@ kutuk_poly = Polygon(
     closed=True, facecolor="#64748b", edgecolor="#f8fafc", linewidth=1.6, animated=True
 )
 ax_sim.add_patch(kutuk_poly)
-txt_durum_kutu = ax_sim.text(5.0, 0.3, "", fontsize=8.8, ha="center", fontweight="bold", color="#fef08a", animated=True)
+txt_durum_kutu = ax_sim.text(5.0, 0.3, "", fontsize=8.6, ha="center", fontweight="bold", color="#fef08a", animated=True)
 
 # Sağ Üst: Zaman-Sıcaklık Grafiği
-ax_graf = fig.add_axes([0.625, 0.46, 0.355, 0.46])
+ax_graf = fig.add_axes([0.62, 0.50, 0.36, 0.43])
 cizgi_graf, = ax_graf.plot([], [], color="#f97316", linewidth=2.5, animated=True)
 nokta_graf, = ax_graf.plot([], [], "o", color="#fef08a", markersize=8, markeredgecolor="#ea580c", animated=True)
 ax_graf.set_title("Zaman - Sıcaklık Çevrim Eğrisi (T-t)", fontsize=10.2, fontweight="bold")
-ax_graf.set_xlabel("Zaman (t)")
+ax_graf.set_xlabel("Zaman (t)", labelpad=2)
 ax_graf.set_ylabel("Sıcaklık (°C)")
 ax_graf.set_xlim(0, 140)
 ax_graf.set_ylim(0, 1050)
+ax_graf.tick_params(axis="both", labelsize=8)
 ax_graf.grid(True, linestyle=":", alpha=0.35)
 
-# Kontrol Butonları ve İki Kaydırıcı
-ax_btn_onay = fig.add_axes([0.245, 0.38, 0.155, 0.05])
-ax_btn_durdur = fig.add_axes([0.408, 0.38, 0.085, 0.05])
-ax_btn_sifirla = fig.add_axes([0.50, 0.38, 0.095, 0.05])
-ax_btn_oyun = fig.add_axes([0.625, 0.38, 0.13, 0.05])
-ax_slider_hiz = fig.add_axes([0.79, 0.405, 0.185, 0.02])
-ax_slider_soguma = fig.add_axes([0.79, 0.375, 0.185, 0.02])
+# Kontrol Satırı 1: Başlat / Durdur / İptal / Soğutmaya Geç / Görev Modu
+ax_btn_baslat = fig.add_axes([0.24, 0.415, 0.072, 0.042])
+ax_btn_durdur = fig.add_axes([0.318, 0.415, 0.075, 0.042])
+ax_btn_iptal = fig.add_axes([0.399, 0.415, 0.072, 0.042])
+ax_btn_onay = fig.add_axes([0.477, 0.415, 0.145, 0.042])
+ax_btn_oyun = fig.add_axes([0.635, 0.415, 0.125, 0.042])
 
-btn_onay = Button(ax_btn_onay, "Soğutmaya Geç (Onayla)", color="#059669", hovercolor="#047857")
-btn_durdur = Button(ax_btn_durdur, "Durdur", color="#334155", hovercolor="#475569")
-btn_sifirla = Button(ax_btn_sifirla, "Sıfırla", color="#334155", hovercolor="#475569")
+btn_baslat = Button(ax_btn_baslat, "Başlat", color="#16a34a", hovercolor="#15803d")
+btn_durdur = Button(ax_btn_durdur, "Durdur", color="#ca8a04", hovercolor="#a16207")
+btn_iptal = Button(ax_btn_iptal, "İptal", color="#dc2626", hovercolor="#b91c1c")
+btn_onay = Button(ax_btn_onay, "Soğutmaya Geç", color="#059669", hovercolor="#047857")
 btn_oyun = Button(ax_btn_oyun, "Görev Modu: Aç", color="#0284c7", hovercolor="#0369a1")
+
+for b in (btn_baslat, btn_durdur, btn_iptal, btn_onay, btn_oyun):
+    b.label.set_color("#f8fafc")
+    b.label.set_fontsize(7.6)
+
+# Kontrol Satırı 2: Akış Hızı ve Soğuma Süresi Kaydırıcıları (ayrı ve ferah)
+ax_slider_hiz = fig.add_axes([0.295, 0.372, 0.28, 0.02])
+ax_slider_soguma = fig.add_axes([0.695, 0.372, 0.275, 0.02])
+
 slider_hiz = Slider(ax_slider_hiz, "Akış Hızı", 0.2, 2.5, valinit=0.8, valstep=0.1)
 slider_soguma = Slider(ax_slider_soguma, "Soğuma Süresi", 0.4, 2.5, valinit=1.0, valstep=0.1)
+slider_hiz.label.set_fontsize(8.0)
+slider_soguma.label.set_fontsize(8.0)
+slider_hiz.valtext.set_fontsize(8.0)
+slider_soguma.valtext.set_fontsize(8.0)
 
-for b in (btn_onay, btn_durdur, btn_sifirla, btn_oyun):
-    b.label.set_color("#f8fafc")
-    b.label.set_fontsize(7.8)
-
-# Sabit Bilgi ve Rapor Panelleri
+# Detaylı Soğuma Süresi Raporu Paneli
 txt_soguma_rapor = fig.text(
-    0.245, 0.295, "", fontsize=8.4, fontweight="bold", color="#7dd3fc",
-    bbox=dict(boxstyle="round,pad=0.38", facecolor="#0f172a", edgecolor="#38bdf8")
+    0.24, 0.255, "", fontsize=8.0, fontweight="bold", color="#7dd3fc",
+    bbox=dict(boxstyle="round,pad=0.42", facecolor="#0f172a", edgecolor="#38bdf8")
 )
+
+# Mühendislik Karar Paneli
 txt_karar = fig.text(
-    0.245, 0.235, "", fontsize=8.9, fontweight="bold", color="#4ade80",
-    bbox=dict(boxstyle="round,pad=0.38", facecolor="#064e3b", edgecolor="#10b981")
+    0.24, 0.198, "", fontsize=8.7, fontweight="bold", color="#4ade80",
+    bbox=dict(boxstyle="round,pad=0.36", facecolor="#064e3b", edgecolor="#10b981")
 )
+
+# Alt Açıklama Paneli
 txt_bilgi = fig.text(
-    0.245, 0.025, "", fontsize=8.2, color="#e2e8f0",
-    bbox=dict(boxstyle="round,pad=0.5", facecolor="#1e293b", edgecolor="#334155")
+    0.24, 0.025, "", fontsize=8.0, color="#e2e8f0",
+    bbox=dict(boxstyle="round,pad=0.45", facecolor="#1e293b", edgecolor="#334155")
 )
 
 HAREKETLILER = [kutuk_poly, rezistans_sol, rezistans_sag, txt_durum_kutu, cizgi_graf, nokta_graf]
 
 durum = {
-    "durduruldu": False,
+    "aktif": True,
+    "iptal_edildi": False,
     "sogutma_onaylandi": False,
     "oyun_aktif": False,
     "gorev_idx": 0,
@@ -312,6 +327,7 @@ durum = {
     "bekleme_sayac": 0.0,
     "soguma_baslangic_t": None,
     "son_soguma_suresi": None,
+    "son_hedef_sure": None,
     "t_liste": [0.0],
     "T_liste": [25.0],
     "safha": "Isıtma",
@@ -343,14 +359,22 @@ def soguma_raporu_guncelle():
     firin_sure = round(ORTAMLAR["Fırın (Çok Yavaş)"]["temel_sure"] * katsayi, 1)
 
     fark_tuz = round(hedef_sure - tuz_sure, 1)
-    son_rapor = (
-        f" | Son Tamamlanan Soğuma: {durum['son_soguma_suresi']:.1f} br"
-        if durum["son_soguma_suresi"] is not None else ""
-    )
+    fark_firin = round(firin_sure - hedef_sure, 1)
+
+    if durum["safha"] == "Soğutma" and durum["soguma_baslangic_t"] is not None:
+        gecen_soguma = round(durum["t"] - durum["soguma_baslangic_t"], 1)
+        anlik_durum = f"Anlık Soğuma: {gecen_soguma:.1f} / ~{hedef_sure:.1f} br"
+    elif durum["son_soguma_suresi"] is not None and durum["son_hedef_sure"] is not None:
+        sapma = round(durum["son_soguma_suresi"] - durum["son_hedef_sure"], 1)
+        anlik_durum = f"Son Soğuma: {durum['son_soguma_suresi']:.1f} br (Hedef: {durum['son_hedef_sure']:.1f} br, Fark: {sapma:+.1f} br)"
+    else:
+        anlik_durum = "Soğuma safhası bekleniyor"
 
     txt_soguma_rapor.set_text(
-        f"SOĞUMA SÜRESİ RAPORU ({ortam_sec} | Ayar: {katsayi:.1f}x -> Hedef Süre: ~{hedef_sure} br | Tuzlu Suya Göre Fark: +{fark_tuz} br){son_rapor}\n"
-        f"Ortam Süre Kıyaslaması ({katsayi:.1f}x ayarıyla): Tuzlu Su ~{tuz_sure} br | Yağ ~{yag_sure} br | Hava ~{hava_sure} br | Fırın ~{firin_sure} br"
+        f"DETAYLI SOĞUMA SÜRESİ RAPORU — Ortam: {ortam_sec} ({ortam['sinif']}) | Süre Çarpanı: {katsayi:.1f}x\n"
+        f"• Seçili Ortam Tahmini Süresi: ~{hedef_sure:.1f} br | Tuzlu Suya Göre Fark: +{fark_tuz:.1f} br | Fırına Göre Fark: -{fark_firin:.1f} br\n"
+        f"• Ortamlar Arası Süre Kıyaslaması ({katsayi:.1f}x): Tuzlu Su ~{tuz_sure:.1f} br | Yağ ~{yag_sure:.1f} br | Hava ~{hava_sure:.1f} br | Fırın ~{firin_sure:.1f} br\n"
+        f"• Çevrim Süre Takibi: {anlik_durum}"
     )
 
 
@@ -365,15 +389,15 @@ def bilgi_panelini_guncelle():
     if ortam_sec in islem["ideal_ortamlar"]:
         karar_baslik = f"DOĞRU MÜHENDİSLİK SEÇİMİ: {islem_sec} + {ortam_sec} (İdeal Kombinasyon)"
         txt_karar.set_color("#86efac")
-        txt_karar.set_bbox(dict(boxstyle="round,pad=0.38", facecolor="#064e3b", edgecolor="#10b981"))
+        txt_karar.set_bbox(dict(boxstyle="round,pad=0.36", facecolor="#064e3b", edgecolor="#10b981"))
     elif ortam_sec in islem["riskli_ortamlar"]:
         karar_baslik = f"RİSKLİ / SINIRDA SEÇİM: {islem_sec} + {ortam_sec} (İdeal: {', '.join(islem['ideal_ortamlar'])})"
         txt_karar.set_color("#fde047")
-        txt_karar.set_bbox(dict(boxstyle="round,pad=0.38", facecolor="#451a03", edgecolor="#f59e0b"))
+        txt_karar.set_bbox(dict(boxstyle="round,pad=0.36", facecolor="#451a03", edgecolor="#f59e0b"))
     else:
         karar_baslik = f"HATALI SEÇİM: {islem_sec} için {ortam_sec} uygun değil! (İdeal: {', '.join(islem['ideal_ortamlar'])})"
         txt_karar.set_color("#fca5a5")
-        txt_karar.set_bbox(dict(boxstyle="round,pad=0.38", facecolor="#450a0a", edgecolor="#ef4444"))
+        txt_karar.set_bbox(dict(boxstyle="round,pad=0.36", facecolor="#450a0a", edgecolor="#ef4444"))
 
     txt_karar.set_text(karar_baslik)
 
@@ -384,7 +408,7 @@ def bilgi_panelini_guncelle():
         gorev_satiri = f"\n[OYUN | Puan: {durum['puan']}] {g['baslik']} -> {sonuc}"
 
     txt_bilgi.set_text(
-        f"Çevrim Safhaları: 1) Isıtma -> 2) Bekletme (Sıcaklık her yere dağılsın ve homojenlik sağlansın!) -> 3) Soğutma\n"
+        f"Safhalar: 1) Isıtma -> 2) Bekletme (Sıcaklık her yere dağılsın ve homojenlik sağlansın!) -> 3) Soğutma\n"
         f"Çelik ({celik_sec}): {CELIKLER[celik_sec]['detay']}\n"
         f"Neden İdeal Ortam ({', '.join(islem['ideal_ortamlar'])})? {islem['neden_ideal']}\n"
         f"Yanlış Ortamla Yaparsak Ne Olur? {islem['yanlis_yaparsak']}{gorev_satiri}"
@@ -392,7 +416,7 @@ def bilgi_panelini_guncelle():
     soguma_raporu_guncelle()
 
 
-def sifirla(_=None):
+def cevrimi_temizle():
     durum["t"] = 0.0
     durum["bekleme_sayac"] = 0.0
     durum["sogutma_onaylandi"] = False
@@ -406,26 +430,58 @@ def sifirla(_=None):
     durum["son_renk"] = None
     durum["son_alpha"] = None
     durum["graf_max_x"] = 140.0
+    kutuk_poly.set_xy(HAM_KUTUK_BASE + np.array([5.0, 7.1]))
+    kutuk_poly.set_facecolor(sicaklik_rengi(25.0))
     cizgi_graf.set_data([], [])
     nokta_graf.set_data([], [])
     ax_graf.set_xlim(0, 140)
+
+
+def sifirla(_=None):
+    cevrimi_temizle()
+    durum["aktif"] = True
+    durum["iptal_edildi"] = False
+    bilgi_panelini_guncelle()
+    fig.canvas.draw_idle()
+
+
+def baslat_action(_=None):
+    if durum["iptal_edildi"]:
+        cevrimi_temizle()
+        durum["iptal_edildi"] = False
+    durum["aktif"] = True
+    bilgi_panelini_guncelle()
+    fig.canvas.draw_idle()
+
+
+def durdur_action(_=None):
+    durum["aktif"] = False
+    txt_durum_kutu.set_text(f"Parça: {durum['T_liste'][-1]:.0f} °C  |  DURDURULDU")
+    durum["son_durum_metni"] = txt_durum_kutu.get_text()
+    fig.canvas.draw_idle()
+
+
+def iptal_action(_=None):
+    cevrimi_temizle()
+    durum["aktif"] = False
+    durum["iptal_edildi"] = True
+    txt_durum_kutu.set_text("İPTAL EDİLDİ — Yeniden başlamak için 'Başlat'a bas.")
+    durum["son_durum_metni"] = txt_durum_kutu.get_text()
     bilgi_panelini_guncelle()
     fig.canvas.draw_idle()
 
 
 def sogutmaya_gec(_=None):
     if durum["safha"] in ("Bekleme (Sıcaklık Dağılıyor)", "Onay Bekleniyor"):
+        _, _, ortam_sec = aktif_secimler()
         durum["sogutma_onaylandi"] = True
         durum["safha"] = "Soğutma"
+        durum["aktif"] = True
+        durum["iptal_edildi"] = False
         durum["soguma_baslangic_t"] = durum["t"]
+        durum["son_hedef_sure"] = round(ORTAMLAR[ortam_sec]["temel_sure"] * float(slider_soguma.val), 1)
         soguma_raporu_guncelle()
         fig.canvas.draw_idle()
-
-
-def durdur_degistir(_):
-    durum["durduruldu"] = not durum["durduruldu"]
-    btn_durdur.label.set_text("Devam Et" if durum["durduruldu"] else "Durdur")
-    fig.canvas.draw_idle()
 
 
 def oyun_degistir(_):
@@ -448,7 +504,7 @@ def gorev_kontrol():
 
 
 def guncelle(_):
-    if durum["durduruldu"]:
+    if not durum["aktif"] or durum["iptal_edildi"]:
         return HAREKETLILER
 
     _, islem_sec, ortam_sec = aktif_secimler()
@@ -471,6 +527,7 @@ def guncelle(_):
         if durum["sogutma_onaylandi"]:
             durum["safha"] = "Soğutma"
             durum["soguma_baslangic_t"] = durum["t"]
+            durum["son_hedef_sure"] = round(ortam["temel_sure"] * float(slider_soguma.val), 1)
         elif durum["bekleme_sayac"] >= islem["bekleme_sure"]:
             durum["safha"] = "Onay Bekleniyor"
     elif durum["safha"] == "Onay Bekleniyor":
@@ -478,6 +535,7 @@ def guncelle(_):
         if durum["sogutma_onaylandi"]:
             durum["safha"] = "Soğutma"
             durum["soguma_baslangic_t"] = durum["t"]
+            durum["son_hedef_sure"] = round(ortam["temel_sure"] * float(slider_soguma.val), 1)
     else:
         soguma_olcek = 1.0 / float(slider_soguma.val)
         durum["t"] += adim
@@ -487,11 +545,13 @@ def guncelle(_):
         )
         if T_yeni <= 26.0:
             if durum["soguma_baslangic_t"] is not None:
-                durum["son_soguma_suresi"] = durum["t"] - durum["soguma_baslangic_t"]
+                durum["son_soguma_suresi"] = round(durum["t"] - durum["soguma_baslangic_t"], 1)
             gorev_kontrol()
             if durum["oyun_aktif"] and durum["gorev_tamamlandi"]:
                 durum["gorev_idx"] = (durum["gorev_idx"] + 1) % len(GOREVLER)
-            sifirla()
+            cevrimi_temizle()
+            bilgi_panelini_guncelle()
+            fig.canvas.draw_idle()
             return HAREKETLILER
 
     durum["t_liste"].append(durum["t"])
@@ -515,6 +575,8 @@ def guncelle(_):
             btn_onay.ax.set_facecolor("#334155")
             kutuk_poly.set_xy(HAM_KUTUK_BASE + np.array([5.0, 7.1]))
         soguma_raporu_guncelle()
+    elif durum["safha"] == "Soğutma":
+        soguma_raporu_guncelle()
 
     renk = sicaklik_rengi(T_simdi)
     if renk != durum["son_renk"]:
@@ -530,7 +592,7 @@ def guncelle(_):
     if durum["safha"] == "Bekleme (Sıcaklık Dağılıyor)":
         yeni_metin = f"{T_simdi:.0f} °C — Bekletme: Sıcaklık her yere dağılıyor"
     elif durum["safha"] == "Onay Bekleniyor":
-        yeni_metin = f"{T_simdi:.0f} °C — Sıcaklık dağıldı! 'Soğutmaya Geç (Onayla)'ya bas."
+        yeni_metin = f"{T_simdi:.0f} °C — Sıcaklık dağıldı! 'Soğutmaya Geç'e bas."
     else:
         yeni_metin = f"Parça: {T_simdi:.0f} °C  |  Safha: {durum['safha']}"
 
@@ -545,7 +607,7 @@ def guncelle(_):
         durum["graf_max_x"] = durum["t"] + 50
         ax_graf.set_xlim(0, durum["graf_max_x"])
         fig.canvas.draw_idle()
-    elif safha_degisti:
+    elif safha_degisti or durum["safha"] == "Soğutma":
         fig.canvas.draw_idle()
 
     return HAREKETLILER
@@ -555,9 +617,10 @@ rad_celik.on_clicked(sifirla)
 rad_islem.on_clicked(sifirla)
 rad_ortam.on_clicked(sifirla)
 slider_soguma.on_changed(lambda val: (soguma_raporu_guncelle(), fig.canvas.draw_idle()))
+btn_baslat.on_clicked(baslat_action)
+btn_durdur.on_clicked(durdur_action)
+btn_iptal.on_clicked(iptal_action)
 btn_onay.on_clicked(sogutmaya_gec)
-btn_durdur.on_clicked(durdur_degistir)
-btn_sifirla.on_clicked(sifirla)
 btn_oyun.on_clicked(oyun_degistir)
 
 sifirla()
