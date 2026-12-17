@@ -138,7 +138,7 @@ ISLEMLER = [
         "riskli": ["Yağ Banyosu"],
         "mikroyapi": "Martenzit (Düşük çarpılma)",
         "asamalar": [
-            "1. Malzeme Tezgâhından çeliği [E] ile al",
+            "1. Malzeme Tezgâhından çeliği al",
             "2. Isıtma Fırınında ~860 °C'ye ısıt",
             "3. Bekletme Tezgâhında sıcaklığı eşitle",
             "4. Sıvı Tuz Banyosunda kademeli soğut",
@@ -152,7 +152,6 @@ ISLEMLER = [
     },
 ]
 
-# Gerçek fabrika banyo ve soğutma ortamı renkleri
 SOGUTMA_ORTAMLARI = [
     {"ad": "Tuzlu Su", "renk": (72, 108, 128), "sure_katsayi": 0.65, "not": "Çok hızlı; yüksek ısıl şok riski"},
     {"ad": "Soğuk Su", "renk": (58, 92, 114), "sure_katsayi": 1.00, "not": "Hızlı; standart su verme"},
@@ -183,7 +182,6 @@ ZAMAN_OLCEKLERI = [1.0, 5.0, 15.0]
 ODA_X_MIN, ODA_X_MAX = -8.0, 8.0
 ODA_Y_MIN, ODA_Y_MAX = -7.0, 7.0
 
-# Gerçek fabrika ekipman renkleri (endüstriyel çelik, döküm, refrakter, emniyet sarısı)
 EKIPMANLAR = [
     {"id": "tezgah", "ad": "1. Malzeme Tezgâhı", "aciklama": "[E] ile al/bırak; seçili ham malzeme buradan alınır.", "tip": "masa", "x": -5.6, "y": 4.4, "w": 1.65, "d": 0.95, "h": 0.84, "renk": (92, 99, 108), "ortam_idx": None},
     {"id": "firin", "ad": "2. Isıtma Fırını", "aciklama": "[E] ile koy/al; süre dolunca ısıtma süresinin sayımı durur.", "tip": "firin", "x": -2.8, "y": 4.5, "w": 1.75, "d": 1.15, "h": 1.42, "renk": (122, 68, 46), "ortam_idx": None},
@@ -232,6 +230,33 @@ def panel_ciz(ekran, rect, alfa=215, kenar_renk=(120, 132, 146)):
     pygame.draw.rect(ekran, kenar_renk, rect, 2, border_radius=6)
 
 
+def cubuk_ciz(ekran, x, y, w, h, oran, dolgu_renk):
+    oran = float(np.clip(oran, 0.0, 1.0))
+    pygame.draw.rect(ekran, (44, 50, 58), (x, y, w, h), border_radius=3)
+    if oran > 0.0:
+        pygame.draw.rect(ekran, dolgu_renk, (x, y, int(w * oran), h), border_radius=3)
+    pygame.draw.rect(ekran, (112, 120, 130), (x, y, w, h), 1, border_radius=3)
+
+
+def yon_adi(yaw_rad):
+    deg = (math.degrees(yaw_rad) % 360.0 + 360.0) % 360.0
+    if 67.5 <= deg < 112.5:
+        return "KUZEY", int(deg)
+    if 112.5 <= deg < 157.5:
+        return "KUZEYBATI", int(deg)
+    if 157.5 <= deg < 202.5:
+        return "BATI", int(deg)
+    if 202.5 <= deg < 247.5:
+        return "GÜNEYBATI", int(deg)
+    if 247.5 <= deg < 292.5:
+        return "GÜNEY", int(deg)
+    if 292.5 <= deg < 337.5:
+        return "GÜNEYDOĞU", int(deg)
+    if deg >= 337.5 or deg < 22.5:
+        return "DOĞU", int(deg)
+    return "KUZEYDOĞU", int(deg)
+
+
 def main():
     pygame.init()
     info = pygame.display.Info()
@@ -244,9 +269,11 @@ def main():
     pygame.display.set_caption("360° Isıl İşlem ve Şekil Verme Fabrikası ([F] Tam Ekran)")
     saat = pygame.time.Clock()
 
+    fare_kilitli = True
     pygame.event.set_grab(True)
     pygame.mouse.set_visible(False)
     pygame.mouse.get_rel()
+    pygame.mouse.set_pos(fps_w // 2, fps_h // 2)
 
     font_baslik = pygame.font.SysFont("segoeui", 17, bold=True)
     font_normal = pygame.font.SysFont("segoeui", 15)
@@ -294,6 +321,9 @@ def main():
             ekran = pygame.display.set_mode((pencere_w, pencere_h), pygame.RESIZABLE)
         fps_w, fps_h = ekran.get_size()
         odak = (fps_w * 0.5) / math.tan(fov * 0.5)
+        if fare_kilitli:
+            pygame.mouse.set_pos(fps_w // 2, fps_h // 2)
+            pygame.mouse.get_rel()
 
     def aktif_islem():
         return ISLEMLER[islem_idx]
@@ -327,6 +357,8 @@ def main():
     def muhendislik_durumu():
         isl = aktif_islem()
         ort = aktif_ortam()
+        if parca_konum == "tank" and parca_T < 120.0:
+            return "UYARI: ISITILMADAN SOĞUTMA", (218, 98, 98), "Önce fırında ısıtma yapılmadan soğutma başlatıldı."
         if ort["ad"] in isl["ideal"]:
             if kesit_idx == 2 and ort["ad"] in ("Tuzlu Su", "Soğuk Su"):
                 return "DİKKAT: ÇARPILMA RİSKİ", (224, 178, 64), "Kalın kesitte hızlı soğuma çarpılma/çatlama riski doğurur."
@@ -392,7 +424,7 @@ def main():
                 raftaki_parcalar.append({
                     "celik": CELIKLER[celik_idx][0],
                     "sekil": SEKILLER[sekil_idx],
-                    "T": round(parca_T, 0),
+                    "T": int(round(parca_T, 0)),
                 })
                 parca_konum = "tezgah"
                 parca_T = 25.0
@@ -669,7 +701,6 @@ def main():
                 en_iyi = (eq, mes)
         return en_iyi
 
-    # Fabrika duvarı: koyu beton/tuğla duvar + emniyet şeridi
     def duvar_segmentli_ciz(x1, y1, x2, y2, duvar_z, cos_p, sin_p):
         parca_sayisi = 8
         for s in range(parca_sayisi):
@@ -690,10 +721,11 @@ def main():
             elif event.type == pygame.VIDEORESIZE and not tam_ekran:
                 pencere_w, pencere_h = max(900, event.w), max(600, event.h)
                 ekran_modunu_guncelle(False)
-            elif event.type == pygame.MOUSEMOTION and pygame.event.get_grab():
+            elif event.type == pygame.MOUSEMOTION and fare_kilitli:
                 dx, dy = event.rel
-                yaw -= dx * 0.0032
-                pitch = float(np.clip(pitch - dy * 0.0032, -1.48, 1.48))
+                if abs(dx) > 0 or abs(dy) > 0:
+                    yaw -= dx * 0.0036
+                    pitch = float(np.clip(pitch - dy * 0.0036, -1.52, 1.52))
             elif event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_q:
                     calisiyor = False
@@ -701,10 +733,12 @@ def main():
                     ekran_modunu_guncelle(not tam_ekran)
                     mesaj = "Tam ekran modu açıldı." if tam_ekran else "Pencereli moda geçildi."
                 elif event.key == pygame.K_ESCAPE:
-                    grab = not pygame.event.get_grab()
-                    pygame.event.set_grab(grab)
-                    pygame.mouse.set_visible(not grab)
+                    fare_kilitli = not fare_kilitli
+                    pygame.event.set_grab(fare_kilitli)
+                    pygame.mouse.set_visible(not fare_kilitli)
                     pygame.mouse.get_rel()
+                    if fare_kilitli:
+                        pygame.mouse.set_pos(fps_w // 2, fps_h // 2)
                 elif event.key == pygame.K_e:
                     etkilesim()
                 elif event.key == pygame.K_g:
@@ -741,15 +775,16 @@ def main():
                     zaman_idx = (zaman_idx + 1) % len(ZAMAN_OLCEKLERI)
                     mesaj = f"[T] Süre hızı değişti: {ZAMAN_OLCEKLERI[zaman_idx]:.0f}x"
 
+        # Tam 360° klavye dönüşü (sol/sağ ok ve isteğe bağlı J/L)
         tuslar = pygame.key.get_pressed()
-        if tuslar[pygame.K_LEFT]:
-            yaw += 2.6 * dt
-        if tuslar[pygame.K_RIGHT]:
-            yaw -= 2.6 * dt
+        if tuslar[pygame.K_LEFT] or tuslar[pygame.K_j]:
+            yaw += 3.0 * dt
+        if tuslar[pygame.K_RIGHT] or tuslar[pygame.K_l]:
+            yaw -= 3.0 * dt
         if tuslar[pygame.K_UP]:
-            pitch = float(np.clip(pitch + 2.0 * dt, -1.48, 1.48))
+            pitch = float(np.clip(pitch + 2.2 * dt, -1.52, 1.52))
         if tuslar[pygame.K_DOWN]:
-            pitch = float(np.clip(pitch - 2.0 * dt, -1.48, 1.48))
+            pitch = float(np.clip(pitch - 2.2 * dt, -1.52, 1.52))
 
         ileri = 0.0
         yan = 0.0
@@ -778,7 +813,6 @@ def main():
         z_olcek = ZAMAN_OLCEKLERI[zaman_idx]
         sim_dt = dt * z_olcek
 
-        # İşlem bittiğinde süre sayımı durur
         if simulasyon_aktif:
             if parca_konum == "firin" and not isitma_tamam:
                 hedef_is = hedef_isitma_suresi()
@@ -818,7 +852,6 @@ def main():
 
         cos_p, sin_p = math.cos(pitch), math.sin(pitch)
 
-        # Fabrika ortamı: koyu endüstriyel tavan ve beton/epoksi zemin
         ekran.fill((24, 28, 34))
         ufuk_y = int(np.clip(fps_h * 0.5 + math.tan(pitch) * odak, 0, fps_h))
         pygame.draw.rect(ekran, (38, 43, 50), (0, ufuk_y, fps_w, fps_h - ufuk_y))
@@ -869,11 +902,12 @@ def main():
         if parca_konum == "elde":
             iki_eli_ve_parcayi_ciz(fps_h, sag_rect.left)
 
+        yon_metni, yon_aci = yon_adi(yaw)
         ust_rect = pygame.Rect(14, 12, fps_w - 28, 74)
         panel_ciz(ekran, ust_rect, 220, (120, 132, 146))
         ekran.blit(
             font_baslik.render(
-                f"[1] Çelik: {CELIKLER[celik_idx][0]}   |   [2] İşlem: {isl['ad']} ({isl['hedef_T']}°C)   |   [3] Soğutma: {ort['ad']}   |   [4] Kesit: {aktif_kesit()[0]}   |   [T] Hız: {z_olcek:.0f}x   |   Puan: {puan}",
+                f"[1] Çelik: {CELIKLER[celik_idx][0]}  |  [2] İşlem: {isl['ad']} ({isl['hedef_T']}°C)  |  [3] Soğutma: {ort['ad']}  |  [4] Kesit: {aktif_kesit()[0]}  |  [T] {z_olcek:.0f}x  |  Yön: {yon_metni} ({yon_aci}°)  |  Puan: {puan}",
                 True, (232, 194, 96),
             ),
             (26, 18),
@@ -882,20 +916,20 @@ def main():
 
         panel_ciz(ekran, sag_rect, 220, (120, 132, 146))
         sx0 = sag_rect.x + 14
-        ry = sag_rect.y + 10
+        ry = sag_rect.y + 8
 
         muh_etiket, muh_renk, muh_aciklama = muhendislik_durumu()
         ekran.blit(font_baslik.render(f"MÜHENDİSLİK: {muh_etiket}", True, muh_renk), (sx0, ry))
-        ry += 22
+        ry += 20
         ekran.blit(font_kucuk.render(muh_aciklama[:56], True, (206, 212, 218)), (sx0, ry))
-        ry += 18
+        ry += 17
         ekran.blit(font_kucuk.render(f"Mikroyapı: {isl['mikroyapi'][:48]}", True, (168, 214, 178)), (sx0, ry))
-        ry += 22
+        ry += 20
 
         pygame.draw.line(ekran, (78, 86, 96), (sx0, ry), (sag_rect.right - 14, ry), 1)
-        ry += 8
+        ry += 7
         ekran.blit(font_baslik.render(f"GEÇMESİ GEREKEN AŞAMALAR ({CELIKLER[celik_idx][0]} - {isl['ad']})", True, (232, 194, 96)), (sx0, ry))
-        ry += 22
+        ry += 20
         akt_adim = aktif_asama_indeksi()
         for idx_a, adim_metin in enumerate(isl["asamalar"]):
             if idx_a < akt_adim:
@@ -908,37 +942,45 @@ def main():
                 renk_a = (146, 154, 164)
                 onek = "  "
             ekran.blit(font_kucuk.render(f"{onek}{adim_metin}", True, renk_a), (sx0, ry))
-            ry += 18
+            ry += 17
 
-        ry += 8
+        ry += 7
         pygame.draw.line(ekran, (78, 86, 96), (sx0, ry), (sag_rect.right - 14, ry), 1)
-        ry += 8
+        ry += 7
         ekran.blit(font_baslik.render("ISITMA, BEKLETME & SOĞUMA SÜRELERİ", True, (128, 204, 148)), (sx0, ry))
-        ry += 22
+        ry += 20
         ekran.blit(font_normal.render(f"Sıcaklık: {parca_T:.0f} °C  |  Şekil: {SEKILLER[sekil_idx]}", True, (238, 216, 134)), (sx0, ry))
-        ry += 22
+        ry += 21
+
+        hedef_is = max(0.5, hedef_isitma_suresi())
         is_durum_ek = " [DURDU]" if isitma_tamam else ""
-        ekran.blit(font_baslik.render(f"Isıtılan Süre : {isitma_gecen:4.1f} sn (Hedef ~{hedef_isitma_suresi():4.1f} sn){is_durum_ek}", True, (218, 134, 86)), (sx0, ry))
-        ry += 20
-        ekran.blit(font_kucuk.render(f"Son Isıtma: {son_isitma_sure:4.1f} sn | Hedef (~{hedef_isitma_suresi():.1f} sn) = tahmini ısıtma süresi", True, (206, 212, 218)), (sx0, ry))
-        ry += 20
+        ekran.blit(font_kucuk.render(f"Isıtma  : {isitma_gecen:4.1f} / ~{hedef_isitma_suresi():4.1f} sn{is_durum_ek}", True, (218, 134, 86)), (sx0, ry))
+        cubuk_ciz(ekran, sx0 + 225, ry + 2, 195, 11, isitma_gecen / hedef_is, (218, 134, 86))
+        ry += 19
+
+        hedef_bk = max(0.5, hedef_bekleme_suresi())
         bk_durum_ek = " [DURDU]" if bekleme_tamam else ""
-        ekran.blit(font_normal.render(f"Bekletme Süresi: {bekleme_gecen:4.1f} / ~{hedef_bekleme_suresi():4.1f} sn{bk_durum_ek}", True, (128, 204, 148)), (sx0, ry))
-        ry += 18
-        ekran.blit(font_kucuk.render(f"  {isl['bekleme_bilgi'][:52]}", True, (186, 194, 202)), (sx0, ry))
-        ry += 20
+        ekran.blit(font_kucuk.render(f"Bekletme: {bekleme_gecen:4.1f} / ~{hedef_bekleme_suresi():4.1f} sn{bk_durum_ek}", True, (128, 204, 148)), (sx0, ry))
+        cubuk_ciz(ekran, sx0 + 225, ry + 2, 195, 11, bekleme_gecen / hedef_bk, (128, 204, 148))
+        ry += 19
+
+        hedef_sg = max(0.5, hedef_soguma_suresi(ort))
         sg_durum_ek = " [DURDU]" if soguma_tamam else ""
-        ekran.blit(font_normal.render(f"Soğuma Süresi  : {soguma_gecen:4.1f} / ~{hedef_soguma_suresi(ort):4.1f} sn ({ort['ad']}){sg_durum_ek}", True, (138, 186, 212)), (sx0, ry))
-        ry += 18
-        ekran.blit(font_kucuk.render(f"  {isl['soguma_bilgi'][:52]}", True, (186, 194, 202)), (sx0, ry))
+        ekran.blit(font_kucuk.render(f"Soğuma  : {soguma_gecen:4.1f} / ~{hedef_soguma_suresi(ort):4.1f} sn{sg_durum_ek}", True, (138, 186, 212)), (sx0, ry))
+        cubuk_ciz(ekran, sx0 + 225, ry + 2, 195, 11, soguma_gecen / hedef_sg, (138, 186, 212))
         ry += 20
-        ekran.blit(font_kucuk.render(f"Bitmiş Ürün Rafındaki Parça: {len(raftaki_parcalar)}", True, (138, 186, 212)), (sx0, ry))
+
+        ekran.blit(font_kucuk.render(f"Son Isıtma: {son_isitma_sure:4.1f} sn  |  Rafta: {len(raftaki_parcalar)} parça", True, (206, 212, 218)), (sx0, ry))
+        if raftaki_parcalar:
+            son_r = raftaki_parcalar[-1]
+            ry += 17
+            ekran.blit(font_kucuk.render(f"Son Raf Ürün: {son_r['celik']} - {son_r['sekil']} ({son_r['T']} °C)", True, (168, 214, 178)), (sx0, ry))
 
         alt_rect = pygame.Rect(14, fps_h - 50, fps_w - 28, 38)
         panel_ciz(ekran, alt_rect, 220, (78, 86, 96))
         ekran.blit(
             font_kucuk.render(
-                "[WASD] Yürü | [Fare/Oklar] 360° Bak | [E] Al/Bırak | [G] Şekil Değiştir | [1] Çelik | [2] İşlem | [3] Soğutma | [4] Kesit | [T] Hız | [F] Tam Ekran | [R] Sıfırla | [Q] Çıkış",
+                "[WASD] Yürü | [Fare / ←→ / JL] 360° Dön | [E] Al/Bırak | [G] Şekil Değiştir | [1] Çelik | [2] İşlem | [3] Soğutma | [4] Kesit | [T] Hız | [F] Tam Ekran | [R] Sıfırla | [Q] Çıkış",
                 True, (176, 190, 204),
             ),
             (26, fps_h - 38),
