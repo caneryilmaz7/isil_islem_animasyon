@@ -359,9 +359,9 @@ def main():
     font_kucuk = pygame.font.SysFont("segoeui", 13)
     font_havuz = pygame.font.SysFont("segoeui", 17, bold=True)
 
-    font_f1_baslik = pygame.font.SysFont("segoeui", 20, bold=True)
-    font_f1_normal = pygame.font.SysFont("segoeui", 17, bold=True)
-    font_f1_kucuk = pygame.font.SysFont("segoeui", 15)
+    font_f1_baslik = pygame.font.SysFont("segoeui", 19, bold=True)
+    font_f1_normal = pygame.font.SysFont("segoeui", 16, bold=True)
+    font_f1_kucuk = pygame.font.SysFont("segoeui", 14)
 
     px, py = 0.0, -1.0
     yaw = math.pi / 2.0
@@ -381,8 +381,6 @@ def main():
     near_z = 0.18
     kapi_acik = False
     zaman_sayaci = 0.0
-    firin_ses_sayac = 0.0
-    cos_ses_sayac = 0.0
 
     celik_idx = 0
     islem_idx = 0
@@ -583,7 +581,7 @@ def main():
         nonlocal isitma_gecen, bekleme_gecen, soguma_gecen, son_isitma_sure
         nonlocal isitma_tamam, bekleme_tamam, soguma_tamam
         nonlocal sekil_degistirildi_bu_tur, isil_sogutma_tamamlandi_bu_tur
-        nonlocal firin_ses_sayac, cos_ses_sayac, pdf_ekrani_acik
+        nonlocal pdf_ekrani_acik
 
         eq = yakin_ekipman()
         isl = aktif_islem()
@@ -605,7 +603,6 @@ def main():
                 parca_konum = "firin"
                 isitma_gecen = 0.0
                 isitma_tamam = False
-                firin_ses_sayac = 0.0
                 ses_cal("firin")
                 mesaj = f"Parça fırına kondu ({isl['hedef_T']} °C)."
             elif eid == "bekleme":
@@ -631,7 +628,6 @@ def main():
                 parca_konum = "tank"
                 soguma_gecen = 0.0
                 soguma_tamam = False
-                cos_ses_sayac = 0.0
                 ses_cal("cos")
                 mesaj = f"Parça {aktif_ortam()['ad']} havuzuna kondu!"
         else:
@@ -844,7 +840,6 @@ def main():
             pts = [(-0.20, -0.14), (0.20, -0.14), (0.20, 0.14), (-0.20, 0.14)]
             cokgen_prizma_ciz(cx_w, cy_w, z_alt, 0.16, pts, T, frame, olcek)
 
-    # Daha büyük eller, parmaklar, bilekler + belirgin eldiven + gerçekçi tutma maşası
     def fps_iki_el_ve_masa_ciz():
         if tps_modu or alt_basili_mi():
             return
@@ -859,7 +854,6 @@ def main():
 
         def tek_el_ciz(ax, ay, sag_mi):
             yon = 1 if sag_mi else -1
-            # Geniş bilek / eldiven manşeti
             manşet = [
                 (ax + yon * 36, fps_h + 22),
                 (ax + yon * 168, fps_h + 22),
@@ -869,22 +863,18 @@ def main():
             pygame.draw.polygon(ekran, bilek_renk, manşet)
             pygame.draw.polygon(ekran, (32, 34, 38), manşet, 3)
             if eldivenli:
-                # Eldiven bilek şeridi
                 pygame.draw.line(ekran, (42, 46, 54), (ax - yon * 26, ay + 36), (ax + yon * 74, ay + 28), 8)
 
-            # Büyük avuç içi
             avuc = pygame.Rect(ax - 66, ay - 46, 132, 98)
             pygame.draw.ellipse(ekran, ten_ana, avuc)
             pygame.draw.ellipse(ekran, (34, 30, 28), avuc, 3)
 
-            # Büyük parmaklar
             for ox, oy in [(-42, -68), (-14, -76), (16, -72), (42, -58)]:
                 pygame.draw.line(ekran, ten_ana, (ax + ox, ay - 22), (ax + ox, ay + oy), 24)
                 pygame.draw.circle(ekran, ten_koyu, (ax + ox, ay + oy), 12)
                 if eldivenli:
                     pygame.draw.line(ekran, ten_koyu, (ax + ox - 8, ay + oy * 0.55), (ax + ox + 8, ay + oy * 0.55), 2)
 
-            # Başparmak
             pygame.draw.line(ekran, ten_ana, (ax - yon * 46, ay - 10), (ax - yon * 86, ay - 44), 24)
             pygame.draw.circle(ekran, ten_koyu, (ax - yon * 86, ay - 44), 12)
 
@@ -893,19 +883,15 @@ def main():
         sag_x = int(fps_w * 0.75 + sal_x)
         sag_y = int(fps_h * 0.80 + sal_y + dar_y)
 
-        # Gerçekçi demirci tutma maşası (iki çene + perçin eklemi + uzanan saplar)
         masa_uc_x = int(fps_w * 0.50 + sal_x * 0.6)
         masa_uc_y = int(fps_h * 0.57 + sal_y * 0.6 + dar_y)
         percin_x = int(masa_uc_x)
         percin_y = int(masa_uc_y + 42)
         if parca_konum == "elde":
-            # Maşa sapları
             pygame.draw.line(ekran, (62, 66, 72), (sol_x + 18, sol_y - 28), (percin_x, percin_y), 11)
             pygame.draw.line(ekran, (78, 84, 92), (sag_x - 18, sag_y - 28), (percin_x, percin_y), 11)
-            # Tutma çeneleri (parçayı kavrayan iki kıskaç kolu)
             pygame.draw.polygon(ekran, (92, 98, 108), [(percin_x - 6, percin_y), (masa_uc_x - 42, masa_uc_y - 8), (masa_uc_x - 28, masa_uc_y - 22), (percin_x + 2, percin_y - 4)])
             pygame.draw.polygon(ekran, (108, 114, 124), [(percin_x + 6, percin_y), (masa_uc_x + 42, masa_uc_y - 8), (masa_uc_x + 28, masa_uc_y - 22), (percin_x - 2, percin_y - 4)])
-            # Perçin
             pygame.draw.circle(ekran, (168, 174, 184), (percin_x, percin_y), 10)
             pygame.draw.circle(ekran, (30, 34, 40), (percin_x, percin_y), 10, 2)
 
@@ -918,7 +904,6 @@ def main():
         tek_el_ciz(sol_x, sol_y, False)
         tek_el_ciz(sag_x, sag_y, True)
 
-    # Sadece önden bakınca göz, burun, ağız ve kulaklar görünür; yan/arka profillerde görünmez
     def karakter_ciz(frame):
         if not tps_modu and not alt_basili_mi():
             return
@@ -926,7 +911,6 @@ def main():
         mes = math.hypot(px - cwx, py - cwy)
         fx, fy = math.cos(yaw), math.sin(yaw)
         rx, ry = math.sin(yaw), -math.cos(yaw)
-        # Kamera karakterin önündeyse (karakterin baktığı yönde) yüz detayları görünür
         on_tarafa_bakiliyor = ((cwx - px) * fx + (cwy - py) * fy) > 0.25
 
         def w_nokta(ileri_o, sag_o, z_o):
@@ -991,7 +975,6 @@ def main():
                 kirpilmis_cokgen_ciz(pts_y, golgele(r_yan, mes), frame, (22, 26, 32), 1)
             kirpilmis_cokgen_ciz(ust, golgele(r_ust, mes), frame, (130, 138, 148), 1)
 
-        # Göz, burun, ağız ve kulaklar — SADECE karakterin ön yüzüne bakıldığında çizilir
         if on_tarafa_bakiliyor:
             yuz_z = (k_alt + k_ust) * 0.5 + 0.01
             for sag_g in (-0.038, 0.038):
@@ -1012,6 +995,19 @@ def main():
                 if p_kulak:
                     r_kl = max(2, int(18.0 / max(0.5, mes)))
                     pygame.draw.circle(ekran, (154, 108, 80), (int(p_kulak[0]), int(p_kulak[1])), r_kl)
+
+            # Koruyucu Gözlük giyildiyse yüzün ön kısmında cam ve çerçeve belirgin çizilir
+            if "gozluk" in giyili_isg:
+                p_g_sol = kamera_noktasi(*dunyadan_kameraya(*w_nokta(0.126, -0.042, yuz_z + 0.025), frame))
+                p_g_sag = kamera_noktasi(*dunyadan_kameraya(*w_nokta(0.126, 0.042, yuz_z + 0.025), frame))
+                if p_g_sol and p_g_sag:
+                    gw = max(6, int(34.0 / max(0.5, mes)))
+                    gh = max(4, int(18.0 / max(0.5, mes)))
+                    for gx_c, gy_c in (p_g_sol, p_g_sag):
+                        cam_rect = pygame.Rect(int(gx_c) - gw // 2, int(gy_c) - gh // 2, gw, gh)
+                        pygame.draw.rect(ekran, (132, 224, 248), cam_rect, border_radius=3)
+                        pygame.draw.rect(ekran, (36, 44, 54), cam_rect, 2, border_radius=3)
+                    pygame.draw.line(ekran, (36, 44, 54), (int(p_g_sol[0]), int(p_g_sol[1])), (int(p_g_sag[0]), int(p_g_sag[1])), 2)
 
         if parca_konum == "elde":
             celik_parca_ciz(px + fx * 0.42, py + fy * 0.42, bilek_z - 0.04, parca_T, SEKILLER[sekil_idx], frame, olcek=0.8)
@@ -1103,7 +1099,6 @@ def main():
             ekran.blit(font_kucuk.render(satir, True, (232, 238, 244)), (kart.x + 26, yy))
             yy += 20
 
-        # Basit grafikli mini test bölümü
         yy += 8
         pygame.draw.line(ekran, (72, 96, 118), (kart.x + 24, yy), (kart.right - 24, yy), 2)
         yy += 10
@@ -1113,7 +1108,6 @@ def main():
             ekran.blit(font_normal.render(sik, True, (224, 234, 244)), (kart.x + 34, yy))
             yy += 21
 
-        # Grafik çubukları
         gx, gy = kart.x + 34, yy + 6
         for etiket_g, oran_g in MINI_TEST_SORU["grafik_degerler"]:
             ekran.blit(font_kucuk.render(etiket_g, True, (198, 214, 228)), (gx, gy))
@@ -1344,51 +1338,82 @@ def main():
 
         ekran.blit(font_normal.render(f"Durum: {mesaj}  |  {yon_m} {yon_a}°", True, (226, 232, 238)), (26, 77))
 
-        g_rect = pygame.Rect(14, fps_h - 196, 360, 136)
+        # Görevler kutusu (ayrı)
+        g_rect = pygame.Rect(14, fps_h - 204, 350, 144)
         panel_ciz(ekran, g_rect, 230, (250, 204, 72) if gorev_aktif else (115, 124, 134))
         ekran.blit(font_f1_baslik.render("GÖREVLER" + (" (AKTİF)" if gorev_aktif else " ([V] Başlat)"), True, (250, 204, 72)), (g_rect.x + 14, g_rect.y + 10))
         ekran.blit(font_f1_kucuk.render(f"{'✓' if gorev_1_tamam else '○'} G1: 3+ İSG Ekipmanı Giy [B] ({len(giyili_isg)}/3)", True, (138, 224, 156) if gorev_1_tamam else (226, 232, 238)), (g_rect.x + 14, g_rect.y + 42))
-        ekran.blit(font_f1_kucuk.render(f"{'✓' if gorev_2_tamam else '○'} G2: Şekil [G] + Soğutma Yap", True, (138, 224, 156) if gorev_2_tamam else (226, 232, 238)), (g_rect.x + 14, g_rect.y + 70))
-        ekran.blit(font_f1_kucuk.render(f"{'✓' if gorev_3_tamam else '○'} G3: Ürünü Rafa Koy [E] ({len(raftaki_parcalar)}/1)", True, (138, 224, 156) if gorev_3_tamam else (226, 232, 238)), (g_rect.x + 14, g_rect.y + 98))
+        ekran.blit(font_f1_kucuk.render(f"{'✓' if gorev_2_tamam else '○'} G2: Şekil [G] + Soğutma Yap", True, (138, 224, 156) if gorev_2_tamam else (226, 232, 238)), (g_rect.x + 14, g_rect.y + 72))
+        ekran.blit(font_f1_kucuk.render(f"{'✓' if gorev_3_tamam else '○'} G3: Ürünü Rafa Koy [E] ({len(raftaki_parcalar)}/1)", True, (138, 224, 156) if gorev_3_tamam else (226, 232, 238)), (g_rect.x + 14, g_rect.y + 102))
 
+        # 2B Bilgi Ekranı Düzeni: Sol üstte Östenit/Faz/Sıcaklık, sol altında Seçili İşlem, altta Açıklamalar
         if f1_panel_acik:
-            sag_rect = pygame.Rect(fps_w - 500, 112, 486, fps_h - 172)
-            panel_ciz(ekran, sag_rect, 234)
-            sx0, ry = sag_rect.x + 16, sag_rect.y + 12
-            muh_etiket, muh_renk = muhendislik_durumu()
-            ekran.blit(font_f1_baslik.render("DERS BİLGİ EKRANI ([F1])", True, (138, 212, 236)), (sx0, ry))
-            ry += 26
-            ekran.blit(font_f1_normal.render(muh_etiket, True, muh_renk), (sx0, ry))
-            ry += 24
-            ekran.blit(font_f1_normal.render(f"Malzeme: {c_kod} | {c_cr}", True, (238, 216, 134)), (sx0, ry))
-            ry += 22
-            ekran.blit(font_f1_kucuk.render(c_tur, True, (212, 224, 232)), (sx0, ry))
-            ry += 22
-            ekran.blit(font_f1_kucuk.render(f"Mikroyapı: {isl['mikroyapi']}", True, (168, 214, 178)), (sx0, ry))
-            ry += 26
-            ekran.blit(font_f1_baslik.render("İŞLEM ADIMLARI", True, (250, 204, 72)), (sx0, ry))
-            ry += 24
-            for idx_a, am in enumerate(isl["asamalar"]):
-                ekran.blit(font_f1_kucuk.render(am, True, (128, 204, 148) if idx_a < aktif_asama_indeksi() else (226, 232, 238)), (sx0, ry))
-                ry += 21
-            ry += 6
-            ekran.blit(font_f1_normal.render(f"Sıcaklık: {parca_T:.0f} °C  |  {SEKILLER[sekil_idx]}", True, (238, 216, 134)), (sx0, ry))
-            ry += 24
+            ana_x = fps_w - 520
+            ana_w = 506
+            ana_h = fps_h - 170
+            ana_y = 112
 
+            sol_sutun_w = 246
+            aciklama_h = 104
+            ust_kutu_h = (ana_h - aciklama_h - 16) // 2
+            alt_kutu_h = ana_h - aciklama_h - 16 - ust_kutu_h
+
+            # 1) Sol üst: ÖSTENİT & SICAKLIK
+            ostenit_rect = pygame.Rect(ana_x, ana_y, sol_sutun_w, ust_kutu_h)
+            panel_ciz(ekran, ostenit_rect, 236, (138, 212, 236))
+            ox0, oy = ostenit_rect.x + 12, ostenit_rect.y + 10
+            ostenit_durum = "ÖSTENİT FAZDA" if parca_T >= 723.0 else ("GEÇİŞ BÖLGESİ" if parca_T >= 550.0 else "FERRİT / MİKROYAPI")
+            ekran.blit(font_f1_baslik.render("ÖSTENİT & FAZ", True, (138, 212, 236)), (ox0, oy))
+            oy += 24
+            ekran.blit(font_f1_normal.render(ostenit_durum, True, (250, 204, 72) if parca_T >= 723.0 else (168, 214, 178)), (ox0, oy))
+            oy += 22
+            ekran.blit(font_f1_kucuk.render(f"Sıcaklık: {parca_T:.0f} °C / {isl['hedef_T']} °C", True, (238, 216, 134)), (ox0, oy))
+            oy += 20
+            ekran.blit(font_f1_kucuk.render(f"Yapı: {isl['mikroyapi']}", True, (212, 224, 232)), (ox0, oy))
+            oy += 20
+            ekran.blit(font_f1_kucuk.render(f"Parça: {SEKILLER[sekil_idx]} ({c_kod})", True, (186, 214, 194)), (ox0, oy))
+
+            # 2) Sol alt: SEÇİLİ İŞLEM
+            secili_rect = pygame.Rect(ana_x, ana_y + ust_kutu_h + 8, sol_sutun_w, alt_kutu_h)
+            panel_ciz(ekran, secili_rect, 236, (236, 134, 86))
+            sx0, sy = secili_rect.x + 12, secili_rect.y + 10
+            ekran.blit(font_f1_baslik.render("SEÇİLİ İŞLEM", True, (236, 134, 86)), (sx0, sy))
+            sy += 24
+            ekran.blit(font_f1_normal.render(f"{isl['ad']} ({isl['hedef_T']} °C)", True, (242, 246, 250)), (sx0, sy))
+            sy += 22
+            ekran.blit(font_f1_kucuk.render(f"Ortam: {ort['ad']}", True, (118, 198, 224)), (sx0, sy))
+            sy += 20
             h_is, h_bk, h_sg = hedef_isitma_suresi(), hedef_bekleme_suresi(), hedef_soguma_suresi(ort)
-            ekran.blit(font_f1_kucuk.render(f"Isıtma Süresi: {isitma_gecen:.1f} / {h_is:.1f} sn", True, (236, 154, 104)), (sx0, ry))
-            ry += 18
-            cubuk_ciz(ekran, sx0, ry, 444, 11, isitma_gecen / max(0.5, h_is), (218, 134, 86))
-            ry += 16
+            ekran.blit(font_f1_kucuk.render(f"Isıtma: {isitma_gecen:.1f}/{h_is:.1f}s | Soğutma: {soguma_gecen:.1f}/{h_sg:.1f}s", True, (226, 232, 238)), (sx0, sy))
+            sy += 22
+            cubuk_ciz(ekran, sx0, sy, sol_sutun_w - 24, 10, isitma_gecen / max(0.5, h_is), (218, 134, 86))
+            sy += 15
+            cubuk_ciz(ekran, sx0, sy, sol_sutun_w - 24, 10, soguma_gecen / max(0.5, h_sg), (138, 186, 212))
 
-            ekran.blit(font_f1_kucuk.render(f"Bekleme Süresi: {bekleme_gecen:.1f} / {h_bk:.1f} sn", True, (158, 224, 174)), (sx0, ry))
-            ry += 18
-            cubuk_ciz(ekran, sx0, ry, 444, 11, bekleme_gecen / max(0.5, h_bk), (128, 204, 148))
-            ry += 16
+            # Sağ üst-orta alan: İşlem Adımları
+            adim_rect = pygame.Rect(ana_x + sol_sutun_w + 8, ana_y, ana_w - sol_sutun_w - 8, ana_h - aciklama_h - 8)
+            panel_ciz(ekran, adim_rect, 234, (250, 204, 72))
+            ax0, ay = adim_rect.x + 12, adim_rect.y + 10
+            muh_etiket, muh_renk = muhendislik_durumu()
+            ekran.blit(font_f1_baslik.render("İŞLEM ADIMLARI", True, (250, 204, 72)), (ax0, ay))
+            ay += 22
+            ekran.blit(font_f1_kucuk.render(muh_etiket, True, muh_renk), (ax0, ay))
+            ay += 22
+            for idx_a, am in enumerate(isl["asamalar"]):
+                ekran.blit(font_f1_kucuk.render(am, True, (128, 204, 148) if idx_a < aktif_asama_indeksi() else (226, 232, 238)), (ax0, ay))
+                ay += 24
 
-            ekran.blit(font_f1_kucuk.render(f"Soğutma Süresi ({ort['ad']}): {soguma_gecen:.1f} / {h_sg:.1f} sn", True, (154, 206, 236)), (sx0, ry))
-            ry += 18
-            cubuk_ciz(ekran, sx0, ry, 444, 11, soguma_gecen / max(0.5, h_sg), (138, 186, 212))
+            # 3) Altta: AÇIKLAMALAR
+            acik_rect = pygame.Rect(ana_x, ana_y + ana_h - aciklama_h, ana_w, aciklama_h)
+            panel_ciz(ekran, acik_rect, 236, (118, 204, 138))
+            acx0, acy = acik_rect.x + 14, acik_rect.y + 10
+            ekran.blit(font_f1_baslik.render("AÇIKLAMALAR", True, (118, 204, 138)), (acx0, acy))
+            acy += 24
+            ekran.blit(font_f1_kucuk.render(f"{c_kod} ({c_cr}): {c_tur}", True, (238, 216, 134)), (acx0, acy))
+            acy += 22
+            ekran.blit(font_f1_kucuk.render(f"Soğutma Notu: {ort['not']}  |  {isl['uygun_not']}", True, (212, 224, 232)), (acx0, acy))
+            acy += 22
+            ekran.blit(font_f1_kucuk.render(f"Dikkat: {isl['uygunsuz_not']}", True, (228, 184, 72)), (acx0, acy))
 
         if pdf_ekrani_acik:
             pdf_bilgi_ekrani_ciz()
