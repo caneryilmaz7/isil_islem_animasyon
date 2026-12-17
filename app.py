@@ -1157,7 +1157,7 @@ def main():
         h_is, h_bk, h_sg = hedef_isitma_suresi(), hedef_bekleme_suresi(), hedef_soguma_suresi(ort)
 
         sol_w = max(255, int(kart.width * 0.25))
-        orta_w = max(310, int(kart.width * 0.31))
+        orta_w = max(320, int(kart.width * 0.31))
         sag_w = kart.width - sol_w - orta_w - 48
         x_sol = kart.x + 14
         x_orta = x_sol + sol_w + 10
@@ -1250,19 +1250,22 @@ def main():
         t_dur = font_sure_buyuk.render(durum_sat, True, (250, 224, 96))
         ekran.blit(t_dur, (hucre_rect.centerx - t_dur.get_width() // 2, hucre_rect.bottom - 26))
 
-        # Orta Alt: Kontrol Butonları
+        # Orta Alt: Testi Başlat + Kontrol Butonları
         by = hucre_rect.bottom + 10
-        bw = (orta_w - 16) // 3
-        b1 = pygame.Rect(x_orta, by, bw, 36)
-        b2 = pygame.Rect(x_orta + bw + 8, by, bw, 36)
-        b3 = pygame.Rect(x_orta + (bw + 8) * 2, by, bw, 36)
-        pc_buton_alanlari.extend([(b1, "sogut_gec", None), (b2, "devam_et", None), (b3, "sifirla", None)])
+        bw = (orta_w - 18) // 4
+        b0 = pygame.Rect(x_orta, by, bw, 36)
+        b1 = pygame.Rect(x_orta + bw + 6, by, bw, 36)
+        b2 = pygame.Rect(x_orta + (bw + 6) * 2, by, bw, 36)
+        b3 = pygame.Rect(x_orta + (bw + 6) * 3, by, bw, 36)
+        pc_buton_alanlari.extend([(b0, "test_baslat", None), (b1, "sogut_gec", None), (b2, "devam_et", None), (b3, "sifirla", None)])
+        pygame.draw.rect(ekran, (214, 118, 34), b0, border_radius=5)
         pygame.draw.rect(ekran, (22, 146, 86), b1, border_radius=5)
         pygame.draw.rect(ekran, (46, 56, 68), b2, border_radius=5)
         pygame.draw.rect(ekran, (52, 62, 74), b3, border_radius=5)
-        ekran.blit(font_kucuk.render("Soğutmaya Geç", True, (245, 250, 248)), (b1.centerx - 44, b1.y + 10))
-        ekran.blit(font_kucuk.render("Devam Et", True, (226, 234, 242)), (b2.centerx - 26, b2.y + 10))
-        ekran.blit(font_kucuk.render("Sıfırla", True, (226, 234, 242)), (b3.centerx - 18, b3.y + 10))
+        ekran.blit(font_kucuk.render("Testi Başlat", True, (255, 248, 232)), (b0.centerx - 32, b0.y + 10))
+        ekran.blit(font_kucuk.render("Soğutmaya Geç", True, (245, 250, 248)), (b1.centerx - 38, b1.y + 10))
+        ekran.blit(font_kucuk.render("Devam Et", True, (226, 234, 242)), (b2.centerx - 24, b2.y + 10))
+        ekran.blit(font_kucuk.render("Sıfırla", True, (226, 234, 242)), (b3.centerx - 16, b3.y + 10))
 
         # Sağ: Zaman - Sıcaklık Çevrim Eğrisi (T-t)
         ekran.blit(font_baslik.render("Zaman - Sıcaklık Çevrim Eğrisi (T-t)", True, (242, 246, 250)), (x_sag + sag_w // 2 - 125, y_top - 4))
@@ -1395,11 +1398,20 @@ def main():
                                 islem_idx = int(b_val)
                             elif b_tur == "ortam":
                                 ortam_idx = int(b_val)
+                            elif b_tur == "test_baslat":
+                                parca_konum = "firin"
+                                parca_T = 25.0
+                                isitma_gecen = bekleme_gecen = soguma_gecen = 0.0
+                                isitma_tamam = bekleme_tamam = soguma_tamam = False
+                                tt_gecmisi = [(0.0, 25.0)]
+                                tt_zaman = 0.0
+                                simulasyon_aktif = True
+                                ses_cal("firin")
                             elif b_tur == "sogut_gec":
-                                ortam_idx = ortam_idx
                                 parca_konum = "tank"
                                 soguma_gecen = 0.0
                                 soguma_tamam = False
+                                simulasyon_aktif = True
                                 ses_cal("cos")
                             elif b_tur == "devam_et":
                                 simulasyon_aktif = True
