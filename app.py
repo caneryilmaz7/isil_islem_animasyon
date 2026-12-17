@@ -9,7 +9,7 @@ ISLEMLER = [
         "isitma_baz": 12.0,
         "bekleme_baz": 14.0,
         "ideal": ["Tuzlu Su", "Soğuk Su", "Yağ Banyosu"],
-        "riskli": ["Sıvı Tuz Banyosu"],
+        "riskli": ["Sıvı Tuz Banyosu", "Kurşun Banyosu"],
         "mikroyapi": "Martenzit (Yüksek sertlik)",
         "asamalar": [
             "1. Malzeme Tezgâhından çeliği [E] ile al",
@@ -18,9 +18,6 @@ ISLEMLER = [
             "4. Uygun ortamda (Tuzlu Su/Yağ) hızla soğut",
             "5. 5. Bitmiş Ürün Rafına yerleştir",
         ],
-        "isitma_bilgi": "Östenitleme sıcaklığına çıkılır; karbon çözünür.",
-        "bekleme_bilgi": "Kesit içi-dışı sıcaklığı eşitlenir.",
-        "soguma_bilgi": "Hızlı soğuma ile martenzit oluşur.",
         "uygun_not": "Yüksek sertlik için soğuma hızı uygun.",
         "uygunsuz_not": "Yavaş soğuma martenzit oluşumunu engeller.",
     },
@@ -39,9 +36,6 @@ ISLEMLER = [
             "4. Durgun Hava Tezgâhında soğut",
             "5. 5. Bitmiş Ürün Rafına yerleştir",
         ],
-        "isitma_bilgi": "Ac3/Acm üstüne çıkılarak tane ve karbür ağı çözülür.",
-        "bekleme_bilgi": "Sıcaklık kesitte homojenleşir.",
-        "soguma_bilgi": "Durgun havada ince perlit oluşur.",
         "uygun_not": "Homojen tane yapısı ve dengeli dayanım sağlanır.",
         "uygunsuz_not": "Suda çatlama riski; fırında kaba tane oluşur.",
     },
@@ -50,7 +44,7 @@ ISLEMLER = [
         "hedef_T": 420,
         "isitma_baz": 8.0,
         "bekleme_baz": 12.0,
-        "ideal": ["Durgun Hava", "Yağ Banyosu"],
+        "ideal": ["Durgun Hava", "Yağ Banyosu", "Kurşun Banyosu"],
         "riskli": ["Fırın İçinde Soğutma"],
         "mikroyapi": "Meneviş Martenziti (Tokluk artışı)",
         "asamalar": [
@@ -60,9 +54,6 @@ ISLEMLER = [
             "4. Durgun Hava veya Yağ Banyosunda soğut",
             "5. 5. Bitmiş Ürün Rafına yerleştir",
         ],
-        "isitma_bilgi": "Ac1 altında kontrollü yeniden ısıtma yapılır.",
-        "bekleme_bilgi": "İç gerilmeler azalır, fazla karbon çökelir.",
-        "soguma_bilgi": "Uygun ortamda soğutularak tokluk kazandırılır.",
         "uygun_not": "Gevrelik azalır, sertlik-tokluk dengelenir.",
         "uygunsuz_not": "Hatalı soğuma tokluğu veya sertliği olumsuz etkiler.",
     },
@@ -81,9 +72,6 @@ ISLEMLER = [
             "4. Fırın İçinde Soğutma ile yavaş soğut",
             "5. 5. Bitmiş Ürün Rafına yerleştir",
         ],
-        "isitma_bilgi": "Ac1 civarına ısıtılarak difüzyon hazırlanır.",
-        "bekleme_bilgi": "Uzun bekletme ile karbür irileşmesi desteklenir.",
-        "soguma_bilgi": "Fırında çok yavaş soğutularak sertlik düşürülür.",
         "uygun_not": "Talaşlı işleme için uygun yumuşaklık sağlanır.",
         "uygunsuz_not": "Hızlı soğuma sertliği artırır, işlemeyi zorlaştırır.",
     },
@@ -102,9 +90,6 @@ ISLEMLER = [
             "4. Fırın İçinde Soğutma ile yavaş soğut",
             "5. 5. Bitmiş Ürün Rafına yerleştir",
         ],
-        "isitma_bilgi": "Ac1 civarında dengeli ısıtma yapılır.",
-        "bekleme_bilgi": "Karbürler küresel forma dönüşür.",
-        "soguma_bilgi": "Yavaş soğuma ile küresel karbür korunur.",
         "uygun_not": "Süneklik ve şekillendirilebilirlik artar.",
         "uygunsuz_not": "Hızlı soğuma küreselleşmeyi engeller.",
     },
@@ -123,9 +108,6 @@ ISLEMLER = [
             "4. Fırın veya Durgun Havada kontrollü soğut",
             "5. 5. Bitmiş Ürün Rafına yerleştir",
         ],
-        "isitma_bilgi": "Faz dönüşümü olmadan kademeli ısıtılır.",
-        "bekleme_bilgi": "Kalıntı gerilmeler gevşetilir.",
-        "soguma_bilgi": "Kontrollü soğutma ile yeni gerilme önlenir.",
         "uygun_not": "Boyutsal kararlılık korunur.",
         "uygunsuz_not": "Ani soğuma yeni ısıl gerilme doğurabilir.",
     },
@@ -134,42 +116,63 @@ ISLEMLER = [
         "hedef_T": 860,
         "isitma_baz": 11.5,
         "bekleme_baz": 16.0,
-        "ideal": ["Sıvı Tuz Banyosu"],
+        "ideal": ["Sıvı Tuz Banyosu", "Kurşun Banyosu"],
         "riskli": ["Yağ Banyosu"],
         "mikroyapi": "Martenzit (Düşük çarpılma)",
         "asamalar": [
             "1. Malzeme Tezgâhından çeliği al",
             "2. Isıtma Fırınında ~860 °C'ye ısıt",
             "3. Bekletme Tezgâhında sıcaklığı eşitle",
-            "4. Sıvı Tuz Banyosunda kademeli soğut",
+            "4. Sıvı Tuz / Kurşun Banyosunda kademeli soğut",
             "5. 5. Bitmiş Ürün Rafına yerleştir",
         ],
-        "isitma_bilgi": "Östenitleme sıcaklığına ısıtılır.",
-        "bekleme_bilgi": "Östenit kesitte homojen hale getirilir.",
-        "soguma_bilgi": "Sıcak tuz banyosunda sıcaklık eşitlenip soğutulur.",
         "uygun_not": "Çarpılma ve çatlama riski azalır.",
         "uygunsuz_not": "Doğrudan sert şokta çarpılma artar.",
     },
 ]
 
 SOGUTMA_ORTAMLARI = [
-    {"ad": "Tuzlu Su", "renk": (72, 108, 128), "sure_katsayi": 0.65, "not": "Çok hızlı; yüksek ısıl şok riski"},
-    {"ad": "Soğuk Su", "renk": (58, 92, 114), "sure_katsayi": 1.00, "not": "Hızlı; standart su verme"},
-    {"ad": "Yağ Banyosu", "renk": (132, 98, 42), "sure_katsayi": 1.85, "not": "Dengeli; düşük çarpılma"},
-    {"ad": "Sıvı Tuz Banyosu", "renk": (126, 78, 96), "sure_katsayi": 2.30, "not": "Banyo soğutması; martemperleme"},
-    {"ad": "Durgun Hava", "renk": (96, 102, 110), "sure_katsayi": 4.20, "not": "Sakin hava; normalizasyon/meneviş"},
-    {"ad": "Fırın İçinde Soğutma", "renk": (138, 76, 44), "sure_katsayi": 9.50, "not": "Çok yavaş; yumuşatma/küreselleştirme"},
+    {"ad": "Tuzlu Su", "renk": (74, 112, 134), "sure_katsayi": 0.65, "not": "Çok hızlı; yüksek ısıl şok riski"},
+    {"ad": "Soğuk Su", "renk": (62, 98, 122), "sure_katsayi": 1.00, "not": "Hızlı; standart su verme"},
+    {"ad": "Yağ Banyosu", "renk": (138, 102, 42), "sure_katsayi": 1.85, "not": "Dengeli; düşük çarpılma"},
+    {"ad": "Sıvı Tuz Banyosu", "renk": (132, 82, 98), "sure_katsayi": 2.30, "not": "Banyo soğutması; martemperleme"},
+    {"ad": "Kurşun Banyosu", "renk": (104, 108, 116), "sure_katsayi": 2.05, "not": "Yüksek ısıl iletkenlik; homojen banyo soğutması"},
+    {"ad": "Durgun Hava", "renk": (112, 116, 122), "sure_katsayi": 4.20, "not": "Sakin hava; normalizasyon/meneviş"},
+    {"ad": "Fırın İçinde Soğutma", "renk": (142, 78, 44), "sure_katsayi": 9.50, "not": "Çok yavaş; yumuşatma/küreselleştirme"},
 ]
 
+ISG_URUNLERI = [
+    {"id": "eldiven", "ad": "Eldiven", "y": -3.2, "z": 1.62, "renk": (204, 152, 54)},
+    {"id": "kiyafet", "ad": "İş Kıyafeti", "y": -1.6, "z": 1.56, "renk": (68, 96, 126)},
+    {"id": "baret", "ad": "Baret", "y": 0.0, "z": 1.68, "renk": (222, 180, 56)},
+    {"id": "ayakkabi", "ad": "Demir Burun İş Ayakkabısı", "y": 1.6, "z": 1.50, "renk": (66, 70, 78)},
+    {"id": "gozluk", "ad": "Gözlük", "y": 3.2, "z": 1.66, "renk": (144, 198, 224)},
+]
+
+# Çelikler: (Kod, CR etiketi, Ne çeliği olduğu)
 CELIKLER = [
-    ("C45", "Mil, dişli ve makine elemanlarında yaygın imalat/ıslah çeliği."),
-    ("42CrMo4", "Yüksek dayanım ve tokluk isteyen ağır makine parçaları."),
-    ("100Cr6", "Yüksek sertlik ve aşınma direnci isteyen rulman çeliği."),
-    ("X210Cr12", "Soğuk iş takımları ve kesme kalıpları çeliği."),
-    ("16MnCr5", "Sert yüzey ve tok çekirdek gerektiren sementasyon çeliği."),
+    ("C45", "CR: Düşük Cr (İmalat)", "Karbonlu Islah Çeliği (Mil, dişli, makine elemanı)"),
+    ("42CrMo4", "CR: ~%1 Cr-Mo", "Krom-Molibden Islah Çeliği (Ağır yük milleri ve dişliler)"),
+    ("100Cr6", "CR: ~%1.5 Cr", "Kromlu Rulman Çeliği (Yüksek sertlik ve aşınma direnci)"),
+    ("X210Cr12", "CR: ~%12 Cr", "Yüksek Kromlu Soğuk İş Takım Çeliği (Kesme/bükme kalıbı)"),
+    ("16MnCr5", "CR: ~%1 Cr", "Sementasyon Çeliği (Sert kabuk, tok çekirdek dişli/pim)"),
+    ("51CrV4", "CR: ~%1 Cr-V", "Krom-Vanadyum Yay Çeliği (Yüksek elastikiyet ve yorulma dayanımı)"),
+    ("X46Cr13", "CR: ~%13 Cr", "Martenzitik Paslanmaz Çelik (Korozyon dirençli bıçak/valf)"),
+    ("34CrNiMo6", "CR: ~%1.5 Cr-Ni-Mo", "Yüksek Dayanımlı Alaşımlı Islah Çeliği (Krank/şaft)"),
+    ("C60", "CR: Az/İz Cr", "Orta-Yüksek Karbonlu Çelik (Genel makine ve yay parçası)"),
+    ("105WCr6", "CR: ~%1 Cr-W", "Wolfram-Krom Takım Çeliği (Hassas ölçüm ve kesici takım)"),
 ]
 
-SEKILLER = ["Ham Blok", "Mil Taslağı", "Dişli Taslağı", "Lama", "Kama"]
+SEKILLER = [
+    "Ham Blok",
+    "Mil Taslağı",
+    "Dişli Taslağı",
+    "Lama",
+    "Kama",
+    "Burç",
+    "Flanş",
+    "Eksantrik Mili",
+]
 
 KESITLER = [
     ("İnce (20 mm)", 0.85),
@@ -181,19 +184,34 @@ ZAMAN_OLCEKLERI = [1.0, 5.0, 15.0]
 
 ODA_X_MIN, ODA_X_MAX = -8.0, 8.0
 ODA_Y_MIN, ODA_Y_MAX = -7.0, 7.0
+DUVAR_Z = 2.75
+
+ANTRASIT = (52, 56, 62)
+ANTRASIT_KOYU = (38, 42, 47)
+GRI_DUVAR = (118, 123, 130)
+GRI_CATI = (94, 99, 106)
 
 EKIPMANLAR = [
-    {"id": "tezgah", "ad": "1. Malzeme Tezgâhı", "aciklama": "[E] ile al/bırak; seçili ham malzeme buradan alınır.", "tip": "masa", "x": -5.6, "y": 4.4, "w": 1.65, "d": 0.95, "h": 0.84, "renk": (92, 99, 108), "ortam_idx": None},
-    {"id": "firin", "ad": "2. Isıtma Fırını", "aciklama": "[E] ile koy/al; süre dolunca ısıtma süresinin sayımı durur.", "tip": "firin", "x": -2.8, "y": 4.5, "w": 1.75, "d": 1.15, "h": 1.42, "renk": (122, 68, 46), "ortam_idx": None},
-    {"id": "bekleme", "ad": "3. Bekletme Tezgâhı", "aciklama": "[E] ile koy/al; süre dolunca bekletme süresinin sayımı durur.", "tip": "bekleme", "x": 0.0, "y": 4.5, "w": 1.65, "d": 0.95, "h": 0.86, "renk": (78, 96, 86), "ortam_idx": None},
-    {"id": "sekil", "ad": "4. Şekil Verme Tezgâhı", "aciklama": "[E] ile koy/al | Tezgâhtaki parçada [G] ile şekil değiştir.", "tip": "sekil", "x": 2.9, "y": 4.4, "w": 1.65, "d": 1.05, "h": 1.05, "renk": (86, 92, 102), "ortam_idx": None},
-    {"id": "raf", "ad": "5. Bitmiş Ürün Rafı", "aciklama": "[E] ile işlenen parçayı rafa bırak (rafta kalır).", "tip": "raf", "x": 5.8, "y": 4.3, "w": 1.65, "d": 0.95, "h": 0.90, "renk": (84, 96, 110), "ortam_idx": None},
-    {"id": "sog_0", "ad": "Tuzlu Su Tankı", "aciklama": "[E] ile soğutmaya koy/al.", "tip": "tank", "x": -6.0, "y": -2.6, "w": 1.50, "d": 1.25, "h": 0.74, "renk": (72, 108, 128), "ortam_idx": 0},
-    {"id": "sog_1", "ad": "Soğuk Su Tankı", "aciklama": "[E] ile soğutmaya koy/al.", "tip": "tank", "x": -3.6, "y": -2.6, "w": 1.50, "d": 1.25, "h": 0.74, "renk": (58, 92, 114), "ortam_idx": 1},
-    {"id": "sog_2", "ad": "Yağ Banyosu Tankı", "aciklama": "[E] ile soğutmaya koy/al.", "tip": "tank", "x": -1.2, "y": -2.6, "w": 1.50, "d": 1.25, "h": 0.74, "renk": (132, 98, 42), "ortam_idx": 2},
-    {"id": "sog_3", "ad": "Sıvı Tuz Banyosu", "aciklama": "[E] ile soğutmaya koy/al.", "tip": "tank", "x": 1.2, "y": -2.6, "w": 1.50, "d": 1.25, "h": 0.74, "renk": (126, 78, 96), "ortam_idx": 3},
-    {"id": "sog_4", "ad": "Durgun Hava Tezgâhı", "aciklama": "[E] ile soğutmaya koy/al.", "tip": "masa", "x": 3.6, "y": -2.6, "w": 1.50, "d": 1.15, "h": 0.84, "renk": (96, 102, 110), "ortam_idx": 4},
-    {"id": "sog_5", "ad": "Fırın İçinde Soğutma", "aciklama": "[E] ile soğutmaya koy/al.", "tip": "firin", "x": 6.0, "y": -2.6, "w": 1.50, "d": 1.15, "h": 1.28, "renk": (138, 76, 44), "ortam_idx": 5},
+    {"id": "tezgah", "ad": "1. Malzeme Tezgâhı", "aciklama": "[E] ile al/bırak; seçili ham malzeme buradan alınır.", "tip": "masa", "x": -5.6, "y": 4.4, "w": 1.65, "d": 0.95, "h": 0.84, "renk": ANTRASIT, "ortam_idx": None},
+    {"id": "firin", "ad": "2. Isıtma Fırını", "aciklama": "[E] ile koy/al; parça fırın içine yerleşir, süre dolunca durur.", "tip": "firin", "x": -2.8, "y": 4.5, "w": 1.75, "d": 1.15, "h": 1.42, "renk": (116, 66, 46), "ortam_idx": None},
+    {"id": "bekleme", "ad": "3. Bekletme Tezgâhı", "aciklama": "[E] ile koy/al; süre dolunca bekletme süresinin sayımı durur.", "tip": "bekleme", "x": 0.0, "y": 4.5, "w": 1.65, "d": 0.95, "h": 0.86, "renk": ANTRASIT, "ortam_idx": None},
+    {"id": "sekil", "ad": "4. Şekil Verme Tezgâhı", "aciklama": "[E] ile koy/al | Tezgâhtaki parçada [G] ile şekil değiştir.", "tip": "sekil", "x": 2.9, "y": 4.4, "w": 1.65, "d": 1.05, "h": 1.05, "renk": ANTRASIT, "ortam_idx": None},
+    {"id": "raf", "ad": "5. Bitmiş Ürün Rafı", "aciklama": "[E] ile işlenen parçayı rafa bırak (rafta kalır).", "tip": "raf", "x": 5.8, "y": 4.3, "w": 1.65, "d": 0.95, "h": 0.90, "renk": ANTRASIT, "ortam_idx": None},
+    {"id": "sog_0", "ad": "Tuzlu Su Havuzu", "aciklama": "[E] ile dolu soğutma havuzuna koy/al.", "tip": "tank", "x": -6.3, "y": -2.3, "w": 1.38, "d": 1.20, "h": 0.78, "renk": (74, 112, 134), "ortam_idx": 0},
+    {"id": "sog_1", "ad": "Soğuk Su Havuzu", "aciklama": "[E] ile dolu soğutma havuzuna koy/al.", "tip": "tank", "x": -4.2, "y": -2.3, "w": 1.38, "d": 1.20, "h": 0.78, "renk": (62, 98, 122), "ortam_idx": 1},
+    {"id": "sog_2", "ad": "Yağ Banyosu Havuzu", "aciklama": "[E] ile dolu soğutma havuzuna koy/al.", "tip": "tank", "x": -2.1, "y": -2.3, "w": 1.38, "d": 1.20, "h": 0.78, "renk": (138, 102, 42), "ortam_idx": 2},
+    {"id": "sog_3", "ad": "Sıvı Tuz Banyosu", "aciklama": "[E] ile dolu soğutma havuzuna koy/al.", "tip": "tank", "x": 2.1, "y": -2.3, "w": 1.38, "d": 1.20, "h": 0.78, "renk": (132, 82, 98), "ortam_idx": 3},
+    {"id": "sog_4", "ad": "Kurşun Banyosu", "aciklama": "[E] ile dolu kurşun havuzuna koy/al.", "tip": "tank", "x": 4.2, "y": -2.3, "w": 1.38, "d": 1.20, "h": 0.78, "renk": (104, 108, 116), "ortam_idx": 4},
+    {"id": "sog_5", "ad": "Durgun Hava Masası", "aciklama": "[E] ile soğutmaya koy/al.", "tip": "masa", "x": 6.1, "y": -2.3, "w": 1.32, "d": 1.10, "h": 0.84, "renk": ANTRASIT, "ortam_idx": 5},
+    {"id": "sog_6", "ad": "Fırın İçinde Soğutma", "aciklama": "[E] ile soğutmaya koy/al.", "tip": "firin", "x": 6.1, "y": 0.6, "w": 1.32, "d": 1.10, "h": 1.24, "renk": (122, 72, 48), "ortam_idx": 6},
+]
+
+DEKOR_NESNELER = [
+    {"ad": "Yedek Silindir Blok (Dekor)", "x": -6.5, "y": 5.9, "w": 0.9, "d": 0.9, "h": 1.35, "renk": (72, 78, 86), "tip": "silindir"},
+    {"ad": "Basınçlı Tüp Grubu (Dekor)", "x": -4.2, "y": 6.0, "w": 0.75, "d": 0.75, "h": 1.55, "renk": (84, 96, 88), "tip": "silindir"},
+    {"ad": "Kablo Makarası (Dekor)", "x": 1.5, "y": 6.0, "w": 1.0, "d": 1.0, "h": 0.95, "renk": (118, 94, 64), "tip": "silindir"},
+    {"ad": "Ağır Döküm Palet (Dekor)", "x": 4.5, "y": 6.0, "w": 1.2, "d": 0.85, "h": 0.65, "renk": (66, 70, 76), "tip": "kutu"},
+    {"ad": "Hava Kompresörü (Dekor)", "x": -6.8, "y": 0.5, "w": 0.95, "d": 0.95, "h": 1.15, "renk": (78, 84, 92), "tip": "kutu"},
 ]
 
 
@@ -206,36 +224,23 @@ def sicaklik_rengi(T):
 
 
 def golgele(renk, mesafe):
-    f = float(np.clip(1.0 / (1.0 + mesafe * 0.08), 0.36, 1.0))
+    f = float(np.clip(1.0 / (1.0 + mesafe * 0.05), 0.55, 1.0))
     return (int(renk[0] * f), int(renk[1] * f), int(renk[2] * f))
 
 
-def carpisma_var_mi(nx, ny, yaricap=0.35):
-    if nx - yaricap < ODA_X_MIN + 0.25 or nx + yaricap > ODA_X_MAX - 0.25:
-        return True
-    if ny - yaricap < ODA_Y_MIN + 0.25 or ny + yaricap > ODA_Y_MAX - 0.25:
-        return True
-    for eq in EKIPMANLAR:
-        hx = eq["w"] * 0.5 + yaricap
-        hy = eq["d"] * 0.5 + yaricap
-        if abs(nx - eq["x"]) < hx and abs(ny - eq["y"]) < hy:
-            return True
-    return False
-
-
-def panel_ciz(ekran, rect, alfa=215, kenar_renk=(120, 132, 146)):
+def panel_ciz(ekran, rect, alfa=220, kenar_renk=(125, 132, 140)):
     yuzey = pygame.Surface((rect.width, rect.height), pygame.SRCALPHA)
-    yuzey.fill((22, 26, 31, alfa))
+    yuzey.fill((24, 27, 31, alfa))
     ekran.blit(yuzey, rect.topleft)
     pygame.draw.rect(ekran, kenar_renk, rect, 2, border_radius=6)
 
 
 def cubuk_ciz(ekran, x, y, w, h, oran, dolgu_renk):
     oran = float(np.clip(oran, 0.0, 1.0))
-    pygame.draw.rect(ekran, (44, 50, 58), (x, y, w, h), border_radius=3)
+    pygame.draw.rect(ekran, (44, 48, 54), (x, y, w, h), border_radius=3)
     if oran > 0.0:
         pygame.draw.rect(ekran, dolgu_renk, (x, y, int(w * oran), h), border_radius=3)
-    pygame.draw.rect(ekran, (112, 120, 130), (x, y, w, h), 1, border_radius=3)
+    pygame.draw.rect(ekran, (112, 118, 126), (x, y, w, h), 1, border_radius=3)
 
 
 def yon_adi(yaw_rad):
@@ -266,7 +271,7 @@ def main():
 
     ekran = pygame.display.set_mode((pencere_w, pencere_h), pygame.RESIZABLE)
     fps_w, fps_h = ekran.get_size()
-    pygame.display.set_caption("360° Isıl İşlem ve Şekil Verme Fabrikası ([F] Tam Ekran)")
+    pygame.display.set_caption("YILMAZ ÇELİK — 360° Isıl İşlem ve Şekil Verme Oyunu ([F] Tam Ekran)")
     saat = pygame.time.Clock()
 
     fare_kilitli = True
@@ -275,17 +280,21 @@ def main():
     pygame.mouse.get_rel()
     pygame.mouse.set_pos(fps_w // 2, fps_h // 2)
 
-    font_baslik = pygame.font.SysFont("segoeui", 17, bold=True)
-    font_normal = pygame.font.SysFont("segoeui", 15)
-    font_kucuk = pygame.font.SysFont("segoeui", 13)
+    font_puan = pygame.font.SysFont("segoeui", 20, bold=True)
+    font_baslik = pygame.font.SysFont("segoeui", 16, bold=True)
+    font_normal = pygame.font.SysFont("segoeui", 14)
+    font_kucuk = pygame.font.SysFont("segoeui", 12)
+    font_duvar = pygame.font.SysFont("segoeui", 26, bold=True)
 
-    px, py = 0.0, 0.8
+    px, py = 0.0, -3.8
     yaw = math.pi / 2.0
     pitch = 0.0
     fov = math.pi / 2.35
     odak = (fps_w * 0.5) / math.tan(fov * 0.5)
     goz_yuk = 1.58
-    near_z = 0.12
+    near_z = 0.15
+    kapi_acik = False
+    zaman_sayaci = 0.0
 
     celik_idx = 0
     islem_idx = 0
@@ -294,7 +303,19 @@ def main():
     sekil_idx = 0
     zaman_idx = 1
     simulasyon_aktif = True
+
+    # Her oyun açılışında puan 0'dan başlar
     puan = 0
+    giyili_isg = set()
+
+    # Görev ve ödül durumu
+    gorev_1_tamam = False
+    gorev_2_tamam = False
+    gorev_3_tamam = False
+    sekil_degistirildi_bu_tur = False
+    isil_sogutma_tamamlandi_bu_tur = False
+    odul_verildi = False
+    odul_adi = "Altın Kupa + Madalya + %25 Zam + Çift Maaş + Tatil Çekilişi"
 
     parca_konum = "tezgah"
     parca_T = 25.0
@@ -308,9 +329,49 @@ def main():
     isitma_tamam = False
     bekleme_tamam = False
     soguma_tamam = False
-    firin_hedef_bildirildi = False
 
-    mesaj = "Seçili çelik (C45) Malzeme Tezgâhında. [E] ile al, istasyonlara koyup kendin taşı! [F] Tam Ekran."
+    mesaj = "Puan: 0! İSG için [B] bas, istasyonlarda [E] kullan, şekil için [G] bas ve 3 görevi tamamla!"
+
+    def gorevleri_kontrol_et():
+        nonlocal gorev_1_tamam, gorev_2_tamam, gorev_3_tamam, puan, odul_verildi, mesaj
+        if not gorev_1_tamam and len(giyili_isg) >= 3:
+            gorev_1_tamam = True
+            puan += 40
+            mesaj = "GÖREV 1 TAMAM (+40 Puan)! İSG koruman hazır."
+
+        if not gorev_2_tamam and sekil_degistirildi_bu_tur and isil_sogutma_tamamlandi_bu_tur:
+            gorev_2_tamam = True
+            puan += 60
+            mesaj = "GÖREV 2 TAMAM (+60 Puan)! Şekil verme ve soğutma tamamlandı."
+
+        if not gorev_3_tamam and len(raftaki_parcalar) >= 1:
+            gorev_3_tamam = True
+            puan += 80
+            mesaj = "GÖREV 3 TAMAM (+80 Puan)! Ürün rafa yerleştirildi."
+
+        if gorev_1_tamam and gorev_2_tamam and gorev_3_tamam and not odul_verildi:
+            odul_verildi = True
+            puan += 100
+            mesaj = f"TEBRİKLER! TÜM GÖREVLER BİTTİ (+100 Puan) — ÖDÜL: {odul_adi}"
+
+    def carpisma_var_mi(nx, ny, yaricap=0.35):
+        if nx - yaricap < ODA_X_MIN + 0.25 or nx + yaricap > ODA_X_MAX - 0.25:
+            return True
+        if ny - yaricap < ODA_Y_MIN + 0.25 or ny + yaricap > ODA_Y_MAX - 0.25:
+            if kapi_acik and abs(nx) < 1.05 and ny - yaricap < ODA_Y_MIN + 0.25 and ny > ODA_Y_MIN - 1.2:
+                return False
+            return True
+        for eq in EKIPMANLAR:
+            hx = eq["w"] * 0.5 + yaricap
+            hy = eq["d"] * 0.5 + yaricap
+            if abs(nx - eq["x"]) < hx and abs(ny - eq["y"]) < hy:
+                return True
+        for dk in DEKOR_NESNELER:
+            hx = dk["w"] * 0.5 + yaricap
+            hy = dk["d"] * 0.5 + yaricap
+            if abs(nx - dk["x"]) < hx and abs(ny - dk["y"]) < hy:
+                return True
+        return False
 
     def ekran_modunu_guncelle(yeni_tam_ekran):
         nonlocal tam_ekran, ekran, fps_w, fps_h, odak
@@ -358,14 +419,14 @@ def main():
         isl = aktif_islem()
         ort = aktif_ortam()
         if parca_konum == "tank" and parca_T < 120.0:
-            return "UYARI: ISITILMADAN SOĞUTMA", (218, 98, 98), "Önce fırında ısıtma yapılmadan soğutma başlatıldı."
+            return "UYARI: ISITILMADAN SOĞUTMA", (224, 112, 112), "Önce fırında ısıtma yapılmadan soğutma başlatıldı."
         if ort["ad"] in isl["ideal"]:
             if kesit_idx == 2 and ort["ad"] in ("Tuzlu Su", "Soğuk Su"):
-                return "DİKKAT: ÇARPILMA RİSKİ", (224, 178, 64), "Kalın kesitte hızlı soğuma çarpılma/çatlama riski doğurur."
-            return "UYGUN MÜHENDİSLİK", (105, 196, 128), isl["uygun_not"]
+                return "DİKKAT: ÇARPILMA RİSKİ", (228, 184, 72), "Kalın kesitte hızlı soğuma çarpılma/çatlama riski doğurur."
+            return "UYGUN MÜHENDİSLİK", (118, 204, 138), isl["uygun_not"]
         if ort["ad"] in isl["riskli"]:
-            return "RİSKLİ / SINIRDA", (224, 178, 64), ort["not"]
-        return "UYGUN DEĞİL", (218, 98, 98), isl["uygunsuz_not"]
+            return "RİSKLİ / SINIRDA", (228, 184, 72), ort["not"]
+        return "UYGUN DEĞİL", (224, 112, 112), isl["uygunsuz_not"]
 
     def yakin_ekipman():
         en_yakin = None
@@ -377,28 +438,58 @@ def main():
                 en_yakin = eq
         return en_yakin
 
-    def degerlendir(ort):
+    def yakin_isg_urunu():
+        en_yakin = None
+        en_kucuk_d = 2.95
+        for isg in ISG_URUNLERI:
+            d = math.hypot((ODA_X_MIN + 0.15) - px, isg["y"] - py)
+            if d < en_kucuk_d:
+                en_kucuk_d = d
+                en_yakin = isg
+        return en_yakin
+
+    def isg_giy_veya_cikar():
         nonlocal puan, mesaj
+        isg = yakin_isg_urunu()
+        if not isg:
+            mesaj = "İSG ekipmanını [B] ile giyip çıkarmak için batı duvarındaki İSG ürünlerine yaklaş."
+            return
+        iid = isg["id"]
+        if iid not in giyili_isg:
+            giyili_isg.add(iid)
+            puan += 15
+            mesaj = f"[B] ile '{isg['ad']}' GİYİLDİ (+15 Puan)! ({len(giyili_isg)}/{len(ISG_URUNLERI)} KKD giyili)"
+        else:
+            giyili_isg.remove(iid)
+            mesaj = f"[B] ile '{isg['ad']}' çıkarıldı."
+        gorevleri_kontrol_et()
+
+    def degerlendir(ort):
+        nonlocal puan, mesaj, isil_sogutma_tamamlandi_bu_tur
         isl = aktif_islem()
         if ort["ad"] in isl["ideal"]:
             puan += 50
-            mesaj = f"UYGUN SOĞUTMA (+50 puan)! Soğuma süresi durdu; [E] ile alıp tezgâha veya rafa taşı."
+            isil_sogutma_tamamlandi_bu_tur = True
+            mesaj = "UYGUN SOĞUTMA (+50 Puan)! Soğuma durdu; [E] ile alıp tezgâha veya rafa taşı."
         elif ort["ad"] in isl["riskli"]:
-            puan += 15
-            mesaj = f"RİSKLİ SOĞUTMA (+15 puan). Soğuma süresi durdu; [E] ile alıp tezgâha veya rafa taşı."
+            puan += 20
+            isil_sogutma_tamamlandi_bu_tur = True
+            mesaj = "RİSKLİ SOĞUTMA (+20 Puan). Soğuma durdu; [E] ile alıp tezgâha veya rafa taşı."
         else:
-            puan = max(0, puan - 30)
-            mesaj = f"UYGUN DEĞİL (-30 puan)! {isl['uygunsuz_not']} Soğuma süresi durdu; [E] ile al."
+            puan = max(0, puan - 25)
+            mesaj = f"UYGUN DEĞİL (-25 Puan)! {isl['uygunsuz_not']} Soğuma durdu; [E] ile al."
+        gorevleri_kontrol_et()
 
     def etkilesim():
         nonlocal parca_konum, parca_T, ortam_idx, sekil_idx, mesaj
         nonlocal isitma_gecen, bekleme_gecen, soguma_gecen, son_isitma_sure
-        nonlocal isitma_tamam, bekleme_tamam, soguma_tamam, firin_hedef_bildirildi
+        nonlocal isitma_tamam, bekleme_tamam, soguma_tamam
+        nonlocal sekil_degistirildi_bu_tur, isil_sogutma_tamamlandi_bu_tur
 
         eq = yakin_ekipman()
         isl = aktif_islem()
         if not eq:
-            mesaj = "Etkileşim için bir istasyona yaklaş."
+            mesaj = "İstasyon etkileşimi [E] için bir istasyona yaklaş; İSG için [B] kullan."
             return
 
         eid = eq["id"]
@@ -410,8 +501,7 @@ def main():
                 parca_konum = "firin"
                 isitma_gecen = 0.0
                 isitma_tamam = False
-                firin_hedef_bildirildi = False
-                mesaj = f"Parça fırına kondu; ısıtma başladı (25 °C -> {isl['hedef_T']} °C)."
+                mesaj = f"Parça fırın içine yerleştirildi; ısıtma başladı (25 °C -> {isl['hedef_T']} °C)."
             elif eid == "bekleme":
                 parca_konum = "bekleme"
                 bekleme_gecen = 0.0
@@ -419,7 +509,7 @@ def main():
                 mesaj = "Parça Bekletme Tezgâhına kondu; sıcaklık homojenleşiyor."
             elif eid == "sekil":
                 parca_konum = "sekil"
-                mesaj = f"Parça Şekil Verme Tezgâhına kondu! Şeklini değiştirmek için [G], geri almak için [E] bas."
+                mesaj = "Parça Şekil Verme Tezgâhına kondu! Şeklini değiştirmek için [G], geri almak için [E] bas."
             elif eid == "raf":
                 raftaki_parcalar.append({
                     "celik": CELIKLER[celik_idx][0],
@@ -435,43 +525,50 @@ def main():
                 isitma_tamam = False
                 bekleme_tamam = False
                 soguma_tamam = False
+                sekil_degistirildi_bu_tur = False
+                isil_sogutma_tamamlandi_bu_tur = False
                 mesaj = f"Parça 5. Bitmiş Ürün Rafına yerleştirildi ve rafta kaldı! Tezgâhta yeni {CELIKLER[celik_idx][0]} hazır."
+                gorevleri_kontrol_et()
             elif eq["ortam_idx"] is not None:
                 ortam_idx = eq["ortam_idx"]
                 ort = aktif_ortam()
                 parca_konum = "tank"
                 soguma_gecen = 0.0
                 soguma_tamam = False
-                mesaj = f"Parça {ort['ad']} istasyonuna kondu; soğutma başladı."
+                mesaj = f"Parça {ort['ad']} havuzuna kondu; soğutma başladı."
         else:
             if eid == "tezgah" and parca_konum == "tezgah":
                 parca_konum = "elde"
-                mesaj = f"{CELIKLER[celik_idx][0]} iki elinle alındı! İstediğin istasyona götürüp [E] ile bırak."
+                mesaj = f"{CELIKLER[celik_idx][0]} alındı! İstediğin istasyona götürüp [E] ile bırak."
             elif eid == "firin" and parca_konum == "firin":
                 if isitma_gecen > 0.0:
                     son_isitma_sure = round(isitma_gecen, 1)
                 parca_konum = "elde"
-                mesaj = f"Parça fırından [E] ile alındı ({son_isitma_sure:.1f} sn ısıtıldı, {parca_T:.0f} °C)."
+                mesaj = f"Parça fırın içinden [E] ile alındı ({son_isitma_sure:.1f} sn ısıtıldı, {parca_T:.0f} °C)."
             elif eid == "bekleme" and parca_konum == "bekleme":
                 parca_konum = "elde"
-                mesaj = f"Parça bekleme tezgâhından [E] ile alındı ({parca_T:.0f} °C). Diğer adımlara geçirebilirsin."
+                mesaj = f"Parça bekleme tezgâhından [E] ile alındı ({parca_T:.0f} °C)."
             elif eid == "sekil" and parca_konum == "sekil":
                 parca_konum = "elde"
-                mesaj = f"{SEKILLER[sekil_idx]} şeklindeki parça tezgâhtan [E] ile alındı; diğer adımlara geçirebilirsin."
+                mesaj = f"{SEKILLER[sekil_idx]} şeklindeki parça tezgâhtan [E] ile alındı."
             elif eq["ortam_idx"] is not None and parca_konum == "tank":
                 parca_konum = "elde"
-                mesaj = f"Parça soğutma istasyonundan [E] ile alındı ({parca_T:.0f} °C)."
+                mesaj = f"Parça soğutma havuzundan [E] ile alındı ({parca_T:.0f} °C)."
             elif eid == "raf":
                 mesaj = f"Bitmiş Ürün Rafında {len(raftaki_parcalar)} adet parça duruyor."
             else:
                 mesaj = f"{eq['ad']} hazır. Sıcaklık: {parca_T:.0f} °C."
 
     def sekil_degistir_tezgah():
-        nonlocal sekil_idx, mesaj
+        nonlocal sekil_idx, mesaj, sekil_degistirildi_bu_tur, puan
         eq = yakin_ekipman()
         if eq and eq["id"] == "sekil" and parca_konum == "sekil":
             sekil_idx = (sekil_idx + 1) % len(SEKILLER)
+            if not sekil_degistirildi_bu_tur:
+                sekil_degistirildi_bu_tur = True
+                puan += 15
             mesaj = f"[G] ile şekil değiştirildi -> {SEKILLER[sekil_idx]}. Eline almak için [E] bas."
+            gorevleri_kontrol_et()
         else:
             mesaj = "Şekil değiştirmek için parçayı 4. Şekil Verme Tezgâhına [E] ile koy ve tezgâhın yanında [G] bas."
 
@@ -499,6 +596,8 @@ def main():
 
     def kirpilmis_cokgen_ciz(noktalar_3d, renk, cos_p, sin_p, kenar_renk=None, kalinlik=1):
         cam_pts = [dunyadan_kameraya(p[0], p[1], p[2], cos_p, sin_p) for p in noktalar_3d]
+        if not cam_pts:
+            return
         clipped = []
         n = len(cam_pts)
         for i in range(n):
@@ -506,21 +605,25 @@ def main():
             b = cam_pts[(i + 1) % n]
             a_in = a[1] >= near_z
             b_in = b[1] >= near_z
+            dy_c = b[1] - a[1]
             if a_in and b_in:
                 clipped.append(b)
             elif a_in and not b_in:
-                t = (near_z - a[1]) / (b[1] - a[1])
-                clipped.append((a[0] + t * (b[0] - a[0]), near_z, a[2] + t * (b[2] - a[2])))
+                if abs(dy_c) > 1e-6:
+                    t = (near_z - a[1]) / dy_c
+                    clipped.append((a[0] + t * (b[0] - a[0]), near_z, a[2] + t * (b[2] - a[2])))
             elif not a_in and b_in:
-                t = (near_z - a[1]) / (b[1] - a[1])
-                clipped.append((a[0] + t * (b[0] - a[0]), near_z, a[2] + t * (b[2] - a[2])))
+                if abs(dy_c) > 1e-6:
+                    t = (near_z - a[1]) / dy_c
+                    clipped.append((a[0] + t * (b[0] - a[0]), near_z, a[2] + t * (b[2] - a[2])))
                 clipped.append(b)
 
         pts_2d = []
         for cx_c, cy_c, cz_c in clipped:
-            pr = kamera_noktasi(cx_c, cy_c, cz_c)
-            if pr is not None:
-                pts_2d.append(pr)
+            if cy_c > near_z * 0.99:
+                sx = fps_w * 0.5 + (cx_c / cy_c) * odak
+                sy = fps_h * 0.5 - (cz_c / cy_c) * odak
+                pts_2d.append((sx, sy))
 
         if len(pts_2d) >= 3:
             pygame.draw.polygon(ekran, renk, pts_2d)
@@ -533,8 +636,18 @@ def main():
         u0, u1, u2, u3 = (cx_w - hx, cy_w - hy, z1), (cx_w + hx, cy_w - hy, z1), (cx_w + hx, cy_w + hy, z1), (cx_w - hx, cy_w + hy, z1)
         y_col, u_col = golgele(renk_yan, mesafe), golgele(renk_ust, mesafe)
         for p1, p2, p3, p4 in [(a0, a1, u1, u0), (a1, a2, u2, u1), (a2, a3, u3, u2), (a3, a0, u0, u3)]:
-            kirpilmis_cokgen_ciz([p1, p2, p3, p4], y_col, cos_p, sin_p, (38, 44, 52), 1)
-        kirpilmis_cokgen_ciz([u0, u1, u2, u3], u_col, cos_p, sin_p, (165, 175, 188), 1)
+            kirpilmis_cokgen_ciz([p1, p2, p3, p4], y_col, cos_p, sin_p, (42, 46, 52), 1)
+        kirpilmis_cokgen_ciz([u0, u1, u2, u3], u_col, cos_p, sin_p, (168, 174, 182), 1)
+
+    def silindir_ciz(cx_w, cy_w, z0, z1, r, renk_ust, renk_yan, mesafe, cos_p, sin_p):
+        seg = 12
+        alt = [(cx_w + math.cos(2 * math.pi * k / seg) * r, cy_w + math.sin(2 * math.pi * k / seg) * r, z0) for k in range(seg)]
+        ust = [(cx_w + math.cos(2 * math.pi * k / seg) * r, cy_w + math.sin(2 * math.pi * k / seg) * r, z1) for k in range(seg)]
+        y_col, u_col = golgele(renk_yan, mesafe), golgele(renk_ust, mesafe)
+        for k in range(seg):
+            nk = (k + 1) % seg
+            kirpilmis_cokgen_ciz([alt[k], alt[nk], ust[nk], ust[k]], y_col, cos_p, sin_p, (42, 46, 52), 1)
+        kirpilmis_cokgen_ciz(ust, u_col, cos_p, sin_p, (168, 174, 182), 1)
 
     def cokgen_prizma_ciz(cx_w, cy_w, z_alt, h, ofsetler, T, cos_p, sin_p, olcek=1.0):
         mesafe = math.hypot(cx_w - px, cy_w - py)
@@ -546,7 +659,7 @@ def main():
         for i in range(n):
             j = (i + 1) % n
             kirpilmis_cokgen_ciz([alt_pts[i], alt_pts[j], ust_pts[j], ust_pts[i]], y_col, cos_p, sin_p, (36, 42, 48), 1)
-        kirpilmis_cokgen_ciz(ust_pts, u_col, cos_p, sin_p, (212, 218, 224), 2)
+        kirpilmis_cokgen_ciz(ust_pts, u_col, cos_p, sin_p, (218, 224, 230), 2)
 
     def celik_parca_ciz(cx_w, cy_w, z_alt, T, sekil_adi, cos_p, sin_p, olcek=1.0):
         if sekil_adi == "Mil Taslağı":
@@ -570,9 +683,118 @@ def main():
         elif sekil_adi == "Kama":
             pts = [(-0.24, -0.09), (0.04, -0.09), (0.24, -0.05), (0.24, 0.05), (0.04, 0.09), (-0.24, 0.09)]
             cokgen_prizma_ciz(cx_w, cy_w, z_alt, 0.11, pts, T, cos_p, sin_p, olcek)
+        elif sekil_adi == "Burç":
+            pts = [(math.cos(2 * math.pi * k / 12) * 0.18, math.sin(2 * math.pi * k / 12) * 0.18) for k in range(12)]
+            cokgen_prizma_ciz(cx_w, cy_w, z_alt, 0.18, pts, T, cos_p, sin_p, olcek)
+        elif sekil_adi == "Flanş":
+            pts = [
+                (-0.24, -0.16), (0.24, -0.16), (0.24, 0.16), (-0.24, 0.16),
+            ]
+            cokgen_prizma_ciz(cx_w, cy_w, z_alt, 0.08, pts, T, cos_p, sin_p, olcek)
+        elif sekil_adi == "Eksantrik Mili":
+            pts = [
+                (-0.32, -0.08), (-0.08, -0.15), (0.14, -0.14), (0.32, -0.07),
+                (0.32, 0.07), (0.14, 0.09), (-0.08, 0.08), (-0.32, 0.08),
+            ]
+            cokgen_prizma_ciz(cx_w, cy_w, z_alt, 0.12, pts, T, cos_p, sin_p, olcek)
         else:
             pts = [(-0.20, -0.14), (0.20, -0.14), (0.20, 0.14), (-0.20, 0.14)]
             cokgen_prizma_ciz(cx_w, cy_w, z_alt, 0.16, pts, T, cos_p, sin_p, olcek)
+
+    def isg_nesnesi_ciz(isg, cos_p, sin_p):
+        wx = ODA_X_MIN + 0.08
+        cy_w = isg["y"]
+        cz_w = isg["z"]
+        mes = math.hypot(wx - px, cy_w - py)
+        giyildi = isg["id"] in giyili_isg
+        col = golgele((110, 122, 114) if giyildi else isg["renk"], mes)
+
+        kirpilmis_cokgen_ciz(
+            [(ODA_X_MIN + 0.04, cy_w, cz_w + 0.20), (ODA_X_MIN + 0.12, cy_w, cz_w + 0.20),
+             (ODA_X_MIN + 0.12, cy_w, cz_w + 0.14), (ODA_X_MIN + 0.04, cy_w, cz_w + 0.14)],
+            (215, 220, 228), cos_p, sin_p, None, 0
+        )
+
+        iid = isg["id"]
+        if iid == "gozluk":
+            for oy in (-0.11, 0.11):
+                kirpilmis_cokgen_ciz(
+                    [(wx, cy_w + oy - 0.07, cz_w - 0.04), (wx, cy_w + oy + 0.07, cz_w - 0.04),
+                     (wx, cy_w + oy + 0.07, cz_w + 0.05), (wx, cy_w + oy - 0.07, cz_w + 0.05)],
+                    col, cos_p, sin_p, (238, 244, 248), 2
+                )
+            kirpilmis_cokgen_ciz(
+                [(wx, cy_w - 0.04, cz_w + 0.01), (wx, cy_w + 0.04, cz_w + 0.01),
+                 (wx, cy_w + 0.04, cz_w + 0.04), (wx, cy_w - 0.04, cz_w + 0.04)],
+                (220, 225, 232), cos_p, sin_p, None, 0
+            )
+        elif iid == "baret":
+            kirpilmis_cokgen_ciz(
+                [(wx, cy_w - 0.15, cz_w - 0.04), (wx, cy_w + 0.15, cz_w - 0.04),
+                 (wx, cy_w + 0.12, cz_w + 0.09), (wx, cy_w - 0.12, cz_w + 0.09)],
+                col, cos_p, sin_p, (240, 242, 245), 2
+            )
+            kirpilmis_cokgen_ciz(
+                [(wx, cy_w - 0.21, cz_w - 0.05), (wx, cy_w + 0.21, cz_w - 0.05),
+                 (wx, cy_w + 0.18, cz_w - 0.02), (wx, cy_w - 0.18, cz_w - 0.02)],
+                golgele(col, mes + 1.0), cos_p, sin_p, (220, 224, 228), 1
+            )
+        elif iid == "eldiven":
+            kirpilmis_cokgen_ciz(
+                [(wx, cy_w - 0.09, cz_w - 0.12), (wx, cy_w + 0.09, cz_w - 0.12),
+                 (wx, cy_w + 0.10, cz_w + 0.04), (wx, cy_w - 0.10, cz_w + 0.04)],
+                col, cos_p, sin_p, (238, 240, 244), 2
+            )
+            kirpilmis_cokgen_ciz(
+                [(wx, cy_w - 0.15, cz_w - 0.04), (wx, cy_w - 0.09, cz_w - 0.02),
+                 (wx, cy_w - 0.08, cz_w + 0.06), (wx, cy_w - 0.14, cz_w + 0.04)],
+                col, cos_p, sin_p, (238, 240, 244), 1
+            )
+        elif iid == "kiyafet":
+            kirpilmis_cokgen_ciz(
+                [(wx, cy_w - 0.14, cz_w - 0.22), (wx, cy_w + 0.14, cz_w - 0.22),
+                 (wx, cy_w + 0.12, cz_w + 0.04), (wx, cy_w - 0.12, cz_w + 0.04)],
+                col, cos_p, sin_p, (238, 240, 244), 2
+            )
+            for oy in (-0.08, 0.08):
+                kirpilmis_cokgen_ciz(
+                    [(wx, cy_w + oy - 0.03, cz_w + 0.04), (wx, cy_w + oy + 0.03, cz_w + 0.04),
+                     (wx, cy_w + oy + 0.03, cz_w + 0.13), (wx, cy_w + oy - 0.03, cz_w + 0.13)],
+                    col, cos_p, sin_p, (238, 240, 244), 1
+                )
+        else:
+            kirpilmis_cokgen_ciz(
+                [(wx, cy_w - 0.17, cz_w - 0.10), (wx, cy_w + 0.17, cz_w - 0.10),
+                 (wx, cy_w + 0.17, cz_w - 0.06), (wx, cy_w - 0.17, cz_w - 0.06)],
+                (35, 38, 42), cos_p, sin_p, (200, 206, 212), 1
+            )
+            kirpilmis_cokgen_ciz(
+                [(wx, cy_w - 0.16, cz_w - 0.06), (wx, cy_w + 0.16, cz_w - 0.06),
+                 (wx, cy_w + 0.10, cz_w + 0.07), (wx, cy_w - 0.04, cz_w + 0.07)],
+                col, cos_p, sin_p, (238, 240, 244), 2
+            )
+
+        p_etiket = kamera_noktasi(*dunyadan_kameraya(ODA_X_MIN + 0.12, cy_w, cz_w + 0.28, cos_p, sin_p))
+        if p_etiket and mes < 15.0:
+            durum_yazi = f"{isg['ad']} [GİYİLİ]" if giyildi else f"{isg['ad']} ([B] Giy)"
+            t_item = font_kucuk.render(durum_yazi, True, (138, 224, 156) if giyildi else (242, 214, 128))
+            ekran.blit(t_item, (int(p_etiket[0]) - t_item.get_width() // 2, int(p_etiket[1]) - t_item.get_height() // 2))
+
+    def firin_efekt_ciz(x, y, w, d, h, baca_z, mesafe, cos_p, sin_p, aktif):
+        ates_renk = (238, 112, 34) if aktif else (142, 62, 28)
+        kirpilmis_cokgen_ciz(
+            [(x - w * 0.26, y - d * 0.515, 0.52), (x + w * 0.26, y - d * 0.515, 0.52),
+             (x + w * 0.26, y - d * 0.515, 0.98), (x - w * 0.26, y - d * 0.515, 0.98)],
+            golgele(ates_renk, mesafe), cos_p, sin_p, (255, 185, 75), 1
+        )
+        for i in range(4):
+            faz = (zaman_sayaci * 0.65 + i * 0.25) % 1.0
+            dz = baca_z + 0.12 + faz * 0.85
+            dx = x + w * 0.25 + math.sin(zaman_sayaci * 2.0 + i) * 0.08 * faz
+            dy = y + faz * 0.12
+            r_duman = 0.11 + faz * 0.18
+            duman_renk = golgele((185, 190, 198), mesafe)
+            silindir_ciz(dx, dy, dz, dz + 0.09, r_duman, duman_renk, duman_renk, mesafe, cos_p, sin_p)
 
     def ekipman_ciz_3d(eq, cos_p, sin_p):
         w, d, h = eq["w"], eq["d"], eq["h"]
@@ -583,41 +805,42 @@ def main():
         if tip == "masa":
             for ox in (-w * 0.43, w * 0.43):
                 for oy in (-d * 0.42, d * 0.42):
-                    parca_kutu_ciz(x + ox, y + oy, 0.0, h - 0.08, 0.07, 0.07, (78, 84, 92), (56, 62, 68), mesafe, cos_p, sin_p)
-            parca_kutu_ciz(x, y, h - 0.08, h, w, d, eq["renk"], (62, 68, 76), mesafe, cos_p, sin_p)
+                    parca_kutu_ciz(x + ox, y + oy, 0.0, h - 0.08, 0.07, 0.07, ANTRASIT_KOYU, ANTRASIT_KOYU, mesafe, cos_p, sin_p)
+            parca_kutu_ciz(x, y, h - 0.08, h, w, d, ANTRASIT, ANTRASIT_KOYU, mesafe, cos_p, sin_p)
             tabla_z = h
         elif tip == "firin":
-            parca_kutu_ciz(x, y, 0.0, 0.35, w * 0.92, d * 0.92, (66, 72, 80), (48, 52, 58), mesafe, cos_p, sin_p)
-            parca_kutu_ciz(x, y, 0.35, h, w, d, (122, 68, 46), (88, 48, 32), mesafe, cos_p, sin_p)
-            parca_kutu_ciz(x, y, h, h + 0.08, w * 1.04, d * 1.04, (98, 104, 112), (64, 70, 76), mesafe, cos_p, sin_p)
-            parca_kutu_ciz(x + w * 0.25, y, h + 0.08, h + 0.42, 0.22, 0.22, (82, 88, 96), (56, 62, 68), mesafe, cos_p, sin_p)
-            parca_kutu_ciz(x, y - d * 0.51, 0.55, 1.05, w * 0.62, 0.06, (168, 72, 34), (112, 42, 20), mesafe, cos_p, sin_p)
-            tabla_z = h + 0.08
+            parca_kutu_ciz(x, y, 0.0, 0.35, w * 0.92, d * 0.92, ANTRASIT, ANTRASIT_KOYU, mesafe, cos_p, sin_p)
+            parca_kutu_ciz(x, y, 0.35, h, w, d, (118, 68, 46), (86, 48, 32), mesafe, cos_p, sin_p)
+            parca_kutu_ciz(x, y, h, h + 0.08, w * 1.04, d * 1.04, ANTRASIT, ANTRASIT_KOYU, mesafe, cos_p, sin_p)
+            baca_z = h + 0.42
+            parca_kutu_ciz(x + w * 0.25, y, h + 0.08, baca_z, 0.22, 0.22, ANTRASIT, ANTRASIT_KOYU, mesafe, cos_p, sin_p)
+            firin_efekt_ciz(x, y, w, d, h, baca_z, mesafe, cos_p, sin_p, parca_konum == "firin")
+            tabla_z = baca_z + 0.35
         elif tip == "bekleme":
             for ox in (-w * 0.43, w * 0.43):
                 for oy in (-d * 0.42, d * 0.42):
-                    parca_kutu_ciz(x + ox, y + oy, 0.0, h - 0.08, 0.07, 0.07, (76, 86, 80), (54, 62, 58), mesafe, cos_p, sin_p)
-            parca_kutu_ciz(x, y, h - 0.08, h, w, d, (78, 96, 86), (56, 70, 62), mesafe, cos_p, sin_p)
+                    parca_kutu_ciz(x + ox, y + oy, 0.0, h - 0.08, 0.07, 0.07, ANTRASIT_KOYU, ANTRASIT_KOYU, mesafe, cos_p, sin_p)
+            parca_kutu_ciz(x, y, h - 0.08, h, w, d, ANTRASIT, ANTRASIT_KOYU, mesafe, cos_p, sin_p)
             tabla_z = h
         elif tip == "sekil":
-            parca_kutu_ciz(x, y, 0.0, 0.72, w * 0.85, d * 0.85, (74, 80, 88), (52, 58, 64), mesafe, cos_p, sin_p)
-            parca_kutu_ciz(x, y, 0.72, h, w * 0.55, d * 0.55, (104, 110, 118), (68, 74, 82), mesafe, cos_p, sin_p)
+            parca_kutu_ciz(x, y, 0.0, 0.72, w * 0.85, d * 0.85, ANTRASIT, ANTRASIT_KOYU, mesafe, cos_p, sin_p)
+            parca_kutu_ciz(x, y, 0.72, h, w * 0.55, d * 0.55, (72, 77, 84), ANTRASIT_KOYU, mesafe, cos_p, sin_p)
             tabla_z = h
         elif tip == "raf":
             for ox in (-w * 0.43, w * 0.43):
                 for oy in (-d * 0.42, d * 0.42):
-                    parca_kutu_ciz(x + ox, y + oy, 0.0, h + 0.65, 0.07, 0.07, (84, 92, 100), (58, 64, 70), mesafe, cos_p, sin_p)
-            parca_kutu_ciz(x, y, 0.35, 0.41, w, d, (92, 98, 106), (62, 68, 74), mesafe, cos_p, sin_p)
-            parca_kutu_ciz(x, y, h - 0.06, h, w, d, (84, 96, 110), (58, 68, 78), mesafe, cos_p, sin_p)
+                    parca_kutu_ciz(x + ox, y + oy, 0.0, h + 0.65, 0.07, 0.07, ANTRASIT, ANTRASIT_KOYU, mesafe, cos_p, sin_p)
+            parca_kutu_ciz(x, y, 0.35, 0.41, w, d, ANTRASIT, ANTRASIT_KOYU, mesafe, cos_p, sin_p)
+            parca_kutu_ciz(x, y, h - 0.06, h, w, d, ANTRASIT, ANTRASIT_KOYU, mesafe, cos_p, sin_p)
             tabla_z = h + 0.65
         else:
-            dk = 0.09
-            parca_kutu_ciz(x, y, 0.0, 0.10, w, d, (68, 74, 82), (48, 52, 58), mesafe, cos_p, sin_p)
-            parca_kutu_ciz(x, y, 0.10, h * 0.74, w - dk * 2, d - dk * 2, eq["renk"], golgele(eq["renk"], 1.5), mesafe, cos_p, sin_p)
-            parca_kutu_ciz(x, y - d * 0.5 + dk * 0.5, 0.10, h, w, dk, (96, 102, 110), (64, 70, 76), mesafe, cos_p, sin_p)
-            parca_kutu_ciz(x, y + d * 0.5 - dk * 0.5, 0.10, h, w, dk, (96, 102, 110), (64, 70, 76), mesafe, cos_p, sin_p)
-            parca_kutu_ciz(x - w * 0.5 + dk * 0.5, y, 0.10, h, dk, d - dk * 2, (96, 102, 110), (64, 70, 76), mesafe, cos_p, sin_p)
-            parca_kutu_ciz(x + w * 0.5 - dk * 0.5, y, 0.10, h, dk, d - dk * 2, (96, 102, 110), (64, 70, 76), mesafe, cos_p, sin_p)
+            dk = 0.08
+            parca_kutu_ciz(x, y, 0.0, 0.08, w, d, ANTRASIT, ANTRASIT_KOYU, mesafe, cos_p, sin_p)
+            parca_kutu_ciz(x, y, 0.08, h - 0.03, w - dk * 2, d - dk * 2, eq["renk"], golgele(eq["renk"], 1.3), mesafe, cos_p, sin_p)
+            parca_kutu_ciz(x, y - d * 0.5 + dk * 0.5, 0.08, h, w, dk, ANTRASIT, ANTRASIT_KOYU, mesafe, cos_p, sin_p)
+            parca_kutu_ciz(x, y + d * 0.5 - dk * 0.5, 0.08, h, w, dk, ANTRASIT, ANTRASIT_KOYU, mesafe, cos_p, sin_p)
+            parca_kutu_ciz(x - w * 0.5 + dk * 0.5, y, 0.08, h, dk, d - dk * 2, ANTRASIT, ANTRASIT_KOYU, mesafe, cos_p, sin_p)
+            parca_kutu_ciz(x + w * 0.5 - dk * 0.5, y, 0.08, h, dk, d - dk * 2, ANTRASIT, ANTRASIT_KOYU, mesafe, cos_p, sin_p)
             tabla_z = h
 
         if eq["id"] == "tezgah" and parca_konum == "tezgah":
@@ -630,7 +853,7 @@ def main():
             or (eq["ortam_idx"] == ortam_idx and parca_konum == "tank")
         )
         if parca_burada:
-            z_k = h * 0.74 if tip == "tank" else h
+            z_k = 0.62 if eq["id"] == "firin" else (h - 0.02 if tip == "tank" else h)
             celik_parca_ciz(x, y, z_k, parca_T, SEKILLER[sekil_idx], cos_p, sin_p)
 
         if eq["id"] == "raf" and raftaki_parcalar:
@@ -639,47 +862,70 @@ def main():
                 of_y = -0.15 + (idx_r // 3) * 0.30
                 celik_parca_ciz(x + of_x, y + of_y, h, rp["T"], rp["sekil"], cos_p, sin_p, olcek=0.65)
 
-        c_pt = dunyadan_kameraya(x, y, tabla_z + 0.28, cos_p, sin_p)
+        c_pt = dunyadan_kameraya(x, y, tabla_z + 0.25, cos_p, sin_p)
         pr = kamera_noktasi(*c_pt) if c_pt else None
         if pr and mesafe < 15.0:
             sx, sy = pr
             if -140 < sx < fps_w + 140 and -40 < sy < fps_h + 40:
-                yazi = font_kucuk.render(eq["ad"], True, (226, 212, 152))
+                yazi = font_kucuk.render(eq["ad"], True, (238, 224, 168))
                 ekran.blit(yazi, (int(sx) - yazi.get_width() // 2, int(sy)))
 
-    def iki_eli_ve_parcayi_ciz(fps_h, sag_panel_sol_x):
+    def dekor_nesneleri_ciz(cos_p, sin_p):
+        for dk in DEKOR_NESNELER:
+            mesafe = math.hypot(dk["x"] - px, dk["y"] - py)
+            if dk["tip"] == "silindir":
+                silindir_ciz(dk["x"], dk["y"], 0.0, dk["h"], dk["w"] * 0.45, dk["renk"], ANTRASIT_KOYU, mesafe, cos_p, sin_p)
+            else:
+                parca_kutu_ciz(dk["x"], dk["y"], 0.0, dk["h"], dk["w"], dk["d"], dk["renk"], ANTRASIT_KOYU, mesafe, cos_p, sin_p)
+
+    def buyuk_elleri_ve_parcayi_ciz(fps_h, sag_panel_sol_x):
         merkez_x = (sag_panel_sol_x - 20) // 2
-        taban_y = fps_h - 86
+        taban_y = fps_h - 92
         k_renk = sicaklik_rengi(parca_T)
         sekil_adi = SEKILLER[sekil_idx]
+        sicak_parca = parca_T > 60.0
+        eldiven_giyili = "eldiven" in giyili_isg
+
+        if sicak_parca:
+            pygame.draw.line(ekran, (176, 182, 190), (merkez_x - 135, taban_y - 26), (merkez_x - 32, taban_y - 34), 7)
+            pygame.draw.line(ekran, (176, 182, 190), (merkez_x + 135, taban_y - 26), (merkez_x + 32, taban_y - 34), 7)
+            pygame.draw.line(ekran, (218, 222, 228), (merkez_x - 32, taban_y - 34), (merkez_x - 14, taban_y - 30), 5)
+            pygame.draw.line(ekran, (218, 222, 228), (merkez_x + 32, taban_y - 34), (merkez_x + 14, taban_y - 30), 5)
 
         if sekil_adi == "Mil Taslağı":
-            pygame.draw.rect(ekran, k_renk, (merkez_x - 76, taban_y - 44, 152, 28), border_radius=10)
-            pygame.draw.rect(ekran, (212, 218, 224), (merkez_x - 76, taban_y - 44, 152, 28), 2, border_radius=10)
-        elif sekil_adi == "Dişli Taslağı":
-            pygame.draw.circle(ekran, k_renk, (merkez_x, taban_y - 30), 34)
-            pygame.draw.circle(ekran, (212, 218, 224), (merkez_x, taban_y - 30), 34, 2)
-            pygame.draw.circle(ekran, (28, 32, 38), (merkez_x, taban_y - 30), 12)
-        elif sekil_adi == "Lama":
-            pygame.draw.rect(ekran, k_renk, (merkez_x - 82, taban_y - 38, 164, 18))
-            pygame.draw.rect(ekran, (212, 218, 224), (merkez_x - 82, taban_y - 38, 164, 18), 2)
-        elif sekil_adi == "Kama":
-            pts = [(merkez_x - 62, taban_y - 14), (merkez_x + 62, taban_y - 14), (merkez_x + 62, taban_y - 48)]
+            pygame.draw.rect(ekran, k_renk, (merkez_x - 82, taban_y - 48, 164, 30), border_radius=10)
+            pygame.draw.rect(ekran, (220, 226, 232), (merkez_x - 82, taban_y - 48, 164, 30), 2, border_radius=10)
+        elif sekil_adi in ("Dişli Taslağı", "Burç"):
+            pygame.draw.circle(ekran, k_renk, (merkez_x, taban_y - 32), 38)
+            pygame.draw.circle(ekran, (220, 226, 232), (merkez_x, taban_y - 32), 38, 2)
+            pygame.draw.circle(ekran, (24, 27, 31), (merkez_x, taban_y - 32), 14)
+        elif sekil_adi in ("Lama", "Flanş"):
+            pygame.draw.rect(ekran, k_renk, (merkez_x - 88, taban_y - 40, 176, 22))
+            pygame.draw.rect(ekran, (220, 226, 232), (merkez_x - 88, taban_y - 40, 176, 22), 2)
+        elif sekil_adi in ("Kama", "Eksantrik Mili"):
+            pts = [(merkez_x - 68, taban_y - 16), (merkez_x + 68, taban_y - 16), (merkez_x + 68, taban_y - 52)]
             pygame.draw.polygon(ekran, k_renk, pts)
-            pygame.draw.polygon(ekran, (212, 218, 224), pts, 2)
+            pygame.draw.polygon(ekran, (220, 226, 232), pts, 2)
         else:
-            pygame.draw.rect(ekran, k_renk, (merkez_x - 48, taban_y - 48, 96, 38), border_radius=6)
-            pygame.draw.rect(ekran, (212, 218, 224), (merkez_x - 48, taban_y - 48, 96, 38), 2, border_radius=6)
+            pygame.draw.rect(ekran, k_renk, (merkez_x - 52, taban_y - 52, 104, 42), border_radius=6)
+            pygame.draw.rect(ekran, (220, 226, 232), (merkez_x - 52, taban_y - 52, 104, 42), 2, border_radius=6)
 
-        sol_kol = [(merkez_x - 245, fps_h - 46), (merkez_x - 115, taban_y - 36), (merkez_x - 92, taban_y - 8), (merkez_x - 175, fps_h - 46)]
-        pygame.draw.polygon(ekran, (64, 72, 82), sol_kol)
-        pygame.draw.ellipse(ekran, (214, 168, 140), (merkez_x - 126, taban_y - 44, 54, 40))
-        pygame.draw.ellipse(ekran, (36, 42, 48), (merkez_x - 126, taban_y - 44, 54, 40), 2)
+        el_renk = (204, 152, 54) if eldiven_giyili else (218, 174, 146)
+        kol_renk = (68, 96, 126) if "kiyafet" in giyili_isg else ANTRASIT
 
-        sag_kol = [(merkez_x + 245, fps_h - 46), (merkez_x + 115, taban_y - 36), (merkez_x + 92, taban_y - 8), (merkez_x + 175, fps_h - 46)]
-        pygame.draw.polygon(ekran, (64, 72, 82), sag_kol)
-        pygame.draw.ellipse(ekran, (214, 168, 140), (merkez_x + 72, taban_y - 44, 54, 40))
-        pygame.draw.ellipse(ekran, (36, 42, 48), (merkez_x + 72, taban_y - 44, 54, 40), 2)
+        sol_kol = [(merkez_x - 285, fps_h - 32), (merkez_x - 135, taban_y - 34), (merkez_x - 102, taban_y + 4), (merkez_x - 205, fps_h - 32)]
+        pygame.draw.polygon(ekran, kol_renk, sol_kol)
+        pygame.draw.ellipse(ekran, el_renk, (merkez_x - 152, taban_y - 48, 76, 54))
+        pygame.draw.ellipse(ekran, (36, 40, 46), (merkez_x - 152, taban_y - 48, 76, 54), 2)
+
+        sag_kol = [(merkez_x + 285, fps_h - 32), (merkez_x + 135, taban_y - 34), (merkez_x + 102, taban_y + 4), (merkez_x + 205, fps_h - 32)]
+        pygame.draw.polygon(ekran, kol_renk, sag_kol)
+        pygame.draw.ellipse(ekran, el_renk, (merkez_x + 76, taban_y - 48, 76, 54))
+        pygame.draw.ellipse(ekran, (36, 40, 46), (merkez_x + 76, taban_y - 48, 76, 54), 2)
+
+        etiket = "MAŞA İLE TAŞINIYOR (SICAK)" if sicak_parca else "ELLERLE TAŞINIYOR"
+        yazi = font_kucuk.render(etiket, True, (242, 198, 108) if sicak_parca else (215, 222, 228))
+        ekran.blit(yazi, (merkez_x - yazi.get_width() // 2, fps_h - 68))
 
     def crosshair_hedefi(cos_p, sin_p):
         fx, fy = math.cos(yaw) * cos_p, math.sin(yaw) * cos_p
@@ -701,19 +947,97 @@ def main():
                 en_iyi = (eq, mes)
         return en_iyi
 
-    def duvar_segmentli_ciz(x1, y1, x2, y2, duvar_z, cos_p, sin_p):
-        parca_sayisi = 8
-        for s in range(parca_sayisi):
-            t0 = s / parca_sayisi
-            t1 = (s + 1) / parca_sayisi
-            sx1, sy1 = x1 + (x2 - x1) * t0, y1 + (y2 - y1) * t0
-            sx2, sy2 = x1 + (x2 - x1) * t1, y1 + (y2 - y1) * t1
-            kirpilmis_cokgen_ciz([(sx1, sy1, 0.0), (sx2, sy2, 0.0), (sx2, sy2, duvar_z), (sx1, sy1, duvar_z)], (54, 60, 68), cos_p, sin_p, (76, 84, 94), 1)
-            kirpilmis_cokgen_ciz([(sx1, sy1, duvar_z - 0.16), (sx2, sy2, duvar_z - 0.16), (sx2, sy2, duvar_z), (sx1, sy1, duvar_z)], (158, 124, 42), cos_p, sin_p, None, 0)
+    def duvar_ve_cati_ciz(cos_p, sin_p):
+        paneller = [
+            (math.hypot(0.0 - px, 0.0 - py) + 5.0,
+             [(ODA_X_MIN, ODA_Y_MIN, DUVAR_Z), (ODA_X_MAX, ODA_Y_MIN, DUVAR_Z),
+              (ODA_X_MAX, ODA_Y_MAX, DUVAR_Z), (ODA_X_MIN, ODA_Y_MAX, DUVAR_Z)],
+             GRI_CATI, (118, 124, 132), 1),
+            (math.hypot(0.0 - px, ODA_Y_MAX - py),
+             [(ODA_X_MIN, ODA_Y_MAX, 0.0), (ODA_X_MAX, ODA_Y_MAX, 0.0),
+              (ODA_X_MAX, ODA_Y_MAX, DUVAR_Z), (ODA_X_MIN, ODA_Y_MAX, DUVAR_Z)],
+             GRI_DUVAR, (140, 146, 154), 1),
+            (math.hypot(ODA_X_MIN - px, 0.0 - py),
+             [(ODA_X_MIN, ODA_Y_MIN, 0.0), (ODA_X_MIN, ODA_Y_MAX, 0.0),
+              (ODA_X_MIN, ODA_Y_MAX, DUVAR_Z), (ODA_X_MIN, ODA_Y_MIN, DUVAR_Z)],
+             GRI_DUVAR, (140, 146, 154), 1),
+            (math.hypot(ODA_X_MAX - px, 0.0 - py),
+             [(ODA_X_MAX, ODA_Y_MAX, 0.0), (ODA_X_MAX, ODA_Y_MIN, 0.0),
+              (ODA_X_MAX, ODA_Y_MIN, DUVAR_Z), (ODA_X_MAX, ODA_Y_MAX, DUVAR_Z)],
+             GRI_DUVAR, (140, 146, 154), 1),
+        ]
+
+        kapi_yari = 1.05
+        paneller.extend([
+            (math.hypot(-4.5 - px, ODA_Y_MIN - py),
+             [(ODA_X_MIN, ODA_Y_MIN, 0.0), (-kapi_yari, ODA_Y_MIN, 0.0),
+              (-kapi_yari, ODA_Y_MIN, DUVAR_Z), (ODA_X_MIN, ODA_Y_MIN, DUVAR_Z)],
+             GRI_DUVAR, (140, 146, 154), 1),
+            (math.hypot(4.5 - px, ODA_Y_MIN - py),
+             [(kapi_yari, ODA_Y_MIN, 0.0), (ODA_X_MAX, ODA_Y_MIN, 0.0),
+              (ODA_X_MAX, ODA_Y_MIN, DUVAR_Z), (kapi_yari, ODA_Y_MIN, DUVAR_Z)],
+             GRI_DUVAR, (140, 146, 154), 1),
+            (math.hypot(0.0 - px, ODA_Y_MIN - py),
+             [(-kapi_yari, ODA_Y_MIN, 2.15), (kapi_yari, ODA_Y_MIN, 2.15),
+              (kapi_yari, ODA_Y_MIN, DUVAR_Z), (-kapi_yari, ODA_Y_MIN, DUVAR_Z)],
+             GRI_DUVAR, (140, 146, 154), 1),
+        ])
+
+        if not kapi_acik:
+            paneller.append((
+                math.hypot(0.0 - px, ODA_Y_MIN + 0.03 - py),
+                [(-kapi_yari, ODA_Y_MIN + 0.03, 0.0), (kapi_yari, ODA_Y_MIN + 0.03, 0.0),
+                 (kapi_yari, ODA_Y_MIN + 0.03, 2.15), (-kapi_yari, ODA_Y_MIN + 0.03, 2.15)],
+                ANTRASIT, (218, 178, 72), 2
+            ))
+        else:
+            paneller.append((
+                math.hypot(-kapi_yari - px, ODA_Y_MIN + 1.0 - py),
+                [(-kapi_yari, ODA_Y_MIN + 0.03, 0.0), (-kapi_yari, ODA_Y_MIN + 2.05, 0.0),
+                 (-kapi_yari, ODA_Y_MIN + 2.05, 2.15), (-kapi_yari, ODA_Y_MIN + 0.03, 2.15)],
+                (74, 82, 92), (128, 204, 148), 2
+            ))
+
+        paneller.extend([
+            (math.hypot(ODA_X_MAX - 0.04 - px, 0.0 - py),
+             [(ODA_X_MAX - 0.04, 1.9, 1.35), (ODA_X_MAX - 0.04, -1.9, 1.35),
+              (ODA_X_MAX - 0.04, -1.9, 2.15), (ODA_X_MAX - 0.04, 1.9, 2.15)],
+             ANTRASIT_KOYU, (224, 184, 78), 2),
+            (math.hypot(ODA_X_MIN + 0.04 - px, 0.0 - py),
+             [(ODA_X_MIN + 0.04, -3.8, 1.05), (ODA_X_MIN + 0.04, 3.8, 1.05),
+              (ODA_X_MIN + 0.04, 3.8, 2.25), (ODA_X_MIN + 0.04, -3.8, 2.25)],
+             ANTRASIT_KOYU, (214, 168, 56), 2),
+            (math.hypot(0.0 - px, ODA_Y_MAX - 0.04 - py),
+             [(-1.6, ODA_Y_MAX - 0.04, 1.45), (1.6, ODA_Y_MAX - 0.04, 1.45),
+              (1.6, ODA_Y_MAX - 0.04, 2.25), (-1.6, ODA_Y_MAX - 0.04, 2.25)],
+             ANTRASIT_KOYU, (148, 164, 182), 2),
+        ])
+
+        for _, pts, col, k_col, kal in sorted(paneller, key=lambda item: item[0], reverse=True):
+            kirpilmis_cokgen_ciz(pts, col, cos_p, sin_p, k_col, kal)
+
+        for isg in ISG_URUNLERI:
+            isg_nesnesi_ciz(isg, cos_p, sin_p)
+
+        p_yc = kamera_noktasi(*dunyadan_kameraya(ODA_X_MAX - 0.08, 0.0, 1.75, cos_p, sin_p))
+        if p_yc and math.hypot(ODA_X_MAX - px, 0.0 - py) < 16.0:
+            t_yc = font_duvar.render("YILMAZ ÇELİK", True, (238, 198, 88))
+            ekran.blit(t_yc, (int(p_yc[0]) - t_yc.get_width() // 2, int(p_yc[1]) - t_yc.get_height() // 2))
+
+        p_isg_baslik = kamera_noktasi(*dunyadan_kameraya(ODA_X_MIN + 0.10, 0.0, 2.12, cos_p, sin_p))
+        if p_isg_baslik and math.hypot(ODA_X_MIN - px, 0.0 - py) < 16.0:
+            t_bas = font_normal.render("İŞ SAĞLIĞI VE GÜVENLİĞİ ([B] İLE GİY/ÇIKAR)", True, (238, 198, 88))
+            ekran.blit(t_bas, (int(p_isg_baslik[0]) - t_bas.get_width() // 2, int(p_isg_baslik[1]) - t_bas.get_height() // 2))
+
+        p_san = kamera_noktasi(*dunyadan_kameraya(0.0, ODA_Y_MAX - 0.08, 1.85, cos_p, sin_p))
+        if p_san and math.hypot(0.0 - px, ODA_Y_MAX - py) < 16.0:
+            t_san = font_normal.render("ISIL İŞLEM VE METALURJİ HATTI", True, (212, 220, 228))
+            ekran.blit(t_san, (int(p_san[0]) - t_san.get_width() // 2, int(p_san[1]) - t_san.get_height() // 2))
 
     calisiyor = True
     while calisiyor:
         dt = min(saat.tick(60) / 1000.0, 0.05)
+        zaman_sayaci += dt
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -739,6 +1063,11 @@ def main():
                     pygame.mouse.get_rel()
                     if fare_kilitli:
                         pygame.mouse.set_pos(fps_w // 2, fps_h // 2)
+                elif event.key == pygame.K_o:
+                    kapi_acik = not kapi_acik
+                    mesaj = "Giriş kapısı AÇILDI [O]." if kapi_acik else "Giriş kapısı KAPATILDI [O]."
+                elif event.key == pygame.K_b:
+                    isg_giy_veya_cikar()
                 elif event.key == pygame.K_e:
                     etkilesim()
                 elif event.key == pygame.K_g:
@@ -755,27 +1084,26 @@ def main():
                     isitma_tamam = False
                     bekleme_tamam = False
                     soguma_tamam = False
-                    firin_hedef_bildirildi = False
-                    mesaj = "Aktif parça sıfırlandı ve Malzeme Tezgâhına kondu (raftaki parçalar korundu)."
+                    mesaj = "Aktif parça sıfırlandı ve Malzeme Tezgâhına kondu (puan ve görevler korundu)."
                 elif event.key == pygame.K_1:
                     celik_idx = (celik_idx + 1) % len(CELIKLER)
-                    mesaj = f"[1] Çelik değişti: {CELIKLER[celik_idx][0]} — {CELIKLER[celik_idx][1]}"
+                    c_kod, c_cr, c_tur = CELIKLER[celik_idx]
+                    mesaj = f"[1] {c_kod} ({c_cr}) — {c_tur}"
                 elif event.key == pygame.K_2:
                     islem_idx = (islem_idx + 1) % len(ISLEMLER)
                     y_isl = aktif_islem()
-                    mesaj = f"[2] İşlem değişti: {y_isl['ad']} ({y_isl['hedef_T']} °C) | İdeal: {', '.join(y_isl['ideal'])}"
+                    mesaj = f"[2] İşlem: {y_isl['ad']} ({y_isl['hedef_T']} °C) | İdeal: {', '.join(y_isl['ideal'])}"
                 elif event.key == pygame.K_3:
                     ortam_idx = (ortam_idx + 1) % len(SOGUTMA_ORTAMLARI)
                     y_ort = aktif_ortam()
-                    mesaj = f"[3] Soğutma Ortamı değişti: {y_ort['ad']} — {y_ort['not']}"
+                    mesaj = f"[3] Soğutma: {y_ort['ad']} — {y_ort['not']}"
                 elif event.key == pygame.K_4:
                     kesit_idx = (kesit_idx + 1) % len(KESITLER)
-                    mesaj = f"[4] Kesit değişti: {aktif_kesit()[0]}"
+                    mesaj = f"[4] Kesit: {aktif_kesit()[0]}"
                 elif event.key == pygame.K_t:
                     zaman_idx = (zaman_idx + 1) % len(ZAMAN_OLCEKLERI)
-                    mesaj = f"[T] Süre hızı değişti: {ZAMAN_OLCEKLERI[zaman_idx]:.0f}x"
+                    mesaj = f"[T] Hız: {ZAMAN_OLCEKLERI[zaman_idx]:.0f}x"
 
-        # Tam 360° klavye dönüşü (sol/sağ ok ve isteğe bağlı J/L)
         tuslar = pygame.key.get_pressed()
         if tuslar[pygame.K_LEFT] or tuslar[pygame.K_j]:
             yaw += 3.0 * dt
@@ -824,11 +1152,9 @@ def main():
                 if isitma_gecen >= hedef_is:
                     isitma_tamam = True
                     parca_T = float(isl["hedef_T"])
-                    if not firin_hedef_bildirildi:
-                        firin_hedef_bildirildi = True
                     mesaj = f"Isıtma süresi durdu ({isitma_gecen:.1f} sn, {isl['hedef_T']} °C). [E] ile fırından al."
                 else:
-                    mesaj = f"Fırında ısınıyor: {parca_T:.0f}/{isl['hedef_T']} °C (%{yuzde}, {isitma_gecen:.1f} sn)"
+                    mesaj = f"Fırın içinde ısınıyor: {parca_T:.0f}/{isl['hedef_T']} °C (%{yuzde}, {isitma_gecen:.1f} sn)"
             elif parca_konum == "bekleme" and not bekleme_tamam:
                 hedef_bk = hedef_bekleme_suresi()
                 bekleme_gecen = min(hedef_bk, bekleme_gecen + sim_dt)
@@ -852,9 +1178,9 @@ def main():
 
         cos_p, sin_p = math.cos(pitch), math.sin(pitch)
 
-        ekran.fill((24, 28, 34))
+        ekran.fill((36, 40, 46))
         ufuk_y = int(np.clip(fps_h * 0.5 + math.tan(pitch) * odak, 0, fps_h))
-        pygame.draw.rect(ekran, (38, 43, 50), (0, ufuk_y, fps_w, fps_h - ufuk_y))
+        pygame.draw.rect(ekran, (66, 71, 78), (0, ufuk_y, fps_w, fps_h - ufuk_y))
 
         for gx in range(-8, 9):
             c1 = dunyadan_kameraya(float(gx), float(ODA_Y_MIN), 0.0, cos_p, sin_p)
@@ -862,21 +1188,17 @@ def main():
             if c1[1] > near_z and c2[1] > near_z:
                 p1, p2 = kamera_noktasi(*c1), kamera_noktasi(*c2)
                 if p1 and p2:
-                    pygame.draw.line(ekran, (52, 58, 66), p1, p2, 1)
+                    pygame.draw.line(ekran, (84, 90, 98), p1, p2, 1)
         for gy in range(-7, 8):
             c1 = dunyadan_kameraya(float(ODA_X_MIN), float(gy), 0.0, cos_p, sin_p)
             c2 = dunyadan_kameraya(float(ODA_X_MAX), float(gy), 0.0, cos_p, sin_p)
             if c1[1] > near_z and c2[1] > near_z:
                 p1, p2 = kamera_noktasi(*c1), kamera_noktasi(*c2)
                 if p1 and p2:
-                    pygame.draw.line(ekran, (52, 58, 66), p1, p2, 1)
+                    pygame.draw.line(ekran, (84, 90, 98), p1, p2, 1)
 
-        duvar_z = 2.6
-        koseler = [(ODA_X_MIN, ODA_Y_MIN), (ODA_X_MAX, ODA_Y_MIN), (ODA_X_MAX, ODA_Y_MAX), (ODA_X_MIN, ODA_Y_MAX)]
-        for i in range(4):
-            x1, y1 = koseler[i]
-            x2, y2 = koseler[(i + 1) % 4]
-            duvar_segmentli_ciz(x1, y1, x2, y2, duvar_z, cos_p, sin_p)
+        duvar_ve_cati_ciz(cos_p, sin_p)
+        dekor_nesneleri_ciz(cos_p, sin_p)
 
         for eq in sorted(EKIPMANLAR, key=lambda e: math.hypot(e["x"] - px, e["y"] - py), reverse=True):
             ekipman_ciz_3d(eq, cos_p, sin_p)
@@ -895,92 +1217,113 @@ def main():
             ekran.blit(font_normal.render(f"+ Hedef: {h_eq['ad']} ({h_mes:.1f} m)", True, (238, 216, 134)), (cx - 224, cy + 25))
             ekran.blit(font_kucuk.render(h_eq["aciklama"], True, (214, 220, 226)), (cx - 224, cy + 48))
 
-        sag_w = 450
-        sag_h = fps_h - 154
-        sag_rect = pygame.Rect(fps_w - sag_w - 14, 94, sag_w, sag_h)
+        sag_w = 460
+        sag_h = fps_h - 158
+        sag_rect = pygame.Rect(fps_w - sag_w - 14, 98, sag_w, sag_h)
 
         if parca_konum == "elde":
-            iki_eli_ve_parcayi_ciz(fps_h, sag_rect.left)
+            buyuk_elleri_ve_parcayi_ciz(fps_h, sag_rect.left)
 
+        c_kod, c_cr, c_tur = CELIKLER[celik_idx]
         yon_metni, yon_aci = yon_adi(yaw)
-        ust_rect = pygame.Rect(14, 12, fps_w - 28, 74)
-        panel_ciz(ekran, ust_rect, 220, (120, 132, 146))
+        kapi_durum = "AÇIK" if kapi_acik else "KAPALI"
+
+        # Üst panel + belirgin PUAN kutusu
+        ust_rect = pygame.Rect(14, 12, fps_w - 28, 78)
+        panel_ciz(ekran, ust_rect, 224, (120, 132, 146))
+
+        puan_kutu = pygame.Rect(fps_w - 210, 20, 184, 62)
+        pygame.draw.rect(ekran, (58, 46, 20), puan_kutu, border_radius=8)
+        pygame.draw.rect(ekran, (250, 204, 72), puan_kutu, 2, border_radius=8)
+        ekran.blit(font_kucuk.render("OYUN PUANI", True, (250, 204, 72)), (puan_kutu.x + 12, puan_kutu.y + 6))
+        ekran.blit(font_puan.render(f"{puan} PUAN", True, (255, 240, 165)), (puan_kutu.x + 12, puan_kutu.y + 26))
+
         ekran.blit(
             font_baslik.render(
-                f"[1] Çelik: {CELIKLER[celik_idx][0]}  |  [2] İşlem: {isl['ad']} ({isl['hedef_T']}°C)  |  [3] Soğutma: {ort['ad']}  |  [4] Kesit: {aktif_kesit()[0]}  |  [T] {z_olcek:.0f}x  |  Yön: {yon_metni} ({yon_aci}°)  |  Puan: {puan}",
+                f"YILMAZ ÇELİK  |  [1] {c_kod} ({c_cr})  |  [2] {isl['ad']} ({isl['hedef_T']}°C)  |  [3] {ort['ad']}  |  [4] {aktif_kesit()[0]}  |  [O] Kapı:{kapi_durum}  |  {yon_metni} {yon_aci}°",
                 True, (232, 194, 96),
             ),
             (26, 18),
         )
-        ekran.blit(font_normal.render(f"Durum: {mesaj}", True, (226, 232, 238)), (26, 48))
+        ekran.blit(font_kucuk.render(f"Çelik Türü: {c_tur}", True, (176, 214, 186)), (26, 40))
+        ekran.blit(font_normal.render(f"Durum: {mesaj}", True, (226, 232, 238)), (26, 60))
 
-        panel_ciz(ekran, sag_rect, 220, (120, 132, 146))
+        # Sağ mühendislik + 3 görev + ödül paneli
+        panel_ciz(ekran, sag_rect, 224, (120, 132, 146))
         sx0 = sag_rect.x + 14
         ry = sag_rect.y + 8
 
         muh_etiket, muh_renk, muh_aciklama = muhendislik_durumu()
         ekran.blit(font_baslik.render(f"MÜHENDİSLİK: {muh_etiket}", True, muh_renk), (sx0, ry))
-        ry += 20
-        ekran.blit(font_kucuk.render(muh_aciklama[:56], True, (206, 212, 218)), (sx0, ry))
+        ry += 18
+        ekran.blit(font_kucuk.render(f"Çelik: {c_kod} | {c_cr}", True, (238, 216, 134)), (sx0, ry))
+        ry += 15
+        ekran.blit(font_kucuk.render(f"Tür: {c_tur[:58]}", True, (176, 214, 186)), (sx0, ry))
+        ry += 15
+        ekran.blit(font_kucuk.render(f"Mikroyapı: {isl['mikroyapi']}", True, (168, 214, 178)), (sx0, ry))
         ry += 17
-        ekran.blit(font_kucuk.render(f"Mikroyapı: {isl['mikroyapi'][:48]}", True, (168, 214, 178)), (sx0, ry))
-        ry += 20
 
         pygame.draw.line(ekran, (78, 86, 96), (sx0, ry), (sag_rect.right - 14, ry), 1)
-        ry += 7
-        ekran.blit(font_baslik.render(f"GEÇMESİ GEREKEN AŞAMALAR ({CELIKLER[celik_idx][0]} - {isl['ad']})", True, (232, 194, 96)), (sx0, ry))
-        ry += 20
-        akt_adim = aktif_asama_indeksi()
-        for idx_a, adim_metin in enumerate(isl["asamalar"]):
-            if idx_a < akt_adim:
-                renk_a = (128, 204, 148)
-                onek = "✓ "
-            elif idx_a == akt_adim:
-                renk_a = (238, 216, 134)
-                onek = "▶ "
-            else:
-                renk_a = (146, 154, 164)
-                onek = "  "
-            ekran.blit(font_kucuk.render(f"{onek}{adim_metin}", True, renk_a), (sx0, ry))
-            ry += 17
+        ry += 5
+        giyili_isimler = [u["ad"] for u in ISG_URUNLERI if u["id"] in giyili_isg]
+        kkd_ozet = ", ".join(giyili_isimler) if giyili_isimler else "Henüz yok ([B] ile giy/çıkar)"
+        ekran.blit(font_kucuk.render(f"İSG [B] ({len(giyili_isg)}/5): {kkd_ozet[:46]}", True, (238, 198, 88)), (sx0, ry))
+        ry += 17
 
-        ry += 7
+        # 3 Görev bölümü
         pygame.draw.line(ekran, (78, 86, 96), (sx0, ry), (sag_rect.right - 14, ry), 1)
-        ry += 7
-        ekran.blit(font_baslik.render("ISITMA, BEKLETME & SOĞUMA SÜRELERİ", True, (128, 204, 148)), (sx0, ry))
-        ry += 20
-        ekran.blit(font_normal.render(f"Sıcaklık: {parca_T:.0f} °C  |  Şekil: {SEKILLER[sekil_idx]}", True, (238, 216, 134)), (sx0, ry))
-        ry += 21
+        ry += 5
+        ekran.blit(font_baslik.render("GÖREVLER (3/3 BİTİNCE ÖDÜL VAR)", True, (250, 204, 72)), (sx0, ry))
+        ry += 17
+        gorevler = [
+            (gorev_1_tamam, "1. İSG: [B] ile en az 3 ekipman giy (+40p)"),
+            (gorev_2_tamam, "2. [G] ile şekil değiştir + soğutmayı bitir (+60p)"),
+            (gorev_3_tamam, "3. Ürünü [E] ile 5. Rafa koy (+80p)"),
+        ]
+        for bitti, g_metin in gorevler:
+            ekran.blit(
+                font_kucuk.render(f"{'✓ ' if bitti else '○ '}{g_metin}", True, (128, 220, 148) if bitti else (212, 218, 224)),
+                (sx0, ry),
+            )
+            ry += 15
+
+        if odul_verildi:
+            ry += 2
+            ekran.blit(
+                font_kucuk.render(f"🏆 ÖDÜL: {odul_adi}", True, (255, 224, 102)),
+                (sx0, ry),
+            )
+            ry += 16
+
+        pygame.draw.line(ekran, (78, 86, 96), (sx0, ry), (sag_rect.right - 14, ry), 1)
+        ry += 5
+        ekran.blit(font_baslik.render("SÜRELER & PARÇA", True, (128, 204, 148)), (sx0, ry))
+        ry += 17
+        ekran.blit(font_kucuk.render(f"Sıcaklık: {parca_T:.0f} °C  |  Şekil: {SEKILLER[sekil_idx]}", True, (238, 216, 134)), (sx0, ry))
+        ry += 18
 
         hedef_is = max(0.5, hedef_isitma_suresi())
-        is_durum_ek = " [DURDU]" if isitma_tamam else ""
-        ekran.blit(font_kucuk.render(f"Isıtma  : {isitma_gecen:4.1f} / ~{hedef_isitma_suresi():4.1f} sn{is_durum_ek}", True, (218, 134, 86)), (sx0, ry))
-        cubuk_ciz(ekran, sx0 + 225, ry + 2, 195, 11, isitma_gecen / hedef_is, (218, 134, 86))
-        ry += 19
+        ekran.blit(font_kucuk.render(f"Isıtma  : {isitma_gecen:4.1f}/{hedef_isitma_suresi():4.1f}s{' [DURDU]' if isitma_tamam else ''}", True, (218, 134, 86)), (sx0, ry))
+        cubuk_ciz(ekran, sx0 + 230, ry + 2, 196, 10, isitma_gecen / hedef_is, (218, 134, 86))
+        ry += 16
 
         hedef_bk = max(0.5, hedef_bekleme_suresi())
-        bk_durum_ek = " [DURDU]" if bekleme_tamam else ""
-        ekran.blit(font_kucuk.render(f"Bekletme: {bekleme_gecen:4.1f} / ~{hedef_bekleme_suresi():4.1f} sn{bk_durum_ek}", True, (128, 204, 148)), (sx0, ry))
-        cubuk_ciz(ekran, sx0 + 225, ry + 2, 195, 11, bekleme_gecen / hedef_bk, (128, 204, 148))
-        ry += 19
+        ekran.blit(font_kucuk.render(f"Bekletme: {bekleme_gecen:4.1f}/{hedef_bekleme_suresi():4.1f}s{' [DURDU]' if bekleme_tamam else ''}", True, (128, 204, 148)), (sx0, ry))
+        cubuk_ciz(ekran, sx0 + 230, ry + 2, 196, 10, bekleme_gecen / hedef_bk, (128, 204, 148))
+        ry += 16
 
         hedef_sg = max(0.5, hedef_soguma_suresi(ort))
-        sg_durum_ek = " [DURDU]" if soguma_tamam else ""
-        ekran.blit(font_kucuk.render(f"Soğuma  : {soguma_gecen:4.1f} / ~{hedef_soguma_suresi(ort):4.1f} sn{sg_durum_ek}", True, (138, 186, 212)), (sx0, ry))
-        cubuk_ciz(ekran, sx0 + 225, ry + 2, 195, 11, soguma_gecen / hedef_sg, (138, 186, 212))
-        ry += 20
+        ekran.blit(font_kucuk.render(f"Soğuma  : {soguma_gecen:4.1f}/{hedef_soguma_suresi(ort):4.1f}s{' [DURDU]' if soguma_tamam else ''}", True, (138, 186, 212)), (sx0, ry))
+        cubuk_ciz(ekran, sx0 + 230, ry + 2, 196, 10, soguma_gecen / hedef_sg, (138, 186, 212))
+        ry += 18
 
         ekran.blit(font_kucuk.render(f"Son Isıtma: {son_isitma_sure:4.1f} sn  |  Rafta: {len(raftaki_parcalar)} parça", True, (206, 212, 218)), (sx0, ry))
-        if raftaki_parcalar:
-            son_r = raftaki_parcalar[-1]
-            ry += 17
-            ekran.blit(font_kucuk.render(f"Son Raf Ürün: {son_r['celik']} - {son_r['sekil']} ({son_r['T']} °C)", True, (168, 214, 178)), (sx0, ry))
 
         alt_rect = pygame.Rect(14, fps_h - 50, fps_w - 28, 38)
-        panel_ciz(ekran, alt_rect, 220, (78, 86, 96))
+        panel_ciz(ekran, alt_rect, 224, (78, 86, 96))
         ekran.blit(
             font_kucuk.render(
-                "[WASD] Yürü | [Fare / ←→ / JL] 360° Dön | [E] Al/Bırak | [G] Şekil Değiştir | [1] Çelik | [2] İşlem | [3] Soğutma | [4] Kesit | [T] Hız | [F] Tam Ekran | [R] Sıfırla | [Q] Çıkış",
+                "[WASD] Yürü | [Fare / ←→] 360° Bak | [B] İSG Giy/Çıkar | [E] İstasyon Al/Bırak | [G] Şekil | [O] Kapı | [1-4] Ayar | [T] Hız | [F] Tam Ekran | [R] Sıfırla | [Q] Çıkış",
                 True, (176, 190, 204),
             ),
             (26, fps_h - 38),
