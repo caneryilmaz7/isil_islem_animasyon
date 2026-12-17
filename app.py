@@ -142,13 +142,13 @@ SOGUTMA_ORTAMLARI = [
 ]
 
 ISG_URUNLERI = [
-    {"id": "baret", "ad": "Baret", "y": -3.2, "z": 1.82, "renk": (236, 194, 58)},
-    {"id": "tulum", "ad": "İş Tulumu", "y": -1.9, "z": 1.62, "renk": (52, 84, 124)},
-    {"id": "yelek", "ad": "Reflektörlü Yelek", "y": -0.6, "z": 1.66, "renk": (228, 198, 56)},
-    {"id": "gozluk", "ad": "Koruyucu Gözlük", "y": 0.6, "z": 1.72, "renk": (132, 206, 232)},
-    {"id": "maske", "ad": "Solunum Maskesi", "y": 1.8, "z": 1.68, "renk": (78, 134, 186)},
-    {"id": "eldiven", "ad": "İş Eldiveni", "y": 2.9, "z": 1.56, "renk": (196, 86, 98)},
-    {"id": "ayakkabi", "ad": "İş Ayakkabısı", "y": 3.8, "z": 1.44, "renk": (62, 74, 92)},
+    {"id": "baret", "ad": "Baret", "y": -3.15, "z": 1.82, "renk": (236, 194, 58)},
+    {"id": "tulum", "ad": "İş Tulumu", "y": -1.95, "z": 1.62, "renk": (52, 84, 124)},
+    {"id": "yelek", "ad": "Reflektörlü Yelek", "y": -0.75, "z": 1.66, "renk": (228, 198, 56)},
+    {"id": "gozluk", "ad": "Koruyucu Gözlük", "y": 0.45, "z": 1.72, "renk": (132, 206, 232)},
+    {"id": "maske", "ad": "Solunum Maskesi", "y": 1.65, "z": 1.68, "renk": (78, 134, 186)},
+    {"id": "eldiven", "ad": "İş Eldiveni", "y": 2.80, "z": 1.56, "renk": (196, 86, 98)},
+    {"id": "ayakkabi", "ad": "İş Ayakkabısı", "y": 3.85, "z": 1.44, "renk": (62, 74, 92)},
 ]
 
 CELIKLER = [
@@ -218,12 +218,12 @@ EKIPMANLAR = [
     {"id": "sog_6", "ad": "Fırın İçinde Soğutma", "aciklama": "[E] ile soğutmaya koy/al.", "tip": "firin", "x": 6.1, "y": 0.6, "w": 1.32, "d": 1.10, "h": 1.24, "renk": (96, 56, 38), "ortam_idx": 6},
 ]
 
+# 2. görseldeki siyah blok (Hava Kompresörü) kaldırıldı
 DEKOR_NESNELER = [
     {"ad": "Yedek Silindir Blok (Dekor)", "x": -6.5, "y": 5.9, "w": 0.9, "d": 0.9, "h": 1.35, "renk": (52, 57, 64), "tip": "silindir"},
     {"ad": "Basınçlı Tüp Grubu (Dekor)", "x": -4.2, "y": 6.0, "w": 0.75, "d": 0.75, "h": 1.55, "renk": (60, 70, 64), "tip": "silindir"},
     {"ad": "Kablo Makarası (Dekor)", "x": 1.5, "y": 6.0, "w": 1.0, "d": 1.0, "h": 0.95, "renk": (88, 70, 48), "tip": "silindir"},
     {"ad": "Ağır Döküm Palet (Dekor)", "x": 4.5, "y": 6.0, "w": 1.2, "d": 0.85, "h": 0.65, "renk": (48, 52, 58), "tip": "kutu"},
-    {"ad": "Hava Kompresörü (Dekor)", "x": -6.8, "y": 0.5, "w": 0.95, "d": 0.95, "h": 1.15, "renk": (56, 61, 68), "tip": "kutu"},
 ]
 
 
@@ -351,7 +351,6 @@ def main():
     font_f1_normal = pygame.font.SysFont("segoeui", 15, bold=True)
     font_f1_kucuk = pygame.font.SysFont("segoeui", 14)
 
-    # Karakter kuzeydeki istasyonlara bakacak şekilde başlar; TPS kamera arkasından bakar
     px, py = 0.0, -3.6
     yaw = math.pi / 2.0
     pitch = 0.06
@@ -362,8 +361,8 @@ def main():
     egilme_oran = 0.0
     yurume_faz = 0.0
     son_adim_sayaci = 0.0
+    darbe_etkisi = 0.0
 
-    # Alt ile 360° inceleme açıları (pi = arkadan başlar, 0 = önden bakar)
     inceleme_yaw = math.pi
     inceleme_pitch = 0.12
 
@@ -656,10 +655,11 @@ def main():
                 mesaj = f"{eq['ad']} hazır. Sıcaklık: {parca_T:.0f} °C."
 
     def sekil_degistir_tezgah():
-        nonlocal sekil_idx, mesaj, sekil_degistirildi_bu_tur, puan
+        nonlocal sekil_idx, mesaj, sekil_degistirildi_bu_tur, puan, darbe_etkisi
         eq = yakin_ekipman()
         if eq and eq["id"] == "sekil" and parca_konum == "sekil":
             ses_cal("cekic")
+            darbe_etkisi = 1.0
             sekil_idx = (sekil_idx + 1) % len(SEKILLER)
             if not sekil_degistirildi_bu_tur:
                 sekil_degistirildi_bu_tur = True
@@ -882,17 +882,51 @@ def main():
             pts = [(-0.20, -0.14), (0.20, -0.14), (0.20, 0.14), (-0.20, 0.14)]
             cokgen_prizma_ciz(cx_w, cy_w, z_alt, 0.16, pts, T, frame, olcek)
 
-    # 3. görseldeki (Screenshot_28.png) gibi doğal insan karakter; arkadan bakıldığında yüz/burun/ağız görünmez
+    # FPS modunda elde tutulan çelik malzeme ve eli ekranda net göster
+    def fps_eldeki_parca_ciz():
+        if tps_modu or alt_basili_mi() or parca_konum != "elde":
+            return
+        salinim_x = math.sin(yurume_faz * 0.5) * 10.0
+        salinim_y = abs(math.cos(yurume_faz * 0.5)) * 7.0
+        darbe_y = darbe_etkisi * 16.0
+
+        base_x = int(fps_w * 0.68 + salinim_x)
+        base_y = int(fps_h * 0.76 + salinim_y + darbe_y)
+
+        # Kol ve el
+        pygame.draw.line(ekran, (172, 176, 184), (int(fps_w * 0.86), fps_h), (base_x + 36, base_y + 18), 22)
+        pygame.draw.circle(ekran, (218, 162, 48) if "eldiven" in giyili_isg else (168, 122, 92), (base_x + 34, base_y + 16), 18)
+
+        # Çelik parça kartı/figürü
+        p_renk = sicaklik_rengi(parca_T)
+        kart = pygame.Rect(base_x - 88, base_y - 44, 152, 66)
+        pygame.draw.rect(ekran, (24, 28, 34), kart, border_radius=8)
+        pygame.draw.rect(ekran, p_renk, kart, 3, border_radius=8)
+
+        # Seçili şekle göre görsel sembol
+        if sekil_idx == 1:  # Mil Taslağı
+            pygame.draw.rect(ekran, p_renk, (kart.x + 14, kart.y + 24, 68, 16), border_radius=4)
+        elif sekil_idx == 2:  # Dişli Taslağı
+            pygame.draw.circle(ekran, p_renk, (kart.x + 42, kart.y + 32), 16, 4)
+        elif sekil_idx == 5:  # Burç
+            pygame.draw.circle(ekran, p_renk, (kart.x + 42, kart.y + 32), 15, 6)
+        else:
+            pygame.draw.rect(ekran, p_renk, (kart.x + 18, kart.y + 18, 52, 28), border_radius=3)
+
+        t_ad = font_kucuk.render(f"{CELIKLER[celik_idx][0]} — {SEKILLER[sekil_idx]}", True, (245, 248, 250))
+        t_is = font_kucuk.render(f"{parca_T:.0f} °C  ([E] Bırak)", True, (240, 212, 118))
+        ekran.blit(t_ad, (kart.x + 10, kart.y + 4))
+        ekran.blit(t_is, (kart.x + 86, kart.y + 24))
+
     def karakter_ciz(frame):
         if not tps_modu and not alt_basili_mi():
             return
-        (cwx, cwy, cwz), (fx_cam, fy_cam, _), _, _ = frame
+        (cwx, cwy, _), _, _, _ = frame
         mes = math.hypot(px - cwx, py - cwy)
 
         fx, fy = math.cos(yaw), math.sin(yaw)
         rx, ry = math.sin(yaw), -math.cos(yaw)
 
-        # Kamera karakterin arkasında mı yoksa önünde mi?
         to_cam_x = cwx - px
         to_cam_y = cwy - py
         on_tarafa_bakiliyor = (to_cam_x * fx + to_cam_y * fy) > 0.08
@@ -925,7 +959,8 @@ def main():
             kirpilmis_cokgen_ciz(ust, u_col, frame, (130, 138, 148), 1)
 
         egil_z = egilme_oran * 0.34
-        salinim = math.sin(yurume_faz) * 0.12
+        darbe_z = darbe_etkisi * 0.05
+        salinim = math.sin(yurume_faz) * 0.14
 
         is_kiyafeti_giyili = "kiyafet" in giyili_isg or "tulum" in giyili_isg
         baret_giyili = "baret" in giyili_isg
@@ -948,9 +983,8 @@ def main():
         el_ust = (218, 162, 48) if eldiven_giyili else ten_ust
         el_yan = (172, 124, 34) if eldiven_giyili else ten_yan
 
-        # Bacaklar ve ayakkabılar (doğal duruş)
         diz_z = 0.45 - egil_z * 0.25
-        kalca_z = 0.88 - egil_z * 0.45
+        kalca_z = 0.88 - egil_z * 0.45 - darbe_z * 0.5
         for idx_b, sag_m in enumerate((-0.11, 0.11)):
             adim_o = salinim if idx_b == 0 else -salinim
             bot_z1 = 0.11
@@ -958,43 +992,34 @@ def main():
             organik_govde(adim_o * 0.5, sag_m, bot_z1, diz_z, 0.072, 0.072, pantolon_ust, pantolon_yan, 12)
             organik_govde(adim_o * 0.35, sag_m, diz_z, kalca_z, 0.088, 0.088, pantolon_ust, pantolon_yan, 12)
 
-        # Gövde: alt tişört/gömlek kuyruğu + ana gömlek/ceket gövdesi
         bel_z = kalca_z
-        g_ust = 1.44 - egil_z
+        g_ust = 1.44 - egil_z - darbe_z
         organik_govde(-0.005, 0.0, bel_z - 0.04, bel_z + 0.06, 0.125, 0.185, iclik_ust, iclik_yan, 16)
         organik_govde(0.0, 0.0, bel_z + 0.04, bel_z + 0.28, 0.125, 0.185, ust_gomlek_ust, ust_gomlek_yan, 16)
         organik_govde(0.01, 0.0, bel_z + 0.26, g_ust, 0.135, 0.235, ust_gomlek_ust, ust_gomlek_yan, 16)
 
-        # 3. görseldeki gibi kısa kollu lacivert gömlek + uzun açık gri içlik kollar + el
-        dirsek_z = g_ust - 0.22
         bilek_z = g_ust - 0.42
-        uzan_ileri = 0.22 if parca_konum == "elde" else 0.0
+        uzan_ileri = 0.24 if parca_konum == "elde" else (0.08 if darbe_etkisi > 0.05 else 0.0)
         for idx_k, sag_m in enumerate((-0.275, 0.275)):
-            kol_adim = (-salinim * 0.7) if idx_k == 0 else (salinim * 0.7)
-            # Kısa kol
+            kol_adim = (-salinim * 0.75) if idx_k == 0 else (salinim * 0.75)
             organik_govde(kol_adim * 0.4, sag_m, g_ust - 0.16, g_ust - 0.02, 0.068, 0.068, ust_gomlek_ust, ust_gomlek_yan, 12)
-            # Uzun içlik kol
             organik_govde(kol_adim * 0.75 + uzan_ileri * 0.65, sag_m * 0.96, bilek_z, g_ust - 0.15, 0.056, 0.056, iclik_ust, iclik_yan, 12)
-            # El
             organik_govde(kol_adim * 0.8 + uzan_ileri, sag_m * 0.95, bilek_z - 0.10, bilek_z, 0.050, 0.050, el_ust, el_yan, 10)
 
         if parca_konum == "elde":
             celik_parca_ciz(
-                px + fx * 0.34, py + fy * 0.34, bilek_z - 0.05,
-                parca_T, SEKILLER[sekil_idx], frame, olcek=0.72
+                px + fx * 0.36, py + fy * 0.36, bilek_z - 0.05,
+                parca_T, SEKILLER[sekil_idx], frame, olcek=0.75
             )
 
-        # Ense ve boyun (arkadan bakıldığında ense net görünür)
         boyun_alt = g_ust
         boyun_ust = g_ust + 0.085
         organik_govde(0.005, 0.0, boyun_alt, boyun_ust, 0.068, 0.068, ten_ust, ten_yan, 14)
 
-        # Baş ve kısa saç-ense kaplaması
         k_alt = boyun_ust
         k_ust = k_alt + 0.245
         organik_govde(0.01, 0.0, k_alt, k_ust, 0.104, 0.098, ten_ust, ten_yan, 18)
 
-        # Kısa saç üstü ve arka enseye inen saç yapısı (arkadan tamamen saç/ense görünür)
         organik_govde(0.002, 0.0, k_ust - 0.085, k_ust + 0.035, 0.110, 0.104, sac_ust, sac_yan, 18)
         kirpilmis_cokgen_ciz(
             [w_nokta(-0.096, -0.082, k_alt + 0.03), w_nokta(-0.096, 0.082, k_alt + 0.03),
@@ -1002,11 +1027,9 @@ def main():
             sac_yan, frame, (14, 12, 11), 1
         )
 
-        # Kulaklar
         for k_s in (-0.102, 0.102):
             organik_govde(0.005, k_s, k_alt + 0.075, k_alt + 0.16, 0.022, 0.015, ten_ust, ten_yan, 8)
 
-        # Yüz detayları (göz, burun, ağız) yalnızca karakterin ön yüzüne bakıldığında çizilir
         if on_tarafa_bakiliyor:
             for goz_s in (-0.040, 0.040):
                 kirpilmis_cokgen_ciz(
@@ -1036,7 +1059,6 @@ def main():
         if baret_giyili:
             organik_govde(0.012, 0.0, k_ust - 0.01, k_ust + 0.072, 0.124, 0.116, (236, 188, 52), (190, 146, 30), 16)
 
-    # 2. görseldeki (Screenshot_27.jpg) gibi duvarda düzenli İSG araç-gereç figürleri
     def isg_nesnesi_ciz(isg, frame):
         wx = ODA_X_MIN + 0.08
         cy_w = isg["y"]
@@ -1046,7 +1068,6 @@ def main():
         giyildi = isg["id"] in giyili_isg
         col = golgele((92, 112, 98) if giyildi else isg["renk"], mes)
 
-        # Askı kancası
         kirpilmis_cokgen_ciz(
             [(ODA_X_MIN + 0.04, cy_w, cz_w + 0.24), (ODA_X_MIN + 0.12, cy_w, cz_w + 0.24),
              (ODA_X_MIN + 0.12, cy_w, cz_w + 0.19), (ODA_X_MIN + 0.04, cy_w, cz_w + 0.19)],
@@ -1066,7 +1087,6 @@ def main():
                 golgele(col, 1.4), frame, (235, 240, 246), 1
             )
         elif iid == "tulum":
-            # Gövde ve bacaklı tulum silüeti
             kirpilmis_cokgen_ciz(
                 [(wx, cy_w - 0.13, cz_w - 0.06), (wx, cy_w + 0.13, cz_w - 0.06),
                  (wx, cy_w + 0.15, cz_w + 0.14), (wx, cy_w - 0.15, cz_w + 0.14)],
@@ -1352,35 +1372,32 @@ def main():
         for isg in ISG_URUNLERI:
             isg_nesnesi_ciz(isg, frame)
 
-        # Kuzey duvarında 3B düzlemde sabit YILMAZ STEEL ve İMALAT ATÖLYESİ yazıları
         yuzey_metni_3d_ciz(
             "YILMAZ STEEL",
-            (-2.6, ODA_Y_MAX - 0.06, 1.72),
-            (2.6, ODA_Y_MAX - 0.06, 1.72),
-            (2.6, ODA_Y_MAX - 0.06, 2.38),
-            (-2.6, ODA_Y_MAX - 0.06, 2.38),
+            (-2.65, ODA_Y_MAX - 0.06, 1.74),
+            (2.65, ODA_Y_MAX - 0.06, 1.74),
+            (2.65, ODA_Y_MAX - 0.06, 2.40),
+            (-2.65, ODA_Y_MAX - 0.06, 2.40),
             (248, 212, 92), frame
         )
         yuzey_metni_3d_ciz(
-            "İMALAT ATÖLYESİ",
-            (-2.2, ODA_Y_MAX - 0.06, 1.24),
-            (2.2, ODA_Y_MAX - 0.06, 1.24),
-            (2.2, ODA_Y_MAX - 0.06, 1.66),
-            (-2.2, ODA_Y_MAX - 0.06, 1.66),
+            "ISIL İŞLEM ATÖLYESİ",
+            (-2.25, ODA_Y_MAX - 0.06, 1.24),
+            (2.25, ODA_Y_MAX - 0.06, 1.24),
+            (2.25, ODA_Y_MAX - 0.06, 1.66),
+            (-2.25, ODA_Y_MAX - 0.06, 1.66),
             (212, 222, 232), frame
         )
 
-        # Doğu duvarında 3B düzlemde sabit YILMAZ STEEL yazısı
         yuzey_metni_3d_ciz(
             "YILMAZ STEEL",
-            (ODA_X_MAX - 0.06, 2.0, 1.45),
-            (ODA_X_MAX - 0.06, -2.0, 1.45),
-            (ODA_X_MAX - 0.06, -2.0, 2.12),
-            (ODA_X_MAX - 0.06, 2.0, 2.12),
+            (ODA_X_MAX - 0.06, 2.05, 1.45),
+            (ODA_X_MAX - 0.06, -2.05, 1.45),
+            (ODA_X_MAX - 0.06, -2.05, 2.14),
+            (ODA_X_MAX - 0.06, 2.05, 2.14),
             (238, 198, 88), frame
         )
 
-        # Batı duvarında 3B düzlemde sabit İSG başlığı
         yuzey_metni_3d_ciz(
             "İŞ SAĞLIĞI VE GÜVENLİĞİ ([B])",
             (ODA_X_MIN + 0.06, -3.4, 2.08),
@@ -1394,6 +1411,7 @@ def main():
     while calisiyor:
         dt = min(saat.tick(60) / 1000.0, 0.05)
         zaman_sayaci += dt
+        darbe_etkisi = max(0.0, darbe_etkisi - dt * 4.5)
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -1635,6 +1653,7 @@ def main():
             ekipman_ciz_3d(eq, frame)
 
         karakter_ciz(frame)
+        fps_eldeki_parca_ciz()
 
         cx, cy = fps_w // 2, fps_h // 2
 
